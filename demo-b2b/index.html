@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>한빛정밀산업 | 0.001mm의 차이가 산업의 기준을 바꿉니다</title>
+<meta name="description" content="한빛정밀산업은 1994년부터 5축 정밀가공기, 자동화 시스템, 비전 검사장비를 설계·제작하는 B2B 정밀 제조·솔루션 기업입니다. 42개국 수출, 특허 68건.">
+<meta name="theme-color" content="#0a1626">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f4c91'/%3E%3Cpath d='M20 44V20h6v9h12v-9h6v24h-6v-9H26v9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --brand:#0f4c91; --brand-d:#0a3567; --brand-l:#2b7fd4;
+    --accent:#ef6c1f; --accent-d:#cf5a12;
+    --ink:#0e1826; --body:#3d4b5c; --muted:#6b7a8c;
+    --line:#e2e8f0; --soft:#f6f8fb; --navy:#0a1626; --navy-2:#10263c;
+    --radius:16px; --shadow:0 12px 34px rgba(13,30,50,.09);
+    --max:1200px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--body); background:#fff;
+    font-family:"Pretendard","Pretendard JP",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,"Segoe UI",sans-serif;
+    font-size:16px; line-height:1.65; letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{margin:0; color:var(--ink); line-height:1.28; letter-spacing:-0.025em; font-weight:700}
+  p{margin:0}
+  a{color:inherit; text-decoration:none}
+  button{font:inherit; color:inherit; cursor:pointer; border:0; background:none}
+  img,svg{display:block; max-width:100%}
+  ul{margin:0; padding:0; list-style:none}
+  ::selection{background:#cfe0f5}
+  .wrap{width:min(var(--max),100% - 48px); margin-inline:auto}
+  .skip{position:absolute; left:-999px; top:0; z-index:200; background:#fff; padding:12px 18px; border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  :focus-visible{outline:3px solid #8dbcf0; outline-offset:3px; border-radius:4px}
+
+  /* ---------- top utility ---------- */
+  .util{background:var(--navy); color:#b9c8da; font-size:12.5px; letter-spacing:.02em}
+  .util .wrap{display:flex; align-items:center; justify-content:space-between; gap:16px; height:38px}
+  .util-l{display:flex; align-items:center; gap:8px; min-width:0}
+  .util-l span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .u-short{display:none}
+  .dot{width:6px; height:6px; border-radius:50%; background:#4ecb8d; box-shadow:0 0 0 3px rgba(78,203,141,.16)}
+  .util-r{display:flex; align-items:center; gap:20px}
+  .util-r a{display:inline-flex; align-items:center; gap:6px; color:#cfdcea}
+  .util-r a:hover{color:#fff}
+
+  /* ---------- header ---------- */
+  header.site{position:sticky; top:0; z-index:60; background:rgba(255,255,255,.92); backdrop-filter:blur(10px); border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex; align-items:center; gap:28px; height:76px}
+  .logo{display:flex; align-items:center; gap:11px; flex:none}
+  .logo-mark{width:38px; height:38px; flex:none}
+  .logo-txt{display:flex; flex-direction:column; line-height:1.15}
+  .logo-txt b{font-size:17px; color:var(--ink); letter-spacing:-0.03em}
+  .logo-txt span{font-size:9.5px; letter-spacing:.18em; color:var(--muted); font-weight:600}
+  nav.main{display:flex; align-items:center; gap:4px; margin-left:8px}
+  nav.main a{position:relative; padding:10px 14px; font-size:14.5px; font-weight:600; color:#31404f; border-radius:8px}
+  nav.main a:hover{color:var(--brand); background:#f2f6fb}
+  nav.main a.active{color:var(--brand)}
+  nav.main a.active::after{content:""; position:absolute; left:14px; right:14px; bottom:2px; height:2px; background:var(--brand); border-radius:2px}
+  .head-right{margin-left:auto; display:flex; align-items:center; gap:14px}
+  .tel{display:flex; align-items:center; gap:8px; font-weight:700; color:var(--ink); font-size:15px; letter-spacing:-0.01em}
+  .tel small{display:block; font-size:10.5px; color:var(--muted); font-weight:600; letter-spacing:.04em}
+  .tel-ico{width:34px; height:34px; border-radius:10px; background:#eef4fb; display:grid; place-items:center; color:var(--brand)}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border-radius:10px; font-weight:700; letter-spacing:-0.01em; transition:transform .16s ease, background .16s ease, box-shadow .16s ease, color .16s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand); color:#fff; padding:13px 22px; font-size:14.5px; box-shadow:0 6px 18px rgba(15,76,145,.22)}
+  .btn-primary:hover{background:var(--brand-d); box-shadow:0 8px 22px rgba(15,76,145,.28)}
+  .btn-ghost{border:1px solid #c9d6e4; color:var(--ink); padding:12px 20px; font-size:14.5px; background:#fff}
+  .btn-ghost:hover{border-color:var(--brand); color:var(--brand)}
+  .btn-accent{background:var(--accent); color:#fff; padding:13px 22px; font-size:14.5px; box-shadow:0 6px 18px rgba(239,108,31,.25)}
+  .btn-accent:hover{background:var(--accent-d)}
+  .btn-sm{padding:10px 16px; font-size:13.5px}
+  .burger{display:none; width:44px; height:44px; border:1px solid var(--line); border-radius:10px; place-items:center; color:var(--ink)}
+  .burger span{display:block; width:18px; height:2px; background:currentColor; border-radius:2px; position:relative}
+  .burger span::before,.burger span::after{content:""; position:absolute; left:0; width:18px; height:2px; background:currentColor; border-radius:2px}
+  .burger span::before{top:-6px} .burger span::after{top:6px}
+
+  /* drawer */
+  .drawer{position:fixed; inset:0; z-index:120; display:none}
+  .drawer.open{display:block}
+  .drawer-bg{position:absolute; inset:0; background:rgba(8,16,28,.55); backdrop-filter:blur(2px)}
+  .drawer-panel{position:absolute; top:0; right:0; height:100%; width:min(360px,86vw); background:#fff; padding:24px; display:flex; flex-direction:column; gap:6px; box-shadow:-20px 0 50px rgba(0,0,0,.18); animation:slideIn .22s ease}
+  @keyframes slideIn{from{transform:translateX(24px); opacity:.4}to{transform:none; opacity:1}}
+  .drawer-panel .dhead{display:flex; align-items:center; justify-content:space-between; margin-bottom:12px}
+  .drawer-panel a.dlink{padding:14px 6px; border-bottom:1px solid var(--line); font-weight:700; color:var(--ink); font-size:16px}
+  .drawer-panel a.dlink:last-of-type{border-bottom:0}
+  .drawer-panel .dcta{margin-top:auto; display:grid; gap:10px}
+  .x-btn{width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:#f2f5f9; color:#33445a}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; background:
+      radial-gradient(1100px 520px at 78% -10%, rgba(43,127,212,.30), transparent 62%),
+      radial-gradient(900px 500px at 8% 110%, rgba(239,108,31,.14), transparent 60%),
+      linear-gradient(160deg,#081322 0%,#0c1e31 52%,#0a1a2b 100%);
+      color:#dfe9f5}
+  .hero::before{content:""; position:absolute; inset:0; background-image:
+      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:64px 64px; mask-image:linear-gradient(to bottom, rgba(0,0,0,.85), rgba(0,0,0,.15) 78%, transparent)}
+  .hero::after{content:""; position:absolute; right:-160px; top:-120px; width:560px; height:560px; border-radius:50%; border:1px solid rgba(120,180,240,.18); box-shadow:0 0 0 90px rgba(120,180,240,.035), 0 0 0 180px rgba(120,180,240,.022); pointer-events:none}
+  .hero .wrap{position:relative; z-index:2; display:grid; grid-template-columns:1.02fr .98fr; gap:52px; align-items:center; padding:76px 0 68px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:#8fb6e2}
+  .eyebrow::before{content:""; width:26px; height:1px; background:#4d7fb4}
+  .hero h1{margin:20px 0 0; font-size:clamp(2.1rem,4.35vw,3.5rem); color:#fff; font-weight:800; letter-spacing:-0.035em; line-height:1.22}
+  .hero h1 em{font-style:normal; color:#6fb2ff; position:relative; white-space:nowrap}
+  .hero h1 em::after{content:""; position:absolute; left:0; right:0; bottom:4px; height:9px; background:rgba(111,178,255,.18); border-radius:2px; z-index:-1}
+  .hero .lead{margin-top:22px; font-size:16.5px; line-height:1.75; color:#b6c7da; max-width:520px}
+  .hero-cta{display:flex; gap:12px; margin-top:32px; flex-wrap:wrap}
+  .hero .btn-ghost{background:transparent; border-color:rgba(255,255,255,.28); color:#e9f1fa}
+  .hero .btn-ghost:hover{border-color:#8fb6e2; color:#fff; background:rgba(255,255,255,.06)}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:46px; border-top:1px solid rgba(255,255,255,.13); padding-top:26px}
+  .stat{padding-right:14px; border-right:1px solid rgba(255,255,255,.1)}
+  .stat:last-child{border-right:0; padding-right:0}
+  .stat b{display:flex; align-items:baseline; gap:2px; color:#fff; font-size:clamp(1.5rem,2.4vw,2rem); font-weight:800; letter-spacing:-0.03em; line-height:1.1}
+  .stat b i{font-style:normal; font-size:.62em; font-weight:700; color:#8fb6e2; margin-left:2px}
+  .stat span{display:block; margin-top:6px; font-size:12px; color:#8ea3ba; letter-spacing:.02em}
+
+  /* hero visual */
+  .hero-visual{position:relative}
+  .spec-plate{position:relative; border:1px solid rgba(150,190,235,.22); border-radius:20px; background:linear-gradient(155deg, rgba(21,45,70,.9), rgba(11,27,44,.92)); box-shadow:0 30px 70px rgba(0,0,0,.38); overflow:hidden}
+  .spec-plate .plate-top{display:flex; align-items:center; justify-content:space-between; padding:14px 18px; border-bottom:1px solid rgba(150,190,235,.14); font-size:11.5px; letter-spacing:.14em; color:#8fb6e2; text-transform:uppercase; font-weight:700}
+  .plate-top .live{display:inline-flex; align-items:center; gap:7px; letter-spacing:.06em; text-transform:none; color:#7fe0b0; font-size:11.5px}
+  .plate-body{padding:14px 10px 6px}
+  .plate-body svg{width:100%; height:auto}
+  .plate-foot{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid rgba(150,190,235,.14)}
+  .plate-foot div{padding:14px 16px; border-right:1px solid rgba(150,190,235,.1)}
+  .plate-foot div:last-child{border-right:0}
+  .plate-foot span{display:block; font-size:10.5px; color:#7f97b1; letter-spacing:.06em}
+  .plate-foot b{display:block; margin-top:4px; color:#e8f2fd; font-size:14px; letter-spacing:-0.01em}
+  .float-card{position:absolute; background:#fff; color:var(--ink); border-radius:14px; box-shadow:0 16px 40px rgba(0,0,0,.22); padding:13px 16px; display:flex; align-items:center; gap:11px}
+  .float-card .fc-ico{width:36px; height:36px; border-radius:10px; display:grid; place-items:center; flex:none}
+  .float-card b{display:block; font-size:15px; letter-spacing:-0.02em}
+  .float-card span{display:block; font-size:11.5px; color:var(--muted)}
+  .fc-1{left:-26px; bottom:64px; animation:bob 6s ease-in-out infinite}
+  .fc-2{right:-14px; top:74px; animation:bob 7s ease-in-out infinite .8s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* ---------- trust strip ---------- */
+  .trust{background:#fff; border-bottom:1px solid var(--line); overflow:hidden}
+  .trust .wrap{display:flex; align-items:center; gap:34px; padding:22px 0}
+  .trust-label{flex:none; font-size:12px; font-weight:700; letter-spacing:.1em; color:var(--muted); text-transform:uppercase}
+  .marquee{overflow:hidden; flex:1; mask-image:linear-gradient(to right, transparent, #000 6%, #000 94%, transparent)}
+  .marquee-track{display:flex; align-items:center; gap:52px; width:max-content; animation:scrollX 38s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  @keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .clogo{display:inline-flex; align-items:center; gap:9px; color:#7c8b9d; font-weight:800; font-size:15px; letter-spacing:.02em; white-space:nowrap}
+  .clogo svg{opacity:.8}
+  .clogo em{font-style:normal; font-weight:600; font-size:11px; letter-spacing:.12em; color:#a4b0bf}
+
+  /* ---------- section base ---------- */
+  section{padding:96px 0}
+  .sec-head{max-width:720px; margin-bottom:44px}
+  .sec-head.center{margin-inline:auto; text-align:center}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.35rem); margin-top:14px}
+  .sec-head p{margin-top:14px; font-size:16px; color:#56677a; line-height:1.75}
+  .eyebrow.dark{color:var(--brand)}
+  .eyebrow.dark::before{background:#b9cfe8}
+
+  /* pillars */
+  .pillars{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .pillar{border:1px solid var(--line); border-radius:var(--radius); padding:30px 28px 28px; background:#fff; transition:transform .2s, box-shadow .2s, border-color .2s}
+  .pillar:hover{transform:translateY(-4px); box-shadow:var(--shadow); border-color:#cfe0f2}
+  .pillar .p-ico{width:50px; height:50px; border-radius:13px; background:linear-gradient(145deg,#eaf2fb,#dbe9f8); color:var(--brand); display:grid; place-items:center; margin-bottom:20px}
+  .pillar h3{font-size:19px}
+  .pillar p{margin-top:10px; font-size:14.5px; color:#5b6b7d; line-height:1.72}
+  .pillar ul{margin-top:16px; display:grid; gap:8px}
+  .pillar li{display:flex; gap:8px; font-size:13.5px; color:#41505f}
+  .pillar li::before{content:""; width:5px; height:5px; margin-top:8px; border-radius:50%; background:var(--brand-l); flex:none}
+
+  /* ---------- products ---------- */
+  .products{background:var(--soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+  .toolbar{display:flex; align-items:center; justify-content:space-between; gap:18px; margin-bottom:28px; flex-wrap:wrap}
+  .chips{display:flex; gap:8px; flex-wrap:wrap}
+  .chip{padding:10px 18px; border-radius:999px; border:1px solid #d7e0ea; background:#fff; font-size:13.5px; font-weight:600; color:#4a5a6c; transition:.16s}
+  .chip:hover{border-color:#a9c3de; color:var(--brand)}
+  .chip[aria-pressed="true"]{background:var(--brand); border-color:var(--brand); color:#fff; box-shadow:0 6px 16px rgba(15,76,145,.2)}
+  .count{font-size:13px; color:var(--muted)}
+  .count b{color:var(--ink)}
+  .p-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .p-card{background:#fff; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column; transition:transform .2s, box-shadow .2s, border-color .2s; animation:fadeUp .35s both}
+  @keyframes fadeUp{from{opacity:0; transform:translateY(10px)}to{opacity:1; transform:none}}
+  .p-card:hover{transform:translateY(-5px); box-shadow:0 20px 40px rgba(13,30,50,.12); border-color:#c9dcf0}
+  .p-art{position:relative; aspect-ratio:400/236; background:linear-gradient(160deg,#eef4fb,#dde9f6 60%,#e8f0f9); border-bottom:1px solid #e7eef6; overflow:hidden}
+  .p-art svg{position:absolute; inset:0; width:100%; height:100%}
+  .p-art .tag{position:absolute; left:14px; top:14px; background:rgba(255,255,255,.92); backdrop-filter:blur(4px); color:var(--brand-d); font-size:11.5px; font-weight:700; letter-spacing:.02em; padding:5px 11px; border-radius:999px; border:1px solid #dbe7f4}
+  .p-art .num{position:absolute; right:14px; top:12px; font-size:11px; font-weight:800; letter-spacing:.12em; color:#93a9c1}
+  .p-body{padding:22px 22px 18px; display:flex; flex-direction:column; flex:1}
+  .p-body h3{font-size:18px; letter-spacing:-0.02em}
+  .p-body p{margin-top:8px; font-size:13.5px; color:#5f6e80; line-height:1.6}
+  .p-specs{display:flex; flex-wrap:wrap; gap:6px; margin-top:14px}
+  .p-specs span{font-size:11.5px; font-weight:600; color:#3f5a75; background:#f1f5fa; border:1px solid #e4ebf4; padding:4px 9px; border-radius:6px; letter-spacing:-0.01em}
+  .p-foot{margin-top:auto; padding-top:18px; display:flex; align-items:center; justify-content:space-between; gap:10px}
+  .p-link{display:inline-flex; align-items:center; gap:6px; font-size:13.5px; font-weight:700; color:var(--brand)}
+  .p-link svg{transition:transform .18s}
+  .p-card:hover .p-link svg{transform:translateX(3px)}
+  .cmp-add{font-size:12px; font-weight:600; color:#69798b; border:1px solid #dbe3ec; padding:6px 10px; border-radius:7px; display:inline-flex; align-items:center; gap:5px; background:#fff}
+  .cmp-add:hover{border-color:var(--brand); color:var(--brand)}
+  .cmp-add[aria-pressed="true"]{background:#eaf2fc; border-color:#b4cfee; color:var(--brand-d)}
+  .p-empty{grid-column:1/-1; text-align:center; padding:60px; color:var(--muted); border:1px dashed #cfdae6; border-radius:14px; background:#fff}
+
+  /* ---------- compare ---------- */
+  .compare{background:#fff}
+  .cmp-top{display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:26px}
+  .cmp-selects{display:flex; gap:10px; flex-wrap:wrap}
+  .sel{position:relative}
+  .sel select{appearance:none; -webkit-appearance:none; border:1px solid #d5dfe9; background:#fff; border-radius:10px; padding:12px 38px 12px 14px; font-size:13.5px; font-weight:600; color:var(--ink); min-width:210px; cursor:pointer}
+  .sel select:hover{border-color:#a9c3de}
+  .sel svg{position:absolute; right:13px; top:50%; transform:translateY(-50%); pointer-events:none; color:#7d8fa3}
+  .cmp-table-wrap{border:1px solid var(--line); border-radius:var(--radius); overflow:auto; -webkit-overflow-scrolling:touch}
+  table.cmp{width:100%; border-collapse:collapse; min-width:720px; font-size:14px}
+  table.cmp th,table.cmp td{padding:15px 18px; text-align:left; border-bottom:1px solid #edf1f6; vertical-align:middle}
+  table.cmp thead th{background:#f4f8fc; font-size:13px; color:var(--brand-d); font-weight:800; letter-spacing:-0.01em; border-bottom:1px solid #e2eaf3}
+  table.cmp thead th:first-child{color:var(--muted); font-weight:700; width:180px}
+  table.cmp tbody th{font-weight:600; color:#56677a; background:#fbfcfe; font-size:13.5px}
+  table.cmp tbody tr:last-child th,table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp td{color:#26333f; font-weight:600}
+  table.cmp td .u{font-weight:500; color:#7b8a9b; font-size:12.5px; margin-left:3px}
+  table.cmp .hl{color:var(--brand); font-weight:800}
+  .cmp-note{margin-top:14px; font-size:12.5px; color:#8493a4}
+  .cert-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:34px}
+  .cert{border:1px solid var(--line); border-radius:12px; padding:18px 18px 16px; display:flex; align-items:center; gap:14px; background:#fff; transition:.2s}
+  .cert:hover{border-color:#c9dcf0; box-shadow:0 10px 24px rgba(13,30,50,.06)}
+  .cert .c-ico{width:42px; height:42px; border-radius:50%; background:#eef4fb; color:var(--brand); display:grid; place-items:center; flex:none}
+  .cert b{display:block; font-size:14px; color:var(--ink); letter-spacing:-0.01em}
+  .cert span{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+
+  /* ---------- cases ---------- */
+  .cases{background:linear-gradient(180deg,#0b1a2c,#0a1626); color:#cddcec; position:relative; overflow:hidden}
+  .cases::before{content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0); background-size:26px 26px; opacity:.5}
+  .cases .wrap{position:relative; z-index:1}
+  .cases .sec-head h2{color:#fff}
+  .cases .sec-head p{color:#9fb3c8}
+  .cases .eyebrow{color:#77a9dd}
+  .cases .eyebrow::before{background:#3c6493}
+  .case-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .case{border:1px solid rgba(255,255,255,.12); border-radius:var(--radius); background:linear-gradient(160deg, rgba(27,48,72,.7), rgba(16,32,50,.75)); padding:28px 26px; display:flex; flex-direction:column; transition:.22s}
+  .case:hover{border-color:rgba(120,170,225,.4); transform:translateY(-4px); background:linear-gradient(160deg, rgba(32,57,86,.85), rgba(17,35,55,.9))}
+  .case .ind{display:inline-flex; align-self:flex-start; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:#9cc6f0; border:1px solid rgba(140,190,240,.35); background:rgba(60,120,190,.16); padding:5px 11px; border-radius:999px}
+  .case h3{margin-top:16px; font-size:18px; color:#fff; line-height:1.45}
+  .case .ch{margin-top:10px; font-size:13.5px; color:#9fb3c8; line-height:1.7}
+  .case .res{margin-top:auto; padding-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:12px}
+  .case .res div{border-top:1px solid rgba(255,255,255,.13); padding-top:12px}
+  .case .res b{display:block; font-size:20px; color:#6fb2ff; letter-spacing:-0.03em; font-weight:800}
+  .case .res span{display:block; font-size:11.5px; color:#8ba0b8; margin-top:2px}
+  .quote{margin-top:26px; border-left:3px solid var(--brand-l); background:rgba(255,255,255,.05); border-radius:0 12px 12px 0; padding:22px 26px; display:flex; gap:18px; align-items:flex-start}
+  .quote p{font-size:15.5px; line-height:1.75; color:#dbe7f3}
+  .quote .who{margin-top:10px; font-size:12.5px; color:#8ba0b8; letter-spacing:.01em}
+  .quote svg{flex:none; color:#4e7cab}
+
+  /* ---------- process ---------- */
+  .process{background:#fff}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line)}
+  .step{padding:30px 24px 8px; border-right:1px solid var(--line); position:relative}
+  .step:last-child{border-right:0}
+  .step .n{font-size:12px; font-weight:800; letter-spacing:.14em; color:var(--brand-l)}
+  .step h3{margin-top:10px; font-size:17px}
+  .step p{margin-top:8px; font-size:13.5px; color:#5b6b7d; line-height:1.7}
+  .step::before{content:""; position:absolute; top:-5px; left:0; width:9px; height:9px; background:#fff; border:2px solid var(--brand); border-radius:50%}
+
+  /* ---------- inquiry ---------- */
+  .inquiry{background:var(--soft); border-top:1px solid var(--line)}
+  .inq-grid{display:grid; grid-template-columns:.82fr 1.18fr; gap:52px; align-items:start}
+  .inq-info h2{font-size:clamp(1.7rem,2.9vw,2.25rem); margin-top:14px}
+  .inq-info > p{margin-top:16px; font-size:15.5px; color:#56677a; line-height:1.78}
+  .info-list{margin-top:30px; display:grid; gap:2px; border-top:1px solid var(--line)}
+  .info-list li{display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line)}
+  .info-list .i-ico{width:34px; height:34px; border-radius:9px; background:#fff; border:1px solid var(--line); color:var(--brand); display:grid; place-items:center; flex:none}
+  .info-list span{display:block; font-size:12px; color:var(--muted); letter-spacing:.03em}
+  .info-list b{display:block; font-size:14.5px; color:var(--ink); margin-top:2px; letter-spacing:-0.01em; font-weight:700}
+  .form-card{background:#fff; border:1px solid var(--line); border-radius:18px; box-shadow:0 18px 50px rgba(13,30,50,.07); padding:32px}
+  .form-card h3{font-size:18px}
+  .form-card .fh{margin-bottom:22px; padding-bottom:18px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center}
+  .form-card .fh p{font-size:12.5px; color:var(--muted); margin-top:4px}
+  .req{color:var(--accent); font-weight:800}
+  .fieldset{border:0; padding:0; margin:0 0 20px}
+  .fieldset legend{font-size:13px; font-weight:700; color:#31404f; margin-bottom:10px; padding:0}
+  .radios{display:flex; gap:8px; flex-wrap:wrap}
+  .radio-pill{position:relative}
+  .radio-pill input{position:absolute; opacity:0; inset:0; cursor:pointer}
+  .radio-pill span{display:inline-flex; align-items:center; gap:7px; border:1px solid #d7e0ea; border-radius:9px; padding:10px 15px; font-size:13.5px; font-weight:600; color:#4a5a6c; background:#fff; transition:.15s}
+  .radio-pill input:checked + span{border-color:var(--brand); background:#eef5fd; color:var(--brand-d); box-shadow:0 0 0 1px var(--brand) inset}
+  .radio-pill input:focus-visible + span{outline:3px solid #8dbcf0; outline-offset:2px}
+  .frow{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px}
+  .field label{display:block; font-size:12.5px; font-weight:700; color:#31404f; margin-bottom:7px; letter-spacing:-0.01em}
+  .field input,.field select,.field textarea{width:100%; border:1px solid #d7e0ea; border-radius:9px; padding:12px 13px; font:inherit; font-size:14px; color:var(--ink); background:#fff; transition:border-color .15s, box-shadow .15s}
+  .field textarea{resize:vertical; min-height:96px; line-height:1.6}
+  .field input::placeholder,.field textarea::placeholder{color:#a9b5c3}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:0; border-color:var(--brand-l); box-shadow:0 0 0 3px rgba(43,127,212,.14)}
+  .field.err input,.field.err select,.field.err textarea{border-color:#e05252; box-shadow:0 0 0 3px rgba(224,82,82,.1)}
+  .err-msg{display:none; margin-top:6px; font-size:12px; color:#d14343; font-weight:600}
+  .field.err .err-msg{display:block}
+  .agree{display:flex; gap:10px; align-items:flex-start; margin:6px 0 20px; font-size:12.5px; color:#5b6b7d; line-height:1.6}
+  .agree input{width:18px; height:18px; margin-top:1px; accent-color:var(--brand); flex:none}
+  .agree a{color:var(--brand); text-decoration:underline; text-underline-offset:2px}
+  .agree.err{color:#d14343}
+  .submit-row{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+  .submit-row .btn{flex:1; min-width:180px; padding:15px 20px; font-size:15px}
+  .submit-row small{font-size:11.5px; color:var(--muted); line-height:1.5}
+  .spinner{width:16px; height:16px; border:2px solid rgba(255,255,255,.45); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  /* ---------- footer ---------- */
+  footer.site{background:#08121f; color:#8697a9; padding:56px 0 30px; font-size:13px}
+  .f-top{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px; padding-bottom:34px; border-bottom:1px solid rgba(255,255,255,.09)}
+  .f-brand .logo-txt b{color:#fff}
+  .f-brand p{margin-top:16px; font-size:12.5px; line-height:1.8; color:#7e8fa2; max-width:320px}
+  .f-col h4{font-size:12.5px; color:#c9d6e4; letter-spacing:.06em; margin-bottom:14px; font-weight:700}
+  .f-col li{margin-bottom:9px}
+  .f-col a:hover{color:#fff}
+  .f-info{display:flex; flex-wrap:wrap; gap:8px 22px; padding:22px 0; font-size:12px; color:#74869a; border-bottom:1px solid rgba(255,255,255,.07)}
+  .f-bot{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; padding-top:20px; font-size:11.5px; color:#66788b}
+  .demo-note{background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.09); border-radius:10px; padding:13px 16px; margin-top:22px; font-size:12px; color:#93a5b8; line-height:1.7}
+  .demo-note b{color:#c9d6e4}
+  .demo-badge{position:fixed; right:18px; bottom:18px; z-index:90; display:inline-flex; align-items:center; gap:8px; background:rgba(9,22,38,.9); color:#dbe8f6; border:1px solid rgba(140,180,225,.35); padding:8px 13px; border-radius:999px; font-size:11.5px; font-weight:600; letter-spacing:.01em; box-shadow:0 8px 24px rgba(0,0,0,.25); backdrop-filter:blur(6px)}
+  .demo-badge i{width:6px; height:6px; border-radius:50%; background:var(--accent); font-style:normal}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed; inset:0; z-index:150; display:none; align-items:center; justify-content:center; padding:24px}
+  .modal.open{display:flex}
+  .modal-bg{position:absolute; inset:0; background:rgba(6,14,24,.66); backdrop-filter:blur(3px); animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal-card{position:relative; width:min(940px,100%); max-height:min(88vh,900px); background:#fff; border-radius:18px; overflow:auto; box-shadow:0 40px 90px rgba(0,0,0,.4); animation:pop .24s cubic-bezier(.2,.8,.3,1)}
+  @keyframes pop{from{opacity:0; transform:translateY(14px) scale(.985)}to{opacity:1; transform:none}}
+  .modal-x{position:absolute; right:16px; top:16px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.92); color:#33445a; display:grid; place-items:center; box-shadow:0 4px 14px rgba(0,0,0,.14); z-index:3}
+  .modal-x:hover{background:#fff}
+  .m-hero{background:linear-gradient(150deg,#eef4fb,#dce9f7); border-bottom:1px solid #e4ecf5; padding:26px 34px 6px; position:relative}
+  .m-hero svg{width:100%; height:auto; max-height:290px}
+  .m-hero .tag{display:inline-flex; font-size:11.5px; font-weight:700; color:var(--brand-d); background:rgba(255,255,255,.9); border:1px solid #d5e4f3; padding:5px 11px; border-radius:999px}
+  .m-body{padding:28px 34px 34px}
+  .m-body h3{font-size:23px; letter-spacing:-0.03em}
+  .m-body .m-lead{margin-top:10px; font-size:14.5px; color:#536476; line-height:1.75}
+  .m-sec{margin-top:26px}
+  .m-sec h4{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--brand); font-weight:800}
+  .spec-list{margin-top:12px; border:1px solid var(--line); border-radius:12px; overflow:hidden}
+  .spec-list div{display:grid; grid-template-columns:180px 1fr; gap:16px; padding:11px 16px; border-bottom:1px solid #eef2f7; font-size:13.5px}
+  .spec-list div:last-child{border-bottom:0}
+  .spec-list div:nth-child(odd){background:#fafcfe}
+  .spec-list dt{color:#6b7a8c; font-weight:600}
+  .spec-list dd{margin:0; color:#1f2c3a; font-weight:600}
+  .m-feats{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:12px}
+  .m-feats li{display:flex; gap:8px; font-size:13.5px; color:#3f4f60}
+  .m-feats svg{margin-top:3px; flex:none; color:var(--brand-l)}
+  .m-chips{display:flex; gap:7px; flex-wrap:wrap; margin-top:12px}
+  .m-chips span{font-size:12.5px; font-weight:600; color:#3e566e; background:#f0f5fa; border:1px solid #e4ebf3; padding:5px 11px; border-radius:7px}
+  .m-cta{display:flex; gap:10px; margin-top:28px; padding-top:22px; border-top:1px solid var(--line); flex-wrap:wrap}
+
+  /* confirm modal */
+  .confirm-card{width:min(520px,100%); background:#fff; border-radius:18px; position:relative; box-shadow:0 40px 90px rgba(0,0,0,.4); animation:pop .24s cubic-bezier(.2,.8,.3,1); padding:36px 34px 30px; text-align:center}
+  .confirm-ico{width:66px; height:66px; border-radius:50%; background:#e8f6ee; color:#1f9d63; display:grid; place-items:center; margin:0 auto 18px}
+  .confirm-card h3{font-size:21px}
+  .confirm-card .csub{margin-top:8px; font-size:14px; color:#5b6b7d; line-height:1.7}
+  .receipt{margin-top:22px; border:1px dashed #c9d8e8; background:#f7fafd; border-radius:12px; padding:16px 18px; text-align:left}
+  .receipt div{display:flex; justify-content:space-between; gap:14px; font-size:13px; padding:5px 0}
+  .receipt span{color:#6b7a8c}
+  .receipt b{color:var(--ink); font-weight:700; text-align:right}
+  .receipt .rno{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:.02em; color:var(--brand-d)}
+  .confirm-card .note{margin-top:16px; font-size:11.5px; color:#93a1b1; line-height:1.6}
+  .confirm-card .btn{margin-top:22px; width:100%; padding:14px}
+
+  /* toast */
+  .toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); background:#0e1c2c; color:#e8f1fa; padding:13px 20px; border-radius:11px; font-size:13.5px; font-weight:600; box-shadow:0 16px 40px rgba(0,0,0,.3); opacity:0; pointer-events:none; transition:.25s; z-index:180; display:flex; align-items:center; gap:9px; max-width:calc(100% - 40px)}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .toast svg{color:#5fd39a; flex:none}
+
+  .js .reveal{opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.3,1)}
+  .js .reveal.in{opacity:1; transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    nav.main{display:none}
+    .burger{display:grid}
+    .tel{display:none}
+    .hero .wrap{grid-template-columns:1fr; gap:44px; padding:56px 0 60px}
+    .hero-visual{max-width:620px}
+    .fc-1{left:-6px; bottom:52px} .fc-2{right:0; top:40px}
+    .p-grid{grid-template-columns:repeat(2,1fr)}
+    .pillars{grid-template-columns:1fr; gap:16px}
+    .case-grid{grid-template-columns:1fr; gap:16px}
+    .steps{grid-template-columns:1fr 1fr; row-gap:26px}
+    .step:nth-child(2){border-right:0}
+    .step:nth-child(1)::before,.step:nth-child(2)::before{}
+    .inq-grid{grid-template-columns:1fr; gap:34px}
+    .cert-row{grid-template-columns:1fr 1fr}
+    .f-top{grid-template-columns:1fr 1fr; gap:28px}
+  }
+  @media (max-width:760px){
+    body{font-size:15.5px}
+    section{padding:68px 0}
+    .wrap{width:calc(100% - 36px)}
+    .util .wrap{height:34px; font-size:11.5px}
+    .util-r{display:none}
+    .u-long{display:none} .u-short{display:inline}
+    .eyebrow{font-size:10.5px; letter-spacing:.09em}
+    .hero .wrap{padding-top:44px}
+    header.site .wrap{height:64px; gap:14px}
+    .logo-txt b{font-size:15.5px}
+    .head-right .btn{display:none}
+    .hero h1{font-size:clamp(1.85rem,7vw,2.5rem)}
+    .hero .lead{font-size:15px}
+    .stats{grid-template-columns:1fr 1fr; gap:20px 0}
+    .stat:nth-child(2){border-right:0}
+    .stat{padding-right:0}
+    .p-grid{grid-template-columns:1fr}
+    .toolbar{gap:14px}
+    .chip{padding:9px 14px; font-size:13px}
+    .cert-row{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0; padding:26px 0 4px 22px}
+    .step::before{left:0; top:31px}
+    .steps{border-top:0; border-left:1px solid var(--line); margin-left:6px}
+    .step{padding-left:22px}
+    .form-card{padding:22px 18px}
+    .frow{grid-template-columns:1fr; gap:14px}
+    .m-body,.m-hero{padding-left:20px; padding-right:20px}
+    .m-hero{max-height:230px; overflow:hidden}
+    .spec-list div{grid-template-columns:120px 1fr; font-size:13px}
+    .m-feats{grid-template-columns:1fr}
+    .f-top{grid-template-columns:1fr}
+    .float-card{display:none}
+    .quote{flex-direction:column; gap:10px}
+    .modal{padding:12px}
+    .confirm-card{padding:28px 22px 24px}
+    .demo-badge{right:12px; bottom:12px; font-size:10.5px; padding:7px 11px}
+    .compare table.cmp{min-width:640px}
+  }
+  @media (max-width:420px){
+    .hero-cta .btn{width:100%}
+    .chip{padding:8px 12px; font-size:12.5px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms !important; transition-duration:.001ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<div class="util">
+  <div class="wrap">
+    <div class="util-l"><span class="dot" aria-hidden="true"></span><span class="u-long">2026년 상반기 납기 스케줄 접수 중 · 5축 가공기 4주 / 자동화 라인 10주</span><span class="u-short">2026년 상반기 납기 스케줄 접수 중</span></div>
+    <div class="util-r">
+      <span>기술상담 평일 09:00–18:00</span>
+      <a href="#inquiry">카탈로그 요청</a>
+    </div>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="한빛정밀산업 홈">
+      <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#0f4c91"/>
+        <path d="M15 33V15h5v7h8v-7h5v18h-5v-7h-8v7z" fill="#fff"/>
+        <circle cx="37" cy="11" r="2.4" fill="#ef6c1f"/>
+      </svg>
+      <span class="logo-txt"><b>한빛정밀산업</b><span>HANBIT PRECISION</span></span>
+    </a>
+    <nav class="main" aria-label="주요 메뉴">
+      <a href="#about" class="active">회사소개</a>
+      <a href="#products">제품 라인업</a>
+      <a href="#compare">인증·스펙</a>
+      <a href="#cases">도입 사례</a>
+      <a href="#inquiry">문의</a>
+    </nav>
+    <div class="head-right">
+      <a class="tel" href="tel:03180001234">
+        <span class="tel-ico" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg>
+        </span>
+        <span><small>기술영업 직통</small>031-8000-1234</span>
+      </a>
+      <a class="btn btn-primary" href="#inquiry">견적 문의</a>
+      <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="모바일 메뉴">
+    <div class="dhead">
+      <span class="logo-txt"><b style="font-size:16px">한빛정밀산업</b><span style="font-size:9px;letter-spacing:.16em;color:#6b7a8c">HANBIT PRECISION</span></span>
+      <button class="x-btn" data-close aria-label="메뉴 닫기">✕</button>
+    </div>
+    <a class="dlink" href="#about">회사소개</a>
+    <a class="dlink" href="#products">제품 라인업</a>
+    <a class="dlink" href="#compare">인증·스펙</a>
+    <a class="dlink" href="#cases">도입 사례</a>
+    <a class="dlink" href="#inquiry">문의</a>
+    <div class="dcta">
+      <a class="btn btn-primary" href="tel:03180001234">031-8000-1234 전화</a>
+      <a class="btn btn-ghost" href="#inquiry">견적·카탈로그 요청</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero" id="top" style="padding:0">
+    <div class="wrap">
+      <div class="hero-copy">
+        <span class="eyebrow">Since 1994 · Precision Manufacturing</span>
+        <h1><em>0.001mm</em>의 차이가<br>산업의 기준을 바꿉니다</h1>
+        <p class="lead">한빛정밀산업은 5축 정밀가공기, 자동화 시스템, 비전 검사장비를 자체 설계·제작하는 정밀 제조 기업입니다. 32년간 축적한 가공 데이터로 고객사의 수율과 납기를 함께 설계합니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-accent" href="#products">제품 라인업 보기
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#inquiry">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            기술 카탈로그 요청
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b><span class="num" data-to="32">0</span><i>년</i></b><span>정밀 제조 외길</span></div>
+          <div class="stat"><b><span class="num" data-to="42">0</span><i>개국</i></b><span>수출 국가</span></div>
+          <div class="stat"><b><span class="num" data-to="68">0</span><i>건</i></b><span>등록 특허</span></div>
+          <div class="stat"><b><span class="num" data-to="99.2">0</span><i>%</i></b><span>납기 준수율</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="spec-plate">
+          <div class="plate-top"><span>HB-V5 5축 정밀가공기</span><span class="live"><span class="dot" style="width:5px;height:5px"></span>REAL-TIME SPEC</span></div>
+          <div class="plate-body">
+            <svg viewBox="0 0 420 250" role="img" aria-label="5축 정밀가공기 개념도">
+              <defs>
+                <linearGradient id="hbBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e7eff8"/><stop offset="1" stop-color="#9fb6cd"/>
+                </linearGradient>
+                <linearGradient id="hbGlass" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#79b6ef" stop-opacity=".55"/><stop offset="1" stop-color="#2b6da8" stop-opacity=".25"/>
+                </linearGradient>
+                <linearGradient id="hbAcc" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#ef6c1f"/><stop offset="1" stop-color="#ffa768"/>
+                </linearGradient>
+                <radialGradient id="hbGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#6fb2ff" stop-opacity=".55"/><stop offset="1" stop-color="#6fb2ff" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="210" cy="222" rx="150" ry="14" fill="#000" opacity=".28"/>
+              <ellipse cx="210" cy="140" rx="170" ry="100" fill="url(#hbGlow)"/>
+              <!-- base -->
+              <rect x="72" y="196" width="276" height="18" rx="5" fill="#2b3f56"/>
+              <rect x="86" y="214" width="26" height="12" rx="3" fill="#1b2c3d"/>
+              <rect x="308" y="214" width="26" height="12" rx="3" fill="#1b2c3d"/>
+              <!-- body -->
+              <rect x="86" y="70" width="248" height="128" rx="8" fill="url(#hbBody)"/>
+              <rect x="86" y="70" width="248" height="128" rx="8" fill="none" stroke="#7b93ab" stroke-opacity=".55"/>
+              <!-- window -->
+              <rect x="140" y="88" width="150" height="88" rx="4" fill="#17324b"/>
+              <rect x="140" y="88" width="150" height="88" rx="4" fill="url(#hbGlass)"/>
+              <!-- spindle -->
+              <rect x="196" y="96" width="16" height="34" rx="3" fill="#c9d8e8"/>
+              <rect x="199" y="130" width="10" height="14" fill="#8fa7bd"/>
+              <path d="M204 144l-5 10h10z" fill="#dbe6f2"/>
+              <!-- workpiece -->
+              <rect x="168" y="164" width="94" height="9" rx="3" fill="#8ea6bd"/>
+              <rect x="196" y="154" width="38" height="11" rx="2" fill="#ef6c1f" opacity=".9"/>
+              <!-- sparks -->
+              <g fill="#ffd9a8"><circle cx="206" cy="152" r="1.8"/><circle cx="216" cy="148" r="1.3"/><circle cx="198" cy="147" r="1.1"/></g>
+              <!-- control panel -->
+              <rect x="238" y="96" width="82" height="52" rx="4" fill="#12283e"/>
+              <rect x="244" y="102" width="70" height="30" rx="2" fill="#1d4a70"/>
+              <path d="M250 122l8-9 7 6 9-12 8 11 6-4" stroke="#6fe0b4" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+              <circle cx="252" cy="140" r="3.4" fill="#ef6c1f"/><circle cx="264" cy="140" r="3.4" fill="#4a6b88"/>
+              <!-- side vents -->
+              <g stroke="#7b93ab" stroke-opacity=".5"><path d="M98 100h30M98 110h30M98 120h22"/></g>
+              <!-- top rail + tool magazine -->
+              <rect x="96" y="58" width="150" height="9" rx="3" fill="#4d6b88"/>
+              <g fill="#5d7d9c"><rect x="104" y="44" width="10" height="14" rx="2"/><rect x="120" y="44" width="10" height="14" rx="2"/><rect x="136" y="44" width="10" height="14" rx="2"/></g>
+              <!-- accent bar -->
+              <rect x="86" y="182" width="248" height="5" fill="url(#hbAcc)"/>
+            </svg>
+          </div>
+          <div class="plate-foot">
+            <div><span>측정 반복 정밀도</span><b>±1.5 µm</b></div>
+            <div><span>스핀들 회전수</span><b>20,000 rpm</b></div>
+            <div><span>표준 납기</span><b>4주</b></div>
+          </div>
+        </div>
+        <div class="float-card fc-1">
+          <span class="fc-ico" style="background:#e8f6ee;color:#1f9d63">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+          </span>
+          <span><b>불량률 0.2%</b><span>도입 고객 12개월 평균</span></span>
+        </div>
+        <div class="float-card fc-2">
+          <span class="fc-ico" style="background:#fdf0e6;color:#d9621a">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+          </span>
+          <span><b>24시간 내 회신</b><span>기술 검토 · 견적</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust">
+    <div class="wrap">
+      <span class="trust-label">주요 고객사</span>
+      <div class="marquee">
+        <div class="marquee-track" id="marqueeTrack">
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>대성모빌리티 <em>AUTO PARTS</em></span>
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>세림전자 <em>ELECTRONICS</em></span>
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l9 20H3z"/></svg>한서항공부품 <em>AEROSPACE</em></span>
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h18v9H3zM6 3h12v6H6z"/></svg>금강중공업 <em>HEAVY IND.</em></span>
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg>오리온정밀 <em>PRECISION</em></span>
+          <span class="clogo"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>LS메탈웍스 <em>METALWORKS</em></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow dark">Why Hanbit</span>
+        <h2>장비를 파는 것이 아니라,<br>고객의 공정을 설계합니다</h2>
+        <p>가공 조건 하나, 검사 기준 하나가 최종 수율을 결정합니다. 한빛정밀산업은 장비 납품 이후 3개월간 현장 데이터를 함께 보며 공정을 조율합니다.</p>
+      </div>
+      <div class="pillars">
+        <article class="pillar reveal">
+          <span class="p-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+          </span>
+          <h3>정밀 (Precision)</h3>
+          <p>자체 정밀도 보정 알고리즘과 3차원 측정 데이터로 반복 정밀도 ±1.5µm를 유지합니다.</p>
+          <ul><li>열변형 실시간 보정</li><li>전 축 스케일 피드백</li><li>가공 데이터 32년 축적</li></ul>
+        </article>
+        <article class="pillar reveal">
+          <span class="p-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9l5-4 5 4v10"/><path d="M14 19V7l6 4v8"/><path d="M2 19h20"/><path d="M8 19v-4h4v4"/></svg>
+          </span>
+          <h3>자동화 (Automation)</h3>
+          <p>로봇 셀·비전 검사·물류 이송을 하나의 라인으로 통합해 인원 의존도를 낮춥니다.</p>
+          <ul><li>PLC·로봇·비전 통합 제어</li><li>MES 연동 표준 인터페이스</li><li>라인 시뮬레이션 사전 검증</li></ul>
+        </article>
+        <article class="pillar reveal">
+          <span class="p-ico" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6.4 6.4"/><path d="M21 12h-4"/></svg>
+          </span>
+          <h3>지속가능 (Sustainable)</h3>
+          <p>에너지 회수형 구동계와 절삭유 순환 설계로 공정당 탄소 배출을 줄입니다.</p>
+          <ul><li>회생 전력 28% 재사용</li><li>절삭유 순환율 94%</li><li>ISO 14001 인증 공정</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="products" id="products">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow dark">Product Line-up</span>
+        <h2>공정에 맞는 장비를 고르는 기준</h2>
+        <p>가공 대상·생산량·정밀도 요구에 따라 6개 표준 라인업과 주문 설계 라인을 제공합니다. 카드를 눌러 상세 스펙을 확인하세요.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="pfilters" role="group" aria-label="제품 분류 필터">
+          <button class="chip" data-cat="all" aria-pressed="true">전체</button>
+          <button class="chip" data-cat="정밀가공장비" aria-pressed="false">정밀가공장비</button>
+          <button class="chip" data-cat="자동화시스템" aria-pressed="false">자동화시스템</button>
+          <button class="chip" data-cat="검사장비" aria-pressed="false">검사장비</button>
+        </div>
+        <span class="count" id="pcount" aria-live="polite">전체 <b>6</b>개 제품</span>
+      </div>
+      <div class="p-grid" id="pgrid"></div>
+    </div>
+  </section>
+
+  <section class="compare" id="compare">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow dark">Certificate &amp; Spec</span>
+        <h2>인증으로 증명하고, 수치로 비교합니다</h2>
+        <p>두 제품까지 나란히 비교할 수 있습니다. 같은 항목은 동일 기준으로 측정한 값입니다.</p>
+      </div>
+      <div class="cmp-top">
+        <div class="cmp-selects">
+          <label class="sel">
+            <span class="sr" style="position:absolute;left:-9999px">비교 제품 1</span>
+            <select id="cmpA" aria-label="비교 제품 1"></select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+          <label class="sel">
+            <span class="sr" style="position:absolute;left:-9999px">비교 제품 2</span>
+            <select id="cmpB" aria-label="비교 제품 2"></select>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+        <span class="count">최대 2개 · <b>6</b>개 라인업</span>
+      </div>
+      <div class="cmp-table-wrap reveal">
+        <table class="cmp" id="cmpTable">
+          <thead><tr><th scope="col">비교 항목</th><th scope="col" id="thA">—</th><th scope="col" id="thB">—</th></tr></thead>
+          <tbody id="cmpBody"></tbody>
+        </table>
+      </div>
+      <p class="cmp-note">※ 표시된 수치는 표준 사양 기준이며, 가공 대상·옵션에 따라 달라질 수 있습니다. 상세 사양서는 문의 시 제공됩니다.</p>
+
+      <div class="cert-row reveal">
+        <div class="cert"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>ISO 9001:2015</b><span>품질경영시스템</span></span></div>
+        <div class="cert"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5z"/><path d="m9 12 2 2 4-4"/></svg></span><span><b>ISO 14001:2015</b><span>환경경영시스템</span></span></div>
+        <div class="cert"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l7 3v6c0 5-3.5 8.5-7 11-3.5-2.5-7-6-7-11V5z"/><circle cx="12" cy="11" r="3"/></svg></span><span><b>IATF 16949</b><span>자동차 부품 품질</span></span></div>
+        <div class="cert"><span class="c-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg></span><span><b>CE / NRTL</b><span>유럽·북미 안전</span></span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases" id="cases">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Field Cases</span>
+        <h2>현장에서 검증된 숫자</h2>
+        <p>도입 후 12개월 평균 실측값입니다. 고객사 요청으로 상호는 계열사 기준으로 표기했습니다.</p>
+      </div>
+      <div class="case-grid">
+        <article class="case reveal">
+          <span class="ind">자동차 부품</span>
+          <h3>가공 라인 3개 동시 자동화</h3>
+          <p class="ch">5축 가공기 3대와 로봇 셀을 하나의 셋업으로 묶어, 야간 무인 가동 시간을 주 62시간으로 늘렸습니다.</p>
+          <div class="res">
+            <div><b>38%</b><span>셋업 시간 감소</span></div>
+            <div><b>0.2%</b><span>불량률 (기존 0.9%)</span></div>
+          </div>
+        </article>
+        <article class="case reveal">
+          <span class="ind">전자 부품</span>
+          <h3>비전 검사로 전수 검사 전환</h3>
+          <p class="ch">샘플링 검사를 100% 전수 검사로 바꾸고, 검사 데이터를 MES로 자동 전송하도록 연동했습니다.</p>
+          <div class="res">
+            <div><b>99.7%</b><span>미세 결함 검출률</span></div>
+            <div><b>6→1명</b><span>검사 인원</span></div>
+          </div>
+        </article>
+        <article class="case reveal">
+          <span class="ind">항공 부품</span>
+          <h3>난삭재 가공 조건 표준화</h3>
+          <p class="ch">티타늄 합금 가공 조건을 32년 데이터로 표준화해, 작업자 숙련도에 따른 편차를 줄였습니다.</p>
+          <div class="res">
+            <div><b>22%</b><span>가공 시간 단축</span></div>
+            <div><b>96%</b><span>납기 준수율</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="quote reveal">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.5 5C6.5 6.4 5 9 5 12.6V19h6v-6H8c0-2.4.9-4 3-4.9zm9 0C15.5 6.4 14 9 14 12.6V19h6v-6h-3c0-2.4.9-4 3-4.9z"/></svg>
+        <div>
+          <p>“장비 스펙만 보고 고르면 반드시 후회합니다. 한빛은 납품 다음 주부터 저희 라인에 상주하면서 조건을 잡아줬습니다. 1년 뒤 불량률이 4분의 1로 떨어졌습니다.”</p>
+          <div class="who">대성모빌리티 생산기술팀 김○○ 팀장 · 5축 가공기 3대 도입</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="process">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow dark">How We Work</span>
+        <h2>문의부터 안정화까지, 4단계</h2>
+        <p>장비 선정은 공정 진단에서 시작합니다. 평균 6~10주 안에 라인 안정화까지 완료합니다.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="n">STEP 01</span><h3>공정 진단</h3><p>가공 형상·재질·목표 사이클타임을 확인하고 병목을 찾습니다. 현장 방문 또는 화상 진단.</p></div>
+        <div class="step reveal"><span class="n">STEP 02</span><h3>사양 제안</h3><p>표준 라인업 또는 주문 설계안을 2~3가지로 비교 제시하고, 투자 회수 기간을 함께 계산합니다.</p></div>
+        <div class="step reveal"><span class="n">STEP 03</span><h3>제작·검수</h3><p>공장 검수(FAT)에서 시편 가공과 측정 리포트를 제공합니다. 납기 준수율 99.2%.</p></div>
+        <div class="step reveal"><span class="n">STEP 04</span><h3>안정화</h3><p>설치 후 3개월 조건 튜닝과 교육을 지원합니다. 부품 공급은 10년 이상 보장합니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inquiry" id="inquiry">
+    <div class="wrap">
+      <div class="inq-grid">
+        <div class="inq-info reveal">
+          <span class="eyebrow dark">Contact</span>
+          <h2>견적·카탈로그,<br>24시간 안에 회신합니다</h2>
+          <p>제품 선정이 어렵다면 가공 도면이나 생산 계획만 보내주셔도 됩니다. 기술영업 담당자가 검토 후 회신드립니다.</p>
+          <ul class="info-list">
+            <li>
+              <span class="i-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2Z"/></svg></span>
+              <span><span>기술영업 직통</span><b>031-8000-1234</b></span>
+            </li>
+            <li>
+              <span class="i-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+              <span><span>이메일</span><b>sales@hanbit-precision.co.kr</b></span>
+            </li>
+            <li>
+              <span class="i-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
+              <span><span>본사·공장</span><b>경기도 화성시 마도로 118 (1공장)</b></span>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form-card reveal" id="inqForm" novalidate>
+          <div class="fh">
+            <div>
+              <h3>견적·카탈로그 요청</h3>
+              <p><span class="req">*</span> 표시는 필수 항목입니다.</p>
+            </div>
+          </div>
+
+          <fieldset class="fieldset">
+            <legend>문의 유형 <span class="req">*</span></legend>
+            <div class="radios" role="radiogroup" aria-label="문의 유형">
+              <label class="radio-pill"><input type="radio" name="itype" value="견적 요청" checked><span>견적 요청</span></label>
+              <label class="radio-pill"><input type="radio" name="itype" value="카탈로그 요청"><span>카탈로그 요청</span></label>
+              <label class="radio-pill"><input type="radio" name="itype" value="기술 상담"><span>기술 상담</span></label>
+              <label class="radio-pill"><input type="radio" name="itype" value="납기 확인"><span>납기 확인</span></label>
+            </div>
+          </fieldset>
+
+          <div class="frow">
+            <div class="field" id="f-company">
+              <label for="company">회사명 <span class="req">*</span></label>
+              <input id="company" name="company" type="text" placeholder="예) 대성모빌리티" autocomplete="organization">
+              <span class="err-msg">회사명을 입력해 주세요.</span>
+            </div>
+            <div class="field" id="f-name">
+              <label for="name">담당자 성함 <span class="req">*</span></label>
+              <input id="name" name="name" type="text" placeholder="예) 김민수" autocomplete="name">
+              <span class="err-msg">성함을 입력해 주세요.</span>
+            </div>
+          </div>
+          <div class="frow">
+            <div class="field" id="f-tel">
+              <label for="tel">연락처 <span class="req">*</span></label>
+              <input id="tel" name="tel" type="tel" placeholder="010-0000-0000" inputmode="tel" autocomplete="tel">
+              <span class="err-msg">연락 가능한 번호를 입력해 주세요.</span>
+            </div>
+            <div class="field" id="f-email">
+              <label for="email">이메일 <span class="req">*</span></label>
+              <input id="email" name="email" type="email" placeholder="name@company.co.kr" inputmode="email" autocomplete="email">
+              <span class="err-msg">이메일 형식을 확인해 주세요.</span>
+            </div>
+          </div>
+          <div class="field" id="f-product" style="margin-bottom:16px">
+            <label for="interest">관심 제품</label>
+            <select id="interest" name="interest">
+              <option value="">선택해 주세요</option>
+            </select>
+          </div>
+          <div class="field" id="f-msg">
+            <label for="message">문의 내용 <span class="req">*</span></label>
+            <textarea id="message" name="message" placeholder="가공 대상(재질·형상), 목표 생산량, 정밀도 요구사항 등을 적어주시면 더 정확한 제안이 가능합니다."></textarea>
+            <span class="err-msg">문의 내용을 10자 이상 입력해 주세요.</span>
+          </div>
+
+          <label class="agree" id="agreeWrap">
+            <input type="checkbox" id="agree" name="agree">
+            <span>개인정보 수집·이용에 동의합니다. (수집 항목: 회사명·성함·연락처·이메일 / 목적: 견적·기술 상담 회신 / 보유 기간: 3년)</span>
+          </label>
+
+          <div class="submit-row">
+            <button class="btn btn-primary" type="submit" id="submitBtn">문의 접수하기</button>
+            <small>평균 회신 4시간 · 영업일 기준</small>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <a class="logo" href="#top" aria-label="한빛정밀산업">
+          <svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true">
+            <rect width="48" height="48" rx="11" fill="#1b4f86"/>
+            <path d="M15 33V15h5v7h8v-7h5v18h-5v-7h-8v7z" fill="#fff"/>
+            <circle cx="37" cy="11" r="2.4" fill="#ef6c1f"/>
+          </svg>
+          <span class="logo-txt"><b>한빛정밀산업</b><span style="color:#7e8fa2">HANBIT PRECISION</span></span>
+        </a>
+        <p>1994년 설립. 5축 정밀가공기 · 자동화 시스템 · 비전 검사장비를 설계·제작하는 정밀 제조·솔루션 기업입니다.</p>
+      </div>
+      <div class="f-col">
+        <h4>제품</h4>
+        <ul>
+          <li><a href="#products">5축 정밀가공기</a></li>
+          <li><a href="#products">초정밀 연삭기</a></li>
+          <li><a href="#products">로봇 자동화 셀</a></li>
+          <li><a href="#products">비전 검사 시스템</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>회사</h4>
+        <ul>
+          <li><a href="#about">기업 개요</a></li>
+          <li><a href="#compare">인증 현황</a></li>
+          <li><a href="#cases">도입 사례</a></li>
+          <li><a href="#inquiry">오시는 길</a></li>
+        </ul>
+      </div>
+      <div class="f-col">
+        <h4>고객지원</h4>
+        <ul>
+          <li><a href="#inquiry">견적 문의</a></li>
+          <li><a href="#inquiry">카탈로그 요청</a></li>
+          <li><a href="#inquiry">A/S 접수</a></li>
+          <li><a href="tel:03180001234">031-8000-1234</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-info">
+      <span>상호 한빛정밀산업(주)</span><span>대표 김한빛</span><span>사업자등록번호 000-00-00000</span><span>본사 경기도 화성시 마도로 118</span><span>대표전화 031-8000-1234</span>
+    </div>
+    <div class="demo-note"><b>데모 안내</b> — 이 사이트는 <b>Plabs</b>가 제작한 B2B 기업 홈페이지 리뉴얼 데모입니다. 한빛정밀산업은 가상의 기업이며, 표시된 제품·수치·인증·고객사는 모두 예시입니다.</div>
+    <div class="f-bot">
+      <span>© 2026 Hanbit Precision Industries. All rights reserved.</span>
+      <span>개인정보처리방침 · 이용약관 · 이메일무단수집거부</span>
+    </div>
+  </div>
+</footer>
+
+<div class="demo-badge"><i aria-hidden="true"></i> DEMO · Plabs</div>
+
+<!-- product detail modal -->
+<div class="modal" id="pModal" aria-hidden="true">
+  <div class="modal-bg" data-mclose></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+    <button class="modal-x" data-mclose aria-label="닫기">✕</button>
+    <div class="m-hero" id="pmArt"></div>
+    <div class="m-body">
+      <h3 id="pmTitle">—</h3>
+      <p class="m-lead" id="pmLead"></p>
+      <div class="m-sec">
+        <h4>주요 사양</h4>
+        <dl class="spec-list" id="pmSpecs"></dl>
+      </div>
+      <div class="m-sec">
+        <h4>핵심 기능</h4>
+        <ul class="m-feats" id="pmFeats"></ul>
+      </div>
+      <div class="m-sec">
+        <h4>적용 분야</h4>
+        <div class="m-chips" id="pmChips"></div>
+      </div>
+      <div class="m-cta">
+        <button class="btn btn-primary" id="pmQuote">이 제품 견적 요청</button>
+        <button class="btn btn-ghost" id="pmCatalog">카탈로그 받기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- confirmation modal -->
+<div class="modal" id="okModal" aria-hidden="true">
+  <div class="modal-bg" data-okclose></div>
+  <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="okTitle">
+    <div class="confirm-ico" aria-hidden="true">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+    </div>
+    <h3 id="okTitle">문의가 접수되었습니다</h3>
+    <p class="csub" id="okSub">담당 기술영업 담당자가 영업일 기준 24시간 내에 연락드립니다.</p>
+    <div class="receipt" id="okReceipt"></div>
+    <p class="note">※ 이 사이트는 데모입니다. 실제로 접수·발송되지는 않으며, 입력하신 정보는 어디에도 저장되지 않습니다.</p>
+    <button class="btn btn-primary" data-okclose>확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+
+  /* ---------------- data ---------------- */
+  var ART = {
+    cnc: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a1b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f7fc"/><stop offset="1" stop-color="#b9cbdd"/></linearGradient><linearGradient id="a1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc4f2" stop-opacity=".7"/><stop offset="1" stop-color="#2f6f9f" stop-opacity=".35"/></linearGradient></defs><ellipse cx="200" cy="205" rx="128" ry="11" fill="#0d2036" opacity=".13"/><rect x="76" y="186" width="248" height="14" rx="4" fill="#48627c"/><rect x="88" y="200" width="22" height="10" rx="2" fill="#3a4f66"/><rect x="290" y="200" width="22" height="10" rx="2" fill="#3a4f66"/><rect x="86" y="74" width="228" height="112" rx="7" fill="url(#a1b)" stroke="#93aec7"/><rect x="128" y="90" width="128" height="76" rx="3" fill="#1b3b58"/><rect x="128" y="90" width="128" height="76" rx="3" fill="url(#a1g)"/><rect x="180" y="97" width="14" height="28" rx="2" fill="#d5e3f1"/><path d="M184 125l-4 9h8z" fill="#e8f1fa"/><rect x="150" y="158" width="80" height="7" rx="2" fill="#8ba3bb"/><rect x="172" y="150" width="34" height="9" rx="2" fill="#ef6c1f"/><rect x="268" y="98" width="38" height="44" rx="3" fill="#12314c"/><rect x="273" y="103" width="28" height="24" rx="2" fill="#1f4f76"/><path d="M278 120l5-6 5 4 6-8" stroke="#6fe0b4" stroke-width="1.4" fill="none"/><rect x="86" y="174" width="228" height="5" fill="#ef6c1f" opacity=".9"/><g fill="#6e8aa4"><rect x="96" y="50" width="9" height="18" rx="2"/><rect x="110" y="50" width="9" height="18" rx="2"/><rect x="124" y="50" width="9" height="18" rx="2"/></g><rect x="92" y="66" width="128" height="7" rx="2" fill="#6e8aa4"/></svg>'; },
+    grinder: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f8fc"/><stop offset="1" stop-color="#b6c9dc"/></linearGradient><radialGradient id="a2w" cx="50%" cy="50%" r="50%"><stop offset=".6" stop-color="#dfe9f3"/><stop offset="1" stop-color="#a9bccf"/></radialGradient></defs><ellipse cx="200" cy="207" rx="126" ry="11" fill="#0d2036" opacity=".13"/><rect x="70" y="188" width="260" height="14" rx="4" fill="#47617b"/><rect x="84" y="86" width="120" height="102" rx="6" fill="url(#a2b)" stroke="#93aec7"/><rect x="96" y="98" width="42" height="26" rx="2" fill="#1b3b58"/><path d="M100 118l7-8 6 5 8-11" stroke="#6fe0b4" stroke-width="1.4" fill="none"/><circle cx="200" cy="132" r="40" fill="#24405a"/><circle cx="200" cy="132" r="30" fill="url(#a2w)"/><circle cx="200" cy="132" r="8" fill="#5d7c99"/><g stroke="#9fb4c9" stroke-width="2"><path d="M200 100v-9M200 173v-9M168 132h-9M241 132h-9"/></g><rect x="150" y="176" width="120" height="12" rx="3" fill="#6d89a4"/><rect x="270" y="120" width="46" height="66" rx="4" fill="#e6eef7" stroke="#9db3c8"/><g stroke="#8aa1b7"><path d="M280 134h26M280 144h26M280 154h18"/></g><circle cx="292" cy="172" r="6" fill="#ef6c1f"/><rect x="70" y="58" width="260" height="8" rx="3" fill="#6a86a1"/><rect x="70" y="70" width="8" height="120" fill="#6a86a1"/><rect x="322" y="70" width="8" height="120" fill="#6a86a1"/></svg>'; },
+    robot: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f9fd"/><stop offset="1" stop-color="#c3d4e4"/></linearGradient><linearGradient id="a3r" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ef6c1f"/></linearGradient></defs><ellipse cx="200" cy="208" rx="132" ry="11" fill="#0d2036" opacity=".13"/><rect x="64" y="190" width="272" height="13" rx="4" fill="#46607a"/><rect x="86" y="172" width="70" height="18" rx="3" fill="#8ba3bb"/><rect x="240" y="172" width="70" height="18" rx="3" fill="#8ba3bb"/><rect x="86" y="168" width="70" height="6" fill="#6f8aa4"/><rect x="240" y="168" width="70" height="6" fill="#6f8aa4"/><rect x="90" y="94" width="54" height="78" rx="6" fill="url(#a3r)"/><circle cx="117" cy="112" r="14" fill="#12314c"/><circle cx="117" cy="112" r="6" fill="#6fb2ff"/><path d="M117 94V70" stroke="#ef6c1f" stroke-width="11" stroke-linecap="round"/><path d="M117 70l62-26" stroke="#ef6c1f" stroke-width="11" stroke-linecap="round"/><path d="M179 44l58 22 4 40" stroke="#ef6c1f" stroke-width="9" stroke-linecap="round" fill="none"/><rect x="231" y="100" width="24" height="34" rx="3" fill="#2b4a66"/><rect x="234" y="133" width="4" height="12" fill="#93aec7"/><rect x="248" y="133" width="4" height="12" fill="#93aec7"/><circle cx="224" cy="118" r="3" fill="#6fe0b4"/><ellipse cx="203" cy="70" rx="40" ry="4" fill="#8ba3bb" opacity=".45"/><rect x="186" y="172" width="28" height="18" rx="2" fill="#3b5875"/><g fill="#6fb2ff" opacity=".8"><circle cx="268" cy="60" r="2.6"/><circle cx="282" cy="72" r="1.8"/></g></svg>'; },
+    vision: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f9fd"/><stop offset="1" stop-color="#becfdf"/></linearGradient><linearGradient id="a4c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5b8cba"/><stop offset="1" stop-color="#2b4f72"/></linearGradient></defs><ellipse cx="200" cy="209" rx="130" ry="10" fill="#0d2036" opacity=".13"/><rect x="70" y="120" width="260" height="16" rx="3" fill="url(#a4c)"/><g fill="#93aec7"><circle cx="88" cy="156" r="7"/><circle cx="130" cy="156" r="7"/><circle cx="172" cy="156" r="7"/><circle cx="214" cy="156" r="7"/><circle cx="256" cy="156" r="7"/><circle cx="298" cy="156" r="7"/><rect x="80" y="158" width="226" height="4" rx="2"/></g><g fill="#c9d8e7"><rect x="106" y="104" width="26" height="16" rx="2"/><rect x="160" y="100" width="30" height="20" rx="2"/><rect x="222" y="104" width="24" height="16" rx="2"/><rect x="268" y="100" width="30" height="20" rx="2"/></g><path d="M204 124v-16h-8v-10" stroke="#ef6c1f" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="150" y="34" width="108" height="52" rx="6" fill="#1a3a56"/><rect x="160" y="44" width="88" height="32" rx="3" fill="#0d2a42"/><circle cx="204" cy="60" r="10" fill="#2b4f72"/><circle cx="204" cy="60" r="4" fill="#6fb2ff"/><g stroke="#6fb2ff" stroke-width="1.6" fill="none" opacity=".85"><path d="M204 74l-34 26M204 74l34 26M204 74v-0"/></g><g stroke="#6fb2ff" stroke-width="1.2" opacity=".4"><path d="M150 96h108" stroke-dasharray="4 5"/></g><rect x="88" y="44" width="48" height="60" rx="4" fill="url(#a4b)" stroke="#93aec7"/><g stroke="#7c95ae"><path d="M96 58h30M96 68h30M96 78h22M96 88h26"/></g><path d="M110 126v10" stroke="#ef6c1f" stroke-width="2.4"/></svg>'; },
+    conveyor: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a5b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c82a6"/><stop offset="1" stop-color="#2f4d6b"/></linearGradient><linearGradient id="a5x" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f0e6"/><stop offset="1" stop-color="#cdb99a"/></linearGradient></defs><ellipse cx="200" cy="209" rx="134" ry="10" fill="#0d2036" opacity=".13"/><rect x="56" y="150" width="288" height="14" rx="7" fill="url(#a5b)"/><g fill="#8ba3bb"><circle cx="76" cy="178" r="9"/><circle cx="120" cy="178" r="9"/><circle cx="164" cy="178" r="9"/><circle cx="208" cy="178" r="9"/><circle cx="252" cy="178" r="9"/><circle cx="296" cy="178" r="9"/><circle cx="324" cy="178" r="9"/></g><g fill="#c5d5e4"><rect x="92" y="128" width="40" height="22" rx="2"/><rect x="152" y="124" width="44" height="26" rx="2"/><rect x="216" y="128" width="38" height="22" rx="2"/></g><rect x="288" y="112" width="46" height="38" rx="3" fill="url(#a5x)"/><path d="M300 112v38M312 112v38" stroke="#b8a483" stroke-width="1.4"/><rect x="196" y="72" width="12" height="52" fill="#6f8aa4"/><rect x="164" y="56" width="76" height="18" rx="3" fill="#2b4a66"/><circle cx="182" cy="65" r="3" fill="#6fe0b4"/><circle cx="194" cy="65" r="3" fill="#ef6c1f"/><path d="M202 74v14" stroke="#ef6c1f" stroke-width="2"/><g fill="#8ba3bb"><rect x="60" y="94" width="8" height="56"/></g><rect x="44" y="84" width="84" height="8" rx="2" fill="#7f99b2"/><g fill="#6fb2ff" opacity=".7"><circle cx="330" cy="70" r="2.4"/><circle cx="342" cy="84" r="1.6"/></g></svg>'; },
+    cmm: function(){ return '<svg viewBox="0 0 400 236" aria-hidden="true"><defs><linearGradient id="a6b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f9fd"/><stop offset="1" stop-color="#c0d1e2"/></linearGradient><linearGradient id="a6g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc8ef" stop-opacity=".55"/><stop offset="1" stop-color="#39709c" stop-opacity=".3"/></linearGradient></defs><ellipse cx="200" cy="208" rx="130" ry="11" fill="#0d2036" opacity=".13"/><rect x="66" y="188" width="268" height="14" rx="4" fill="#46607a"/><rect x="86" y="150" width="230" height="38" rx="3" fill="#dbe6f1" stroke="#a6bccf"/><g stroke="#b6c9d9"><path d="M100 158v22M130 158v22M160 158v22M190 158v22M220 158v22M250 158v22M280 158v22"/></g><rect x="96" y="66" width="10" height="90" fill="#5f7d99"/><rect x="300" y="66" width="10" height="90" fill="#5f7d99"/><rect x="96" y="52" width="214" height="16" rx="3" fill="#2f4d6b"/><rect x="152" y="68" width="52" height="42" rx="3" fill="url(#a6b)" stroke="#9db3c8"/><rect x="164" y="76" width="28" height="14" rx="2" fill="#1b3b58"/><path d="M178 110v22" stroke="#7f99b2" stroke-width="3"/><path d="M178 132l-5 10h10z" fill="#ef6c1f"/><rect x="150" y="142" width="56" height="8" rx="1.5" fill="#b8cbdc"/><rect x="236" y="120" width="60" height="30" rx="3" fill="#1a3a56"/><path d="M244 138l8-10 8 7 10-13 8 12 8-6" stroke="#6fe0b4" stroke-width="1.6" fill="none"/><g stroke="#eaf2fa" stroke-width="1.4" opacity=".85"><path d="M178 44v-16M150 58h-14M250 58h14"/></g></svg>'; }
+  };
+
+  var products = [
+    { id:'v5', art:'cnc', cat:'정밀가공장비', name:'HB-V5 5축 정밀가공기', tagline:'복잡한 형상을 한 번의 셋업으로. 항공·의료 부품의 정답.', short:['이송 800×600×500','±1.5µm','20,000rpm'],
+      lead:'동시 5축 제어와 열변형 실시간 보정으로, 5면 가공이 필요한 복잡 형상 부품을 단일 셋업에 완성합니다. 항공·의료·반도체 금형에서 표준으로 쓰이는 모델입니다.',
+      specs:{'분류':'5축 동시 제어 머시닝센터','이송 거리':'800 × 600 × 500 mm','반복 정밀도':'±1.5 µm','스핀들':'20,000 rpm (내장형)','제어 방식':'자체 5축 보정 컨트롤러','소비 전력':'22 kW','설치 면적':'3.4 × 2.8 m','표준 납기':'4주','참고 가격대':'1억 8천만 원대~'},
+      feats:['동시 5축 + 회전 테이블','열변형 실시간 보정','공구 수명 모니터링','MES 연동 인터페이스','자동 공구 교환 32공구','야간 무인 가동 대응'],
+      chips:['항공 부품','의료 기기','반도체 금형','터빈 블레이드'] },
+    { id:'g7', art:'grinder', cat:'정밀가공장비', name:'HB-G7 초정밀 연삭기', tagline:'나노 단위 표면 거칠기를 안정적으로 재현합니다.', short:['Ra 0.02µm','±0.8µm','자동 드레싱'],
+      lead:'정밀 베어링·유압 부품의 최종 공정을 담당하는 초정밀 연삭기입니다. 자동 드레싱과 인프로세스 게이지로 배치 간 편차를 줄입니다.',
+      specs:{'분류':'초정밀 원통 연삭기','최대 가공경':'Ø 320 mm','표면 거칠기':'Ra 0.02 µm','반복 정밀도':'±0.8 µm','스핀들':'8,000 rpm','소비 전력':'15 kW','설치 면적':'2.6 × 2.2 m','표준 납기':'6주','참고 가격대':'1억 2천만 원대~'},
+      feats:['인프로세스 측정 게이지','자동 드레싱 사이클','절삭유 온도 제어','진동 절연 베드','배치별 품질 리포트'],
+      chips:['베어링','유압 부품','자동차 구동계','공구 제조'] },
+    { id:'r3', art:'robot', cat:'자동화시스템', name:'HB-R3 로봇 자동화 셀', tagline:'3대 장비를 1명이 운전하는 라인으로.', short:['6축 로봇','3대 동시','무인 야간'],
+      lead:'가공기·검사기·이송을 하나의 셀로 묶어 인원 의존도를 낮춥니다. 표준 셀 3종과 주문 설계로 4주 내 설치됩니다.',
+      specs:{'분류':'로봇 가공 자동화 셀','로봇':'6축 20kg급','대상 장비':'최대 3대','반복 정밀도':'±0.03 mm','제어':'PLC + 셀 컨트롤러','소비 전력':'9 kW','설치 면적':'5.0 × 4.0 m','표준 납기':'10주','참고 가격대':'8천만 원대~'},
+      feats:['장비 간 핸드셰이크 표준화','비전 위치 보정','야간 무인 운전','생산 실적 실시간 집계','안전 펜스·인터록 일체'],
+      chips:['자동차 부품','전자 부품','금형 가공','소량 다품종'] },
+    { id:'c5', art:'conveyor', cat:'자동화시스템', name:'HB-C5 스마트 물류 라인', tagline:'공정 사이의 대기 시간을 없앱니다.', short:['모듈 3종','최대 60m','실시간 추적'],
+      lead:'모듈형 컨베이어와 셔틀, 버퍼로 구성되는 공정 간 물류 라인입니다. 개별 제품의 위치를 실시간 추적해 병목을 시각화합니다.',
+      specs:{'분류':'모듈형 공정 물류 시스템','최대 연장':'60 m','반송 속도':'최대 40 m/min','적재 중량':'건당 25 kg','제어':'분산 IO + 통합 HMI','소비 전력':'5 kW','설치 면적':'현장 설계','표준 납기':'8주','참고 가격대':'5천만 원대~'},
+      feats:['모듈 조합식 확장','제품 단위 위치 추적','버퍼·셔틀 자동 배분','병목 구간 시각화','설비 추가 시 부분 증설'],
+      chips:['조립 라인','포장 공정','검사 전후 이송','창고 연계'] },
+    { id:'i9', art:'vision', cat:'검사장비', name:'HB-I9 비전 검사 시스템', tagline:'사람이 놓치는 미세 결함까지 전수 검사.', short:['5µm 해상도','99.7% 검출','MES 연동'],
+      lead:'고해상도 카메라와 자체 결함 학습 모델로 외관·치수·조립 상태를 전수 검사합니다. 검사 결과는 MES로 자동 전송됩니다.',
+      specs:{'분류':'인라인 비전 검사 시스템','카메라 해상도':'5 µm/pixel','검사 속도':'최대 120 ea/min','검출 항목':'외관·치수·조립','분류 알고리즘':'자체 결함 학습 모델','소비 전력':'3.5 kW','설치 면적':'1.8 × 1.2 m','표준 납기':'6주','참고 가격대':'6천만 원대~'},
+      feats:['다중 조명 채널','결함 유형 자동 분류','검사 이미지 90일 보관','MES·ERP 연동','모델 교체 5분 이내'],
+      chips:['전자 부품','사출품','표면 처리','조립 검사'] },
+    { id:'m2', art:'cmm', cat:'검사장비', name:'HB-M2 3차원 측정기', tagline:'가공 데이터와 측정 데이터를 같은 기준으로.', short:['측정 600mm','±2.2µm','자동 측정'],
+      lead:'가공기와 동일한 좌표계 기준으로 측정해, 가공-측정 간 기준 차이를 없앴습니다. 자동 측정 프로그램으로 반복 측정 시간을 줄입니다.',
+      specs:{'분류':'브리지형 3차원 측정기','측정 범위':'600 × 800 × 500 mm','정밀도':'±2.2 µm','최대 적재':'500 kg','제어':'자동 측정 프로그램','소비 전력':'2.8 kW','설치 면적':'2.0 × 1.6 m','표준 납기':'5주','참고 가격대':'9천만 원대~'},
+      feats:['가공기와 좌표계 공유','자동 측정 시퀀스','측정 리포트 자동 생성','온도 보상','CAD 비교 측정'],
+      chips:['금형','항공 부품','정밀 기구','수입 검사'] }
+  ];
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+
+  var grid = document.getElementById('pgrid');
+  var countEl = document.getElementById('pcount');
+  var currentCat = 'all';
+  var cmpSel = [];
+
+  function renderProducts(cat){
+    var list = products.filter(function(p){ return cat === 'all' || p.cat === cat; });
+    grid.innerHTML = list.map(function(p, i){
+      var on = cmpSel.indexOf(p.id) > -1;
+      return '<article class="p-card" style="animation-delay:' + (i*40) + 'ms">' +
+        '<div class="p-art">' + ART[p.art]() +
+          '<span class="tag">' + esc(p.cat) + '</span>' +
+          '<span class="num">' + String(i+1).padStart(2,'0') + '</span>' +
+        '</div>' +
+        '<div class="p-body">' +
+          '<h3>' + esc(p.name) + '</h3>' +
+          '<p>' + esc(p.tagline) + '</p>' +
+          '<div class="p-specs">' + p.short.map(function(s){ return '<span>' + esc(s) + '</span>'; }).join('') + '</div>' +
+          '<div class="p-foot">' +
+            '<button class="p-link" data-detail="' + p.id + '">상세 보기' +
+              '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>' +
+            '</button>' +
+            '<button class="cmp-add" data-cmp="' + p.id + '" aria-pressed="' + on + '">' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>비교' +
+            '</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+    }).join('') || '<div class="p-empty">해당 분류의 제품이 없습니다.</div>';
+    countEl.innerHTML = (cat === 'all' ? '전체' : esc(cat)) + ' <b>' + list.length + '</b>개 제품';
+  }
+
+  document.getElementById('pfilters').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if(!b) return;
+    currentCat = b.dataset.cat;
+    [].forEach.call(this.querySelectorAll('.chip'), function(c){ c.setAttribute('aria-pressed', String(c === b)); });
+    renderProducts(currentCat);
+  });
+
+  grid.addEventListener('click', function(e){
+    var d = e.target.closest('[data-detail]');
+    if(d){ openProduct(d.dataset.detail); return; }
+    var c = e.target.closest('[data-cmp]');
+    if(c){ toggleCompare(c.dataset.cmp, c); }
+  });
+
+  /* comparison selects */
+  var selA = document.getElementById('cmpA'), selB = document.getElementById('cmpB');
+  var optHtml = products.map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + '</option>'; }).join('');
+  selA.innerHTML = optHtml; selB.innerHTML = optHtml;
+  selA.value = 'v5'; selB.value = 'g7';
+
+  var CMP_ROWS = [
+    ['분류', function(p){ return p.specs['분류']; }],
+    ['반복 정밀도', function(p){ return p.specs['반복 정밀도'] || p.specs['정밀도']; }],
+    ['설치 면적', function(p){ return p.specs['설치 면적']; }],
+    ['소비 전력', function(p){ return p.specs['소비 전력']; }],
+    ['표준 납기', function(p){ return p.specs['표준 납기']; }],
+    ['참고 가격대', function(p){ return p.specs['참고 가격대']; }]
+  ];
+
+  function renderCompare(){
+    var a = products.filter(function(p){ return p.id === selA.value; })[0];
+    var b = products.filter(function(p){ return p.id === selB.value; })[0];
+    document.getElementById('thA').textContent = a ? a.name : '—';
+    document.getElementById('thB').textContent = b ? b.name : '—';
+    document.getElementById('cmpBody').innerHTML = CMP_ROWS.map(function(r){
+      var va = a ? r[1](a) : '—', vb = b ? r[1](b) : '—';
+      return '<tr><th scope="row">' + r[0] + '</th><td' + (va !== vb ? ' class="hl"' : '') + '>' + esc(va || '—') + '</td><td' + (va !== vb ? ' class="hl"' : '') + '>' + esc(vb || '—') + '</td></tr>';
+    }).join('');
+  }
+  selA.addEventListener('change', renderCompare);
+  selB.addEventListener('change', renderCompare);
+  renderCompare();
+
+  function toggleCompare(id, btn){
+    var i = cmpSel.indexOf(id);
+    if(i > -1){ cmpSel.splice(i, 1); }
+    else {
+      if(cmpSel.length >= 2){ toast('비교는 2개까지 선택할 수 있습니다. 먼저 선택된 제품이 해제됩니다.'); cmpSel.shift(); }
+      cmpSel.push(id);
+    }
+    [].forEach.call(grid.querySelectorAll('[data-cmp]'), function(b){ b.setAttribute('aria-pressed', String(cmpSel.indexOf(b.dataset.cmp) > -1)); });
+    if(cmpSel[0]) selA.value = cmpSel[0];
+    if(cmpSel[1]) selB.value = cmpSel[1];
+    renderCompare();
+    if(cmpSel.length){
+      toast('비교표에 반영했습니다 · ' + cmpSel.length + '개 선택');
+      document.getElementById('compare').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  /* modal */
+  var pModal = document.getElementById('pModal');
+  var lastFocus = null;
+
+  function openProduct(id){
+    var p = products.filter(function(x){ return x.id === id; })[0];
+    if(!p) return;
+    lastFocus = document.activeElement;
+    document.getElementById('pmArt').innerHTML = '<span class="tag">' + esc(p.cat) + '</span>' + ART[p.art]();
+    document.getElementById('pmTitle').textContent = p.name;
+    document.getElementById('pmLead').textContent = p.lead;
+    document.getElementById('pmSpecs').innerHTML = Object.keys(p.specs).map(function(k){
+      return '<div><dt>' + esc(k) + '</dt><dd>' + esc(p.specs[k]) + '</dd></div>';
+    }).join('');
+    document.getElementById('pmFeats').innerHTML = p.feats.map(function(f){
+      return '<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' + esc(f) + '</li>';
+    }).join('');
+    document.getElementById('pmChips').innerHTML = p.chips.map(function(c){ return '<span>' + esc(c) + '</span>'; }).join('');
+    document.getElementById('pmQuote').dataset.product = p.name;
+    document.getElementById('pmCatalog').dataset.product = p.name;
+    openModal(pModal);
+  }
+
+  function openModal(m){
+    m.classList.add('open'); m.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    var f = m.querySelector('.modal-x, button'); if(f) f.focus();
+  }
+  function closeModal(m){
+    m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    if(lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  pModal.addEventListener('click', function(e){
+    if(e.target.closest('[data-mclose]')) closeModal(pModal);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      if(pModal.classList.contains('open')) closeModal(pModal);
+      if(okModal.classList.contains('open')) closeModal(okModal);
+      if(drawer.classList.contains('open')) closeDrawer();
+    }
+  });
+
+  function goInquiry(productName, type){
+    closeModal(pModal);
+    var sel = document.getElementById('interest');
+    sel.value = productName || '';
+    if(type){
+      [].forEach.call(document.querySelectorAll('input[name="itype"]'), function(r){ r.checked = (r.value === type); });
+    }
+    setTimeout(function(){
+      document.getElementById('inquiry').scrollIntoView({behavior:'smooth', block:'start'});
+      document.getElementById('company').focus({preventScroll:true});
+    }, 120);
+  }
+  document.getElementById('pmQuote').addEventListener('click', function(){ goInquiry(this.dataset.product, '견적 요청'); });
+  document.getElementById('pmCatalog').addEventListener('click', function(){ goInquiry(this.dataset.product, '카탈로그 요청'); });
+
+  /* ---------------- form ---------------- */
+  var interest = document.getElementById('interest');
+  interest.innerHTML = '<option value="">선택해 주세요</option>' + products.map(function(p){ return '<option value="' + esc(p.name) + '">' + esc(p.name) + '</option>'; }).join('') + '<option value="주문 설계 (복수 장비)">주문 설계 (복수 장비)</option>';
+
+  var form = document.getElementById('inqForm');
+  var submitBtn = document.getElementById('submitBtn');
+
+  function setErr(fieldId, on){
+    var el = document.getElementById(fieldId);
+    if(!el) return;
+    el.classList.toggle('err', !!on);
+  }
+  ['company','name','tel','email','message'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', function(){ setErr('f-' + id, false); });
+  });
+  document.getElementById('agree').addEventListener('change', function(){ document.getElementById('agreeWrap').classList.remove('err'); });
+
+  function validPhone(v){ return /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(v.replace(/\s/g,'')); }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true;
+    var v = {
+      company: document.getElementById('company').value.trim(),
+      name: document.getElementById('name').value.trim(),
+      tel: document.getElementById('tel').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      msg: document.getElementById('message').value.trim()
+    };
+    if(!v.company){ setErr('f-company', true); ok = false; }
+    if(!v.name){ setErr('f-name', true); ok = false; }
+    if(!validPhone(v.tel)){ setErr('f-tel', true); ok = false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.email)){ setErr('f-email', true); ok = false; }
+    if(v.msg.length < 10){ setErr('f-msg', true); ok = false; }
+    if(!document.getElementById('agree').checked){ document.getElementById('agreeWrap').classList.add('err'); ok = false; toast('개인정보 수집·이용 동의가 필요합니다.'); }
+
+    if(!ok){
+      var firstErr = form.querySelector('.field.err, .agree.err');
+      if(firstErr) firstErr.scrollIntoView({behavior:'smooth', block:'center'});
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span class="spinner" aria-hidden="true"></span> 접수 중…';
+
+    setTimeout(function(){
+      var type = document.querySelector('input[name="itype"]:checked').value;
+      var now = new Date();
+      var ymd = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+      var rno = 'HB-' + ymd + '-' + String(Math.floor(Math.random()*9000)+1000);
+      var rows = [
+        ['접수번호', '<span class="rno">' + rno + '</span>'],
+        ['문의 유형', type],
+        ['회사 / 담당자', esc(v.company) + ' · ' + esc(v.name)],
+        ['관심 제품', esc(interest.value || '미선택')],
+        ['회신 연락처', esc(v.tel) + ' / ' + esc(v.email)]
+      ];
+      document.getElementById('okReceipt').innerHTML = rows.map(function(r){ return '<div><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('');
+      document.getElementById('okSub').textContent = (type === '카탈로그 요청')
+        ? '요청하신 카탈로그를 담당자가 확인 후 이메일로 보내드립니다. 영업일 기준 24시간 내 회신합니다.'
+        : '담당 기술영업 담당자가 영업일 기준 24시간 내에 연락드립니다. 급한 건은 031-8000-1234로 연락 주세요.';
+      openModal(okModal);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '문의 접수하기';
+      form.reset();
+    }, 1100);
+  });
+
+  var okModal = document.getElementById('okModal');
+  okModal.addEventListener('click', function(e){ if(e.target.closest('[data-okclose]')) closeModal(okModal); });
+
+  /* ---------------- toast ---------------- */
+  var toastEl = document.getElementById('toast'), toastMsg = document.getElementById('toastMsg'), toastT;
+  function toast(msg){
+    toastMsg.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 3200);
+  }
+
+  /* ---------------- drawer ---------------- */
+  var drawer = document.getElementById('drawer');
+  var burger = document.getElementById('burger');
+  function openDrawer(){
+    drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+    burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden';
+    var first = drawer.querySelector('.x-btn'); if(first) first.focus();
+  }
+  function closeDrawer(){
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+    burger.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+    burger.focus();
+  }
+  burger.addEventListener('click', openDrawer);
+  drawer.addEventListener('click', function(e){
+    if(e.target.closest('[data-close]') || e.target.closest('.dlink')) closeDrawer();
+  });
+  drawer.querySelectorAll('.dcta a').forEach(function(a){ a.addEventListener('click', closeDrawer); });
+
+  /* ---------------- reveal & counters ---------------- */
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px'});
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+    var statObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        en.target.querySelectorAll('.num').forEach(function(n){
+          var to = parseFloat(n.dataset.to), dec = String(n.dataset.to).indexOf('.') > -1 ? 1 : 0;
+          var t0 = performance.now(), dur = 1200;
+          function step(t){
+            var p = Math.min(1, (t - t0)/dur);
+            var e = 1 - Math.pow(1-p, 3);
+            n.textContent = (to*e).toFixed(dec);
+            if(p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+        statObs.unobserve(en.target);
+      });
+    }, {threshold:.4});
+    statObs.observe(document.querySelector('.stats'));
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+    document.querySelectorAll('.num').forEach(function(n){ n.textContent = n.dataset.to; });
+  }
+
+  /* sticky nav active (light) */
+  var navLinks = [].slice.call(document.querySelectorAll('nav.main a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if('IntersectionObserver' in window){
+    var navObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var i = sections.indexOf(en.target);
+        if(i < 0) return;
+        navLinks.forEach(function(a,j){ a.classList.toggle('active', i === j); });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ if(s) navObs.observe(s); });
+  }
+
+  /* marquee duplicate */
+  var track = document.getElementById('marqueeTrack');
+  track.innerHTML += track.innerHTML;
+
+  renderProducts('all');
+})();
+</script>
+</body>
+</html>
