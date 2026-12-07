@@ -1036,6 +1036,41 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--ink-3);f
   });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('on')) closeModal(); });
 
+  var RELAYS=[
+    {url:'https://sendm8.com/f/v154jsyytg', timeout:8000,
+     body:function(d){return {'성함/업체명':d.name,'회신 이메일':d.email,'연락처':d.tel||'미입력','원하는 서비스':d.service,'작업 내용':d.message,'email':d.email,'subject':'[Plabs 직거래 문의] '+d.name+' · '+d.service};},
+     ok:function(j){return !!(j&&(j.ok===true||j.success===true));}},
+    {url:ENDPOINT, timeout:8000,
+     body:function(d){return {_subject:'[Plabs 직거래 문의] '+d.name+' · '+d.service,_captcha:'false',_template:'table',_replyto:d.email,'성함/업체명':d.name,'회신 이메일':d.email,'연락처':d.tel||'미입력','원하는 서비스':d.service,'작업 내용':d.message,'접수 경로':'https://plabs-official.github.io/ #direct-inquiry'};},
+     ok:function(j){return !!(j&&(j.success===true||j.success==='true'));}}
+  ];
+  function postOnce(relay,d){
+    return new Promise(function(resolve,reject){
+      var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+      var t=setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error('응답 없음')); },relay.timeout);
+      fetch(relay.url,{
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body:JSON.stringify(relay.body(d)),
+        signal:ctrl?ctrl.signal:undefined
+      }).then(function(r){
+        return r.text().then(function(x){return {status:r.status,text:x};});
+      }).then(function(res){
+        clearTimeout(t);
+        var j=null; try{ j=JSON.parse(res.text); }catch(x){}
+        if(relay.ok(j)){ resolve(j); return; }
+        reject(new Error('응답 코드 '+res.status+(j&&j.message?' · '+j.message:'')));
+      }).catch(function(e){ clearTimeout(t); reject(e); });
+    });
+  }
+  function sendChain(d,i){
+    if(i>=RELAYS.length){ fail(d,'접수 채널 연결 실패'); finish(); return; }
+    postOnce(RELAYS[i],d).then(function(){
+      form.reset(); openModal(d); finish();
+    }).catch(function(){ sendChain(d,i+1); });
+  }
+  function finish(){ btn.disabled=false; btn.innerHTML=sendLabel; }
+
   form.addEventListener('submit',function(e){
     e.preventDefault();
     clearErr();
@@ -1051,39 +1086,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--ink-3);f
       err.innerHTML='개인정보 수집·이용 동의에 체크해 주세요.'; err.classList.add('on'); return;
     }
     btn.disabled=true; btn.textContent='접수 중…';
-    var ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
-    var timer=ctrl?setTimeout(function(){ctrl.abort();},16000):null;
-    var payload={
-      _subject:'[Plabs 직거래 문의] '+d.name+' · '+d.service,
-      _captcha:'false',
-      _template:'table',
-      _replyto:d.email,
-      '성함/업체명':d.name,
-      '회신 이메일':d.email,
-      '연락처':d.tel||'미입력',
-      '원하는 서비스':d.service,
-      '작업 내용':d.message,
-      '접수 경로':'https://plabs-official.github.io/ #direct-inquiry'
-    };
-    fetch(ENDPOINT,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify(payload),
-      signal:ctrl?ctrl.signal:undefined
-    }).then(function(r){
-      return r.text().then(function(t){return {ok:r.ok,status:r.status,text:t};});
-    }).then(function(res){
-      if(timer) clearTimeout(timer);
-      var j=null; try{ j=JSON.parse(res.text); }catch(x){}
-      var ok=res.ok && j && (j.success===true||j.success==='true');
-      if(ok){ form.reset(); openModal(d); }
-      else { fail(d, j&&j.message ? j.message : ('응답 코드 '+res.status)); }
-    }).catch(function(){
-      if(timer) clearTimeout(timer);
-      fail(d,'연결 시간 초과');
-    }).then(function(){
-      btn.disabled=false; btn.innerHTML=sendLabel;
-    });
+    sendChain(d,0);
   });
 })();
 </script>
