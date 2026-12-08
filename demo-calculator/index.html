@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="옵션을 고르면 금액이 바로 계산되는 온라인 견적 계산기와 견적서 발급 화면 데모. Plabs 샘플 데이터로 만든 가상 인쇄 업체 예시입니다.">
+<title>맞춤 견적 계산기 · 프린트랩 (데모)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B4FD8'/%3E%3Cpath d='M9 22V10h6a4 4 0 0 1 0 8H9' stroke='white' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#101828; --ink2:#475467; --ink3:#667085; --ink4:#98A2B3;
+    --line:#E4E7EC; --line2:#D0D5DD;
+    --bg:#F6F7FB; --card:#FFFFFF;
+    --brand:#1B4FD8; --brand2:#0E8FBF; --brand-soft:#EEF3FF;
+    --good:#067647; --good-soft:#ECFDF3;
+    --warn:#B54708; --warn-soft:#FFFAEB;
+    --r:16px; --shadow:0 1px 2px rgba(16,24,40,.06), 0 12px 32px -18px rgba(16,24,40,.28);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+    font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  input,select,textarea{font:inherit;color:inherit}
+  a{color:inherit}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+
+  /* ---------- top bar ---------- */
+  .demo-bar{
+    background:#101828;color:#E7EBF3;font-size:12.5px;letter-spacing:-.01em;
+  }
+  .demo-bar .wrap{display:flex;align-items:center;gap:10px;height:38px}
+  .demo-bar b{color:#fff;font-weight:800;letter-spacing:.1em;font-size:11.5px}
+  .demo-bar span{color:#A9B4C7}
+  .demo-bar .grow{flex:1}
+  .demo-bar a{color:#B9C6E4;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:1px}
+  .demo-bar a:hover{color:#fff}
+  .demo-bar .tag{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700;color:#DCE4F5}
+
+  header.site{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  header.site .wrap{display:flex;align-items:center;gap:14px;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo i{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#1B4FD8,#0E8FBF);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:15px}
+  .logo b{font-size:18px;letter-spacing:-.03em}
+  .logo em{font-style:normal;display:block;font-size:10.5px;color:var(--ink4);letter-spacing:.02em;margin-top:-2px}
+  nav.top{display:flex;gap:22px;margin-left:18px}
+  nav.top a{font-size:14px;color:var(--ink2);text-decoration:none;font-weight:600}
+  nav.top a:hover{color:var(--brand)}
+  .hd-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .hd-phone{font-size:13px;color:var(--ink2);font-weight:700}
+  .hd-phone small{display:block;font-size:10.5px;color:var(--ink4);font-weight:600}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;transition:transform .15s, box-shadow .2s, background .2s}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 18px -10px rgba(27,79,216,.8)}
+  .btn-primary:hover{background:#1743BA;transform:translateY(-1px)}
+  .btn-ghost{background:#fff;border:1px solid var(--line2);color:var(--ink2)}
+  .btn-ghost:hover{border-color:#98A2B3;color:var(--ink)}
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,#fff 0%,#F6F7FB 100%);border-bottom:1px solid var(--line);padding:34px 0 26px}
+  .hero .wrap{display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+  .hero .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--brand);background:var(--brand-soft);border:1px solid #D9E3FF;padding:5px 10px;border-radius:999px}
+  .hero h1{font-size:clamp(1.5rem,2.6vw,2rem);letter-spacing:-.045em;margin:12px 0 8px;line-height:1.28}
+  .hero p{margin:0;color:var(--ink3);font-size:14.5px;max-width:62ch}
+  .hero .steps{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink4);font-weight:700;white-space:nowrap}
+  .hero .steps b{color:var(--ink2)}
+  .hero .steps i{width:16px;height:1px;background:var(--line2);display:block}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 372px;gap:22px;align-items:start;padding:26px 0 60px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .panel + .panel{margin-top:16px}
+  .p-head{display:flex;align-items:center;gap:11px;padding:18px 20px 0}
+  .p-head .no{width:24px;height:24px;border-radius:8px;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+  .p-head h2{font-size:16px;margin:0;letter-spacing:-.03em}
+  .p-head .hint{margin-left:auto;font-size:12px;color:var(--ink4);font-weight:600}
+  .p-body{padding:16px 20px 20px}
+
+  /* product cards */
+  .prods{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .prod{border:1.5px solid var(--line);border-radius:13px;padding:13px 12px;text-align:left;background:#fff;transition:border-color .18s, box-shadow .18s, transform .18s;position:relative}
+  .prod:hover{border-color:#B9C6E4;transform:translateY(-1px)}
+  .prod.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,79,216,.1)}
+  .prod .ic{width:32px;height:32px;border-radius:9px;background:#F2F5FA;display:grid;place-items:center;margin-bottom:8px;color:var(--ink2)}
+  .prod.on .ic{background:var(--brand-soft);color:var(--brand)}
+  .prod b{display:block;font-size:14px;letter-spacing:-.02em}
+  .prod span{display:block;font-size:11.5px;color:var(--ink4);margin-top:2px;font-weight:600}
+
+  /* radios as chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font-size:13.5px;font-weight:700;color:var(--ink2);display:inline-flex;align-items:center;gap:7px;background:#fff;transition:.16s}
+  .chip:hover{border-color:#B9C6E4}
+  .chip.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand)}
+  .chip small{font-size:11.5px;font-weight:700;color:var(--ink4)}
+  .chip.on small{color:#3B67E0}
+  .chip input{display:none}
+
+  /* size */
+  .size-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field label{font-size:12px;font-weight:700;color:var(--ink3)}
+  .input-box{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:11px;background:#fff;overflow:hidden;transition:border-color .16s, box-shadow .16s}
+  .input-box:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,79,216,.1)}
+  .input-box input{width:86px;border:0;padding:10px 4px 10px 12px;font-size:15px;font-weight:700;text-align:right;outline:none;background:transparent}
+  .input-box input::-webkit-outer-spin-button,.input-box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .input-box em{font-style:normal;font-size:12.5px;color:var(--ink4);padding:0 11px 0 4px;font-weight:700}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .preset{font-size:12px;font-weight:700;color:var(--ink3);border:1px solid var(--line);border-radius:8px;padding:5px 9px;background:#fff}
+  .preset:hover{border-color:#B9C6E4;color:var(--brand)}
+  .area-note{margin-left:auto;font-size:12.5px;color:var(--ink3);font-weight:700;background:#F7F9FC;border:1px dashed var(--line2);border-radius:10px;padding:8px 12px}
+  .area-note b{color:var(--ink)}
+
+  /* qty */
+  .qty{display:flex;align-items:center;gap:0;border:1.5px solid var(--line);border-radius:11px;width:142px;overflow:hidden;background:#fff}
+  .qty button{width:40px;height:41px;font-size:18px;font-weight:700;color:var(--ink2);display:grid;place-items:center}
+  .qty button:hover{background:#F4F6FA;color:var(--brand)}
+  .qty input{flex:1;border:0;text-align:center;font-size:15px;font-weight:800;outline:none;width:100%;background:transparent}
+  .qty-hint{font-size:12.5px;color:var(--ink4);font-weight:600}
+
+  /* extras */
+  .extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .extra{display:flex;align-items:center;gap:11px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;text-align:left;transition:.16s}
+  .extra:hover{border-color:#B9C6E4}
+  .extra.on{border-color:var(--brand);background:var(--brand-soft)}
+  .cb{width:19px;height:19px;border-radius:6px;border:1.5px solid var(--line2);display:grid;place-items:center;flex:none;background:#fff}
+  .extra.on .cb{background:var(--brand);border-color:var(--brand)}
+  .cb svg{width:11px;height:11px;opacity:0;color:#fff}
+  .extra.on .cb svg{opacity:1}
+  .extra .t{flex:1;min-width:0}
+  .extra .t b{display:block;font-size:13.5px;letter-spacing:-.02em}
+  .extra .t span{display:block;font-size:11.5px;color:var(--ink4);font-weight:600}
+  .extra .p{font-size:12.5px;font-weight:800;color:var(--ink2);white-space:nowrap}
+
+  /* summary */
+  aside.summary{position:sticky;top:82px}
+  .sum-card{background:#0F1B33;color:#E9EEF9;border-radius:18px;padding:20px;box-shadow:0 24px 48px -24px rgba(15,27,51,.7);overflow:hidden;position:relative}
+  .sum-card::after{content:"";position:absolute;inset:-40% -50% auto auto;width:280px;height:280px;background:radial-gradient(circle,rgba(56,132,255,.35),transparent 62%)}
+  .sum-top{display:flex;align-items:center;gap:8px;position:relative}
+  .sum-top b{font-size:12px;letter-spacing:.1em;color:#9FB3D9;font-weight:800}
+  .sum-top .live{margin-left:auto;font-size:11px;font-weight:800;color:#7FE3C0;display:flex;align-items:center;gap:5px}
+  .sum-top .live i{width:6px;height:6px;border-radius:50%;background:#38D39F;box-shadow:0 0 0 3px rgba(56,211,159,.18)}
+  .sum-total{position:relative;margin:14px 0 2px;display:flex;align-items:baseline;gap:6px}
+  .sum-total b{font-size:clamp(1.9rem,3vw,2.35rem);letter-spacing:-.05em;font-weight:800;line-height:1.1}
+  .sum-total span{font-size:14px;color:#9FB3D9;font-weight:700}
+  .sum-sub{font-size:12px;color:#8FA3C8;position:relative}
+  .sum-list{margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:9px;position:relative}
+  .sum-list div{display:flex;justify-content:space-between;gap:10px;font-size:13.2px;color:#B9C8E4}
+  .sum-list div b{color:#EAF0FB;font-weight:700}
+  .sum-list div.disc b{color:#7FE3C0}
+  .sum-list .strong{font-size:14px;color:#fff;font-weight:800;padding-top:9px;border-top:1px dashed rgba(255,255,255,.16);margin-top:2px}
+  .sum-list .vat{font-size:12.5px;color:#8FA3C8}
+  .vat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:12.5px;color:#B9C8E4;position:relative}
+  .switch{width:40px;height:22px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .2s;flex:none}
+  .switch i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+  .switch.on{background:#2F6BFF}
+  .switch.on i{transform:translateX(18px)}
+  .sum-actions{display:grid;gap:8px;margin-top:16px;position:relative}
+  .sum-actions .btn{width:100%;border-radius:11px}
+  .sum-actions .btn-white{background:#fff;color:#0F1B33}
+  .sum-actions .btn-white:hover{background:#EAF0FB}
+  .sum-actions .btn-line{border:1px solid rgba(255,255,255,.28);color:#DCE6F7;background:transparent}
+  .sum-actions .btn-line:hover{background:rgba(255,255,255,.08)}
+  .sum-foot{margin-top:12px;font-size:11.5px;color:#8FA3C8;line-height:1.6;position:relative}
+  .eta{margin-top:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:11px;padding:11px 13px;font-size:12.5px;color:#C7D4EA;display:flex;align-items:center;gap:9px;position:relative}
+  .eta svg{flex:none;color:#7FE3C0}
+  .eta b{color:#fff}
+  .mini-trust{display:grid;gap:8px;margin-top:12px;font-size:12px;color:var(--ink3)}
+  .mini-trust div{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+  .mini-trust svg{flex:none;color:var(--good);margin-top:1px}
+  .mini-trust b{color:var(--ink)}
+
+  /* mobile bar */
+  .mbar{display:none}
+
+  /* modal */
+  .overlay{position:fixed;inset:0;background:rgba(16,24,40,.52);backdrop-filter:blur(3px);z-index:80;display:none;padding:24px;overflow:auto}
+  .overlay.open{display:block}
+  .sheet{max-width:820px;margin:12px auto;background:#fff;border-radius:16px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6);overflow:hidden}
+  .sheet-h{display:flex;align-items:center;gap:10px;padding:15px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+  .sheet-h h3{margin:0;font-size:15.5px;letter-spacing:-.03em}
+  .sheet-h .grow{flex:1}
+  .icon-btn{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink3)}
+  .icon-btn:hover{background:#F4F6FA;color:var(--ink)}
+  .sheet-b{padding:20px;background:#F6F7FB}
+
+  /* quote document */
+  .doc{background:#fff;border:1px solid var(--line2);border-radius:6px;padding:34px 34px 30px;color:#111827;box-shadow:0 10px 24px -18px rgba(16,24,40,.5);position:relative}
+  .doc .wm{position:absolute;inset:auto 18px 14px auto;font-size:10.5px;color:#98A2B3;letter-spacing:.04em}
+  .doc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;border-bottom:2px solid #111827;padding-bottom:14px}
+  .doc-top h4{margin:0;font-size:21px;letter-spacing:.24em;font-weight:800}
+  .doc-top .co{font-size:11.5px;color:#4B5563;line-height:1.7;text-align:right}
+  .doc-meta{display:flex;flex-wrap:wrap;gap:18px;margin:16px 0 18px;font-size:12px;color:#374151}
+  .doc-meta div b{display:block;font-size:10.5px;color:#6B7280;font-weight:700;letter-spacing:.04em;margin-bottom:2px}
+  .doc table{width:100%;border-collapse:collapse;font-size:12.5px}
+  .doc th{background:#F3F4F6;border:1px solid #D1D5DB;padding:7px 9px;text-align:left;font-size:11.5px;color:#374151}
+  .doc td{border:1px solid #D1D5DB;padding:7px 9px;vertical-align:top}
+  .doc td.r,.doc th.r{text-align:right}
+  .doc .sum-tbl{margin-left:auto;width:58%;margin-top:12px}
+  .doc .sum-tbl td{border:0;border-bottom:1px solid #E5E7EB;padding:5px 2px;font-size:12.5px}
+  .doc .sum-tbl tr.total td{border-top:2px solid #111827;border-bottom:0;padding-top:8px;font-size:15px;font-weight:800}
+  .doc-note{margin-top:18px;font-size:11px;color:#6B7280;line-height:1.7;border-top:1px dashed #D1D5DB;padding-top:12px}
+  .doc-note b{color:#374151}
+  .doc-sign{display:flex;justify-content:space-between;align-items:flex-end;margin-top:22px;font-size:11.5px;color:#4B5563}
+  .doc-sign .stamp{width:74px;height:74px;border:2px solid rgba(190,30,45,.5);border-radius:50%;color:rgba(190,30,45,.7);display:grid;place-items:center;font-size:10.5px;text-align:center;line-height:1.3;transform:rotate(-8deg);font-weight:800}
+  .sheet-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+
+  /* inquiry form */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .form-grid .full{grid-column:1/-1}
+  .f label{display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:5px}
+  .f input,.f textarea,.f select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;outline:none;background:#fff}
+  .f input:focus,.f textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(27,79,216,.1)}
+  .f textarea{min-height:96px;resize:vertical;line-height:1.6}
+  .form-note{font-size:11.5px;color:var(--ink4);margin:10px 0 0;line-height:1.6}
+  .done{padding:28px 6px;text-align:center}
+  .done .ck{width:54px;height:54px;border-radius:50%;background:var(--good-soft);color:var(--good);display:grid;place-items:center;margin:0 auto 12px}
+  .done h4{margin:0 0 6px;font-size:17px}
+  .done p{margin:0;color:var(--ink3);font-size:13.5px}
+  .done .demo-note{margin-top:14px;display:inline-block;font-size:12px;font-weight:700;color:var(--warn);background:var(--warn-soft);border:1px solid #FEDF89;border-radius:9px;padding:7px 11px}
+
+  footer.site{border-top:1px solid var(--line);background:#fff;padding:26px 0 40px;font-size:12.5px;color:var(--ink4)}
+  footer.site .wrap{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  footer.site b{color:var(--ink2);letter-spacing:.1em;font-size:11.5px}
+  footer.site a{color:var(--ink3);text-decoration:none;border-bottom:1px solid var(--line2)}
+  footer.site .grow{flex:1}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#101828;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:11px;opacity:0;pointer-events:none;transition:.25s;z-index:120;box-shadow:0 18px 40px -18px rgba(0,0,0,.6)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1024px){
+    .grid{grid-template-columns:minmax(0,1fr)}
+    aside.summary{position:static}
+    .sum-card{padding:18px}
+    .prods{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:760px){
+    .demo-bar .wrap{height:auto;min-height:0;padding:8px 0;flex-wrap:wrap;gap:6px 8px}
+    .demo-bar span{display:none}
+    .demo-bar .tag{display:inline-block}
+    header.site .wrap{height:58px}
+    .logo em{display:none}
+    .logo b{font-size:16.5px}
+    .hd-right .btn{padding:9px 12px;font-size:13px;border-radius:9px;white-space:nowrap}
+    nav.top{display:none}
+    .hd-phone{display:none}
+    .hero .steps{display:none}
+    .p-head{flex-wrap:wrap;row-gap:2px}
+    .p-head h2{white-space:nowrap}
+    .p-head .hint{margin-left:0;order:3;flex-basis:100%;font-size:11.5px}
+    .extras{grid-template-columns:1fr}
+    .size-row{gap:8px}
+    .area-note{width:100%;margin-left:0}
+    .form-grid{grid-template-columns:1fr}
+    .doc{padding:22px 18px}
+    .doc-top{flex-direction:column;gap:8px}
+    .doc-top .co{text-align:left}
+    .doc .sum-tbl{width:100%}
+    .grid{padding-bottom:120px}
+    .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:12px;box-shadow:0 -10px 24px -18px rgba(16,24,40,.5)}
+    .mbar .t{flex:1}
+    .mbar .t small{display:block;font-size:11px;color:var(--ink4);font-weight:700}
+    .mbar .t b{font-size:18px;letter-spacing:-.03em}
+    .mbar .btn{padding:11px 15px}
+  }
+  @media print{
+    body{background:#fff}
+    .demo-bar,header.site,.hero,.grid>div,footer.site,.mbar,.toast,.sheet-h,.sheet-actions{display:none !important}
+    .overlay{position:static;display:block;padding:0;background:#fff;overflow:visible}
+    .sheet{box-shadow:none;border-radius:0;max-width:none;margin:0;border:0}
+    .sheet-b{padding:0;background:#fff}
+    .doc{border:0;box-shadow:none;border-radius:0;padding:0}
+    .doc .wm{color:#9CA3AF}
+    @page{size:A4;margin:16mm}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo-bar">
+  <div class="wrap">
+    <b>PLABS DEMO</b>
+    <span>가상 인쇄 업체 ‘프린트랩’의 샘플 데이터로 만든 견적 계산기 데모입니다.</span>
+    <span class="tag">실제 주문·결제 없음</span>
+    <div class="grow"></div>
+    <a href="https://plabs-official.github.io/" target="_blank" rel="noopener">Plabs 공식 사이트</a>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#" onclick="return false">
+      <i>PL</i>
+      <span><b>프린트랩</b><em>현수막 · 실사출력 · 배너 제작</em></span>
+    </a>
+    <nav class="top">
+      <a href="#" onclick="return false">제작 품목</a>
+      <a href="#" onclick="return false">견적 계산기</a>
+      <a href="#" onclick="return false">디자인 샘플</a>
+      <a href="#" onclick="return false">납기·배송</a>
+    </nav>
+    <div class="hd-right">
+      <div class="hd-phone">02-0000-0000<small>평일 09:00~18:00 (데모)</small></div>
+      <a class="btn btn-ghost" href="#calc">견적 계산하기</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">ONLINE QUOTE</span>
+      <h1>옵션만 고르면, 견적서까지 3분</h1>
+      <p>소재·사이즈·수량·마감을 선택하면 금액이 실시간으로 계산됩니다. 마음에 드는 견적은 그대로 견적서로 인쇄하거나 PDF로 저장할 수 있습니다.</p>
+    </div>
+    <div class="steps">
+      <b>① 옵션 선택</b><i></i><b>② 금액 확인</b><i></i><b>③ 견적서 발급</b>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" id="calc">
+  <div class="grid">
+
+    <!-- ============ left: options ============ -->
+    <div>
+      <section class="panel">
+        <div class="p-head"><span class="no">1</span><h2>제작 품목</h2><span class="hint">품목마다 단가 기준이 다릅니다</span></div>
+        <div class="p-body">
+          <div class="prods" id="prods">
+            <button class="prod on" data-prod="banner">
+              <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="2" y="6" width="20" height="9" rx="1.6"/><path d="M6 15v4M18 15v4"/></svg></span>
+              <b>현수막</b><span>실내·외 대형</span>
+            </button>
+            <button class="prod" data-prod="poster">
+              <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="5" y="2.5" width="14" height="19" rx="1.6"/><path d="M8.5 7h7M8.5 11h7M8.5 15h4"/></svg></span>
+              <b>실사출력</b><span>포스터·패널</span>
+            </button>
+            <button class="prod" data-prod="xbanner">
+              <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 21V4M7 4h10v13H7"/><path d="M4 21h7"/></svg></span>
+              <b>X배너</b><span>60×160 · 거치대 포함</span>
+            </button>
+            <button class="prod" data-prod="wind">
+              <span class="ic"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 21V3"/><path d="M12 5c3-2.5 6-1 6 2s-4 4-6 2M12 5c-3-2.5-6-1-6 2s4 4 6 2"/><circle cx="12" cy="21" r="1.4"/></svg></span>
+              <b>윈드배너</b><span>실외용 · 60×180</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="p-head"><span class="no">2</span><h2>소재 등급</h2><span class="hint" id="gradeHint">옥외용 일반 현수막 기준</span></div>
+        <div class="p-body">
+          <div class="chips" id="grades"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="sizePanel">
+        <div class="p-head"><span class="no">3</span><h2>사이즈</h2><span class="hint" id="sizeHint">가로·세로를 cm로 입력하세요</span></div>
+        <div class="p-body">
+          <div class="size-row" id="sizeRow">
+            <div class="field">
+              <label for="wIn">가로 (cm)</label>
+              <div class="input-box"><input id="wIn" type="number" inputmode="numeric" min="30" max="1200" step="10" value="300"><em>cm</em></div>
+            </div>
+            <div class="field">
+              <label for="hIn">세로 (cm)</label>
+              <div class="input-box"><input id="hIn" type="number" inputmode="numeric" min="30" max="1200" step="10" value="90"><em>cm</em></div>
+            </div>
+            <div class="area-note">
+              면적 <b id="areaOut">2.70</b>㎡ · <span id="unitOut">㎡당 9,000원</span>
+            </div>
+          </div>
+          <div class="presets" id="presets">
+            <button class="preset" data-w="300" data-h="90">가로 3m × 90cm</button>
+            <button class="preset" data-w="500" data-h="90">가로 5m × 90cm</button>
+            <button class="preset" data-w="600" data-h="150">가로 6m × 1.5m</button>
+            <button class="preset" data-w="90" data-h="60">90 × 60cm</button>
+          </div>
+          <p class="form-note" id="minNote" style="margin-top:12px">최소 제작 금액이 있어 아주 작은 사이즈는 최소 금액으로 계산됩니다.</p>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="p-head"><span class="no">4</span><h2>수량</h2><span class="hint">많을수록 장당 단가가 내려갑니다</span></div>
+        <div class="p-body" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+          <div class="qty">
+            <button type="button" id="qMinus" aria-label="수량 줄이기">−</button>
+            <input id="qtyIn" type="number" inputmode="numeric" min="1" max="500" value="1" aria-label="수량">
+            <button type="button" id="qPlus" aria-label="수량 늘리기">+</button>
+          </div>
+          <div class="chips" id="qtyChips">
+            <button class="chip" data-qty="1">1장</button>
+            <button class="chip" data-qty="5">5장</button>
+            <button class="chip" data-qty="10">10장</button>
+            <button class="chip" data-qty="30">30장</button>
+            <button class="chip" data-qty="50">50장</button>
+          </div>
+          <span class="qty-hint" id="qtyDisc">1~4장 · 할인 없음</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="p-head"><span class="no">5</span><h2>마감·옵션</h2><span class="hint">여러 개 선택할 수 있습니다</span></div>
+        <div class="p-body">
+          <div class="extras" id="extras"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="p-head"><span class="no">6</span><h2>디자인·배송</h2><span class="hint">파일만 있으면 디자인 비용은 0원</span></div>
+        <div class="p-body" style="display:grid;gap:16px">
+          <div>
+            <label class="f" style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:7px">디자인</label>
+            <div class="chips" id="designs"></div>
+          </div>
+          <div>
+            <label class="f" style="display:block;font-size:12.5px;font-weight:700;color:var(--ink3);margin-bottom:7px">받는 방법</label>
+            <div class="chips" id="ships"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ right: live summary ============ -->
+    <aside class="summary">
+      <div class="sum-card">
+        <div class="sum-top"><b>실시간 견적</b><span class="live"><i></i>자동 계산</span></div>
+        <div class="sum-total num"><b id="totalOut">0</b><span>원</span></div>
+        <div class="sum-sub" id="totalSub">부가세 포함 · 카드 결제 가능</div>
+
+        <div class="sum-list" id="breakdown">
+          <div><span id="blProd">현수막 300×90cm × 1장</span><b id="blProdAmt">0원</b></div>
+        </div>
+
+        <div class="eta">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3 2"/></svg>
+          <span>예상 납기 <b id="etaOut">영업일 2일</b> · <span id="etaDate">—</span> 수령</span>
+        </div>
+
+        <div class="vat-row">
+          <span>부가세 10% 포함</span>
+          <button class="switch on" id="vatToggle" role="switch" aria-checked="true" aria-label="부가세 포함"><i></i></button>
+        </div>
+
+        <div class="sum-actions">
+          <button class="btn btn-white" id="btnQuote">견적서 미리보기 · 인쇄</button>
+          <button class="btn btn-line" id="btnInquiry">이 견적으로 문의하기</button>
+        </div>
+        <div class="sum-foot">표시 금액은 샘플 단가로 계산한 예시입니다. 실제 제작 단가는 파일 상태·후가공에 따라 달라질 수 있습니다.</div>
+      </div>
+
+      <div class="mini-trust">
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>견적서 즉시 발급</b> — 사내 결재용으로 바로 인쇄·PDF 저장</span></div>
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>수정 2회 무료</b> — 시안 수정은 납기 안에서 무료</span></div>
+        <div><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>세금계산서 발행</b> — 사업자 거래 환영</span></div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div class="mbar">
+  <div class="t"><small>현재 견적</small><b class="num" id="mTotal">0원</b></div>
+  <button class="btn btn-ghost" id="mInquiry">문의</button>
+  <button class="btn btn-primary" id="mQuote">견적서</button>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <b>PLABS DEMO</b>
+    <span>가상 기업·샘플 데이터로 제작한 데모입니다. 실제 업체가 아니며 주문·결제가 이루어지지 않습니다.</span>
+    <div class="grow"></div>
+    <a href="https://plabs-official.github.io/" target="_blank" rel="noopener">Plabs 공식 사이트</a>
+  </div>
+</footer>
+
+<!-- ============ quote modal ============ -->
+<div class="overlay" id="ovQuote" role="dialog" aria-modal="true" aria-labelledby="qTitle">
+  <div class="sheet">
+    <div class="sheet-h">
+      <h3 id="qTitle">견적서 미리보기</h3>
+      <div class="grow"></div>
+      <button class="icon-btn" data-close="ovQuote" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-b">
+      <div class="doc" id="doc">
+        <div class="doc-top">
+          <h4>견 적 서</h4>
+          <div class="co">
+            <b>프린트랩</b> (가상 기업)<br>
+            사업자등록번호 000-00-00000 (데모)<br>
+            서울특별시 중구 샘플로 12, 3층<br>
+            T. 02-0000-0000 · E. demo@example.com
+          </div>
+        </div>
+        <div class="doc-meta">
+          <div><b>견적번호</b><span id="docNo">PL-20261208-0001</span></div>
+          <div><b>발급일</b><span id="docDate">2026-12-08</span></div>
+          <div><b>유효기간</b><span id="docValid">2026-12-15까지</span></div>
+          <div><b>수신</b><span id="docTo">고객사 담당자님</span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th style="width:46%">품목 / 사양</th><th class="r" style="width:14%">수량</th><th class="r" style="width:20%">단가</th><th class="r" style="width:20%">금액</th></tr>
+          </thead>
+          <tbody id="docRows"></tbody>
+        </table>
+        <table class="sum-tbl">
+          <tbody id="docSum"></tbody>
+        </table>
+        <div class="doc-note">
+          <b>작업 안내</b><br>
+          · 시안 확인 후 제작이 시작되며, 인쇄물 특성상 제작 착수 후에는 취소·환불이 제한됩니다.<br>
+          · 파일은 300dpi 이상 CMYK로 접수해 주세요. 접수 파일의 오탈자·색상 차이는 책임지지 않습니다.<br>
+          · 본 견적서는 데모 화면으로 실제 효력이 없습니다.
+        </div>
+        <div class="doc-sign">
+          <div>위와 같이 견적합니다.<br><b>프린트랩</b> 대표 (인)</div>
+          <div class="stamp">프린트랩<br>직인</div>
+        </div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn btn-ghost" data-close="ovQuote">닫기</button>
+        <button class="btn btn-ghost" id="btnCopy">견적번호 복사</button>
+        <button class="btn btn-primary" id="btnPrint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 17h12v4H6z"/></svg>
+          인쇄 · PDF 저장
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ inquiry modal ============ -->
+<div class="overlay" id="ovInquiry" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+  <div class="sheet" style="max-width:640px">
+    <div class="sheet-h">
+      <h3 id="iTitle">이 견적으로 문의하기</h3>
+      <div class="grow"></div>
+      <button class="icon-btn" data-close="ovInquiry" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-b" style="background:#fff">
+      <form id="inquiryForm" class="form-grid" novalidate>
+        <div class="f"><label for="iName">성함 / 업체명</label><input id="iName" type="text" placeholder="예: 김지훈 / 한빛상사"></div>
+        <div class="f"><label for="iTel">연락처</label><input id="iTel" type="tel" inputmode="tel" placeholder="010-0000-0000"></div>
+        <div class="f full"><label for="iMsg">문의 내용 (견적 요약이 자동으로 채워집니다)</label><textarea id="iMsg"></textarea></div>
+        <div class="f full" style="display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="btn btn-ghost" data-close="ovInquiry">취소</button>
+          <button type="submit" class="btn btn-primary">문의 접수</button>
+        </div>
+      </form>
+      <div class="done" id="inquiryDone" style="display:none">
+        <div class="ck"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h4>문의가 접수되었습니다</h4>
+        <p>담당자가 영업일 기준 24시간 안에 견적과 납기를 확정해 연락드립니다.</p>
+        <span class="demo-note">데모 화면입니다 — 실제로 전송되지 않았습니다</span>
+        <div style="margin-top:16px"><button class="btn btn-ghost" data-close="ovInquiry">닫기</button></div>
+      </div>
+      <p class="form-note">입력한 정보는 견적 회신 목적으로만 사용됩니다. (데모이므로 실제 저장·전송되지 않습니다)</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const won = n => n.toLocaleString('ko-KR');
+  const wonW = n => won(n) + '원';
+
+  /* ---------------- product catalogue ---------------- */
+  const PRODUCTS = {
+    banner: {
+      name:'현수막', unit:'area', sizeLabel:'가로 × 세로',
+      grades:[
+        {id:'std', name:'일반', note:'옥외 3개월', rate:9000, min:25000},
+        {id:'water', name:'방수', note:'옥외 1년', rate:12000, min:32000},
+        {id:'matte', name:'무광 프리미엄', note:'고급 마감', rate:16000, min:42000}
+      ],
+      def:{w:300,h:90,grade:'std'},
+      eoks:[
+        {id:'grommet', name:'타공(끈 구멍)', desc:'모서리 4곳 + 1m 간격', price:3000, per:'item'},
+        {id:'sew', name:'사방 봉제', desc:'가장자리 보강 봉제', price:4000, per:'item'},
+        {id:'stand', name:'거치대(스탠드)', desc:'현수막 게시용 철제', price:18000, per:'item'}
+      ],
+      eta:2
+    },
+    poster: {
+      name:'실사출력', unit:'area', sizeLabel:'가로 × 세로',
+      grades:[
+        {id:'std', name:'일반 용지', note:'실내용', rate:15000, min:20000},
+        {id:'pp', name:'합성지(PP)', note:'방수·내구', rate:19000, min:28000},
+        {id:'matte', name:'무광 프리미엄', note:'인테리어', rate:24000, min:36000}
+      ],
+      def:{w:60,h:90,grade:'std'},
+      eoks:[
+        {id:'lam', name:'라미네이팅', desc:'표면 보호 코팅', price:6000, per:'item'},
+        {id:'foam', name:'폼보드 부착', desc:'두께 5mm 패널', price:9000, per:'item'},
+        {id:'grommet', name:'타공', desc:'모서리 4곳', price:3000, per:'item'}
+      ],
+      eta:2
+    },
+    xbanner: {
+      name:'X배너', unit:'unit', sizeLabel:'60 × 160cm 고정',
+      grades:[
+        {id:'std', name:'일반', note:'실내용', rate:33000, min:0},
+        {id:'pp', name:'고급 합성지', note:'방수', rate:39000, min:0},
+        {id:'matte', name:'무광 프리미엄', note:'고급 마감', rate:46000, min:0}
+      ],
+      def:{w:60,h:160,grade:'std'},
+      eoks:[
+        {id:'bag', name:'전용 가방', desc:'휴대용 케이스', price:6000, per:'item'},
+        {id:'base', name:'물통형 베이스', desc:'야외 안정성', price:9000, per:'item'}
+      ],
+      eta:2
+    },
+    wind: {
+      name:'윈드배너', unit:'unit', sizeLabel:'60 × 180cm 고정',
+      grades:[
+        {id:'std', name:'일반', note:'실외 단기', rate:45000, min:0},
+        {id:'pp', name:'고급', note:'실외 3개월', rate:52000, min:0},
+        {id:'matte', name:'프리미엄', note:'실외 6개월', rate:60000, min:0}
+      ],
+      def:{w:60,h:180,grade:'std'},
+      eoks:[
+        {id:'bag', name:'전용 가방', desc:'휴대용 케이스', price:6000, per:'item'},
+        {id:'spike', name:'지면 고정 앙카', desc:'4개 1세트', price:8000, per:'item'}
+      ],
+      eta:3
+    }
+  };
+
+  const DESIGNS = [
+    {id:'none', name:'파일 있음 (0원)', desc:'직접 만든 파일 제출', price:0},
+    {id:'basic', name:'기본 시안 1회', desc:'기존 템플릿 활용', price:20000},
+    {id:'premium', name:'프리미엄 디자인', desc:'전담 디자이너 · 수정 2회', price:45000}
+  ];
+  const SHIPS = [
+    {id:'pickup', name:'매장 수령', desc:'서울 중구', price:0, days:0},
+    {id:'parcel', name:'택배', desc:'전국 1~2일', price:4000, days:1},
+    {id:'quick', name:'퀵 배송', desc:'서울·경기 당일', price:12000, days:0},
+    {id:'install', name:'현장 설치', desc:'수도권 방문', price:60000, days:2}
+  ];
+  const QTY_STEPS = [ {min:50, off:.15, label:'50장 이상 · 15% 할인'},
+                      {min:30, off:.10, label:'30장 이상 · 10% 할인'},
+                      {min:10, off:.07, label:'10장 이상 · 7% 할인'},
+                      {min:5,  off:.03, label:'5장 이상 · 3% 할인'},
+                      {min:1,  off:0,   label:'1~4장 · 할인 없음'} ];
+
+  const state = {
+    prod:'banner', grade:'std', w:300, h:90, qty:1,
+    eoks:{}, design:'none', ship:'pickup', vat:true
+  };
+
+  /* ---------------- rendering ---------------- */
+  function gradeList(){ return PRODUCTS[state.prod].grades; }
+  function gradeObj(){ return gradeList().find(g => g.id === state.grade) || gradeList()[0]; }
+  function eokList(){ return PRODUCTS[state.prod].eoks; }
+
+  function renderGrades(){
+    const p = PRODUCTS[state.prod];
+    $('#grades').innerHTML = p.grades.map(g =>
+      `<button class="chip ${g.id===state.grade?'on':''}" data-grade="${g.id}">
+         ${g.name} <small>${p.unit==='area' ? '㎡당 '+won(g.rate)+'원' : won(g.rate)+'원'}</small>
+       </button>`).join('');
+    $('#gradeHint').textContent = p.name + ' · 소재에 따라 내구성과 단가가 달라집니다';
+  }
+
+  function renderSizes(){
+    const p = PRODUCTS[state.prod];
+    const isArea = p.unit === 'area';
+    $('#sizeRow').style.display = isArea ? 'flex' : 'none';
+    $('#presets').style.display = isArea ? 'flex' : 'none';
+    $('#sizeHint').textContent = isArea ? '가로·세로를 cm로 입력하세요' : p.sizeLabel + ' 규격으로 제작됩니다';
+    if(!isArea){
+      $('#sizePanel').querySelector('.p-head h2').textContent = '규격';
+    } else {
+      $('#sizePanel').querySelector('.p-head h2').textContent = '사이즈';
+    }
+    $('#wIn').value = state.w; $('#hIn').value = state.h;
+  }
+
+  function renderExtras(){
+    $('#extras').innerHTML = eokList().map(e => {
+      const on = !!state.eoks[e.id];
+      return `<button class="extra ${on?'on':''}" data-eok="${e.id}">
+        <span class="cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <span class="t"><b>${e.name}</b><span>${e.desc}</span></span>
+        <span class="p">+${won(e.price)}원${e.per==='item' ? '/장' : ''}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderChips(){
+    $('#designs').innerHTML = DESIGNS.map(d =>
+      `<button class="chip ${d.id===state.design?'on':''}" data-design="${d.id}">${d.name} <small>${d.price? '+'+won(d.price)+'원' : ''}</small></button>`).join('');
+    $('#ships').innerHTML = SHIPS.map(s =>
+      `<button class="chip ${s.id===state.ship?'on':''}" data-ship="${s.id}">${s.name} <small>${s.price? '+'+won(s.price)+'원' : '무료'}</small></button>`).join('');
+  }
+
+  function renderQtyChips(){
+    $$('#qtyChips .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.qty) === state.qty));
+    const step = QTY_STEPS.find(s => state.qty >= s.min);
+    $('#qtyDisc').textContent = step.label;
+  }
+
+  /* ---------------- calculation ---------------- */
+  function calc(){
+    const p = PRODUCTS[state.prod];
+    const g = gradeObj();
+    const qty = Math.max(1, Math.min(500, Math.round(state.qty) || 1));
+    state.qty = qty;
+
+    let unitPrice, area = 0, sizeText;
+    if(p.unit === 'area'){
+      const w = Math.max(30, Math.min(1200, Number(state.w) || 0));
+      const h = Math.max(30, Math.min(1200, Number(state.h) || 0));
+      area = (w/100) * (h/100);
+      unitPrice = Math.max(g.min, Math.round(area * g.rate / 10) * 10);
+      sizeText = `${w}×${h}cm`;
+    } else {
+      unitPrice = g.rate;
+      sizeText = p.sizeLabel.replace('cm 고정','').replace(' 고정','').trim() + 'cm';
+    }
+
+    const goods = unitPrice * qty;
+    const eokLines = [];
+    let eokTotal = 0;
+    eokList().forEach(e => {
+      if(state.eoks[e.id]){
+        const amt = e.price * qty;
+        eokTotal += amt;
+        eokLines.push({name:e.name, qty:qty, unit:e.price, amt});
+      }
+    });
+    const design = DESIGNS.find(d => d.id === state.design) || DESIGNS[0];
+    const ship = SHIPS.find(s => s.id === state.ship) || SHIPS[0];
+    const step = QTY_STEPS.find(s => qty >= s.min);
+    const discount = Math.round(goods * step.off);
+
+    const supply = goods - discount + eokTotal + design.price + ship.price;
+    const vat = state.vat ? Math.round(supply * 0.1) : 0;
+    const total = supply + vat;
+
+    /* ETA */
+    let days = p.eta + (qty >= 30 ? 2 : qty >= 10 ? 1 : 0) + (design.id === 'premium' ? 1 : 0) + ship.days;
+    const date = new Date(); date.setDate(date.getDate() + days);
+    const dateText = date.getMonth()+1 + '월 ' + date.getDate() + '일';
+
+    return {p, g, qty, unitPrice, area, sizeText, goods, eokLines, eokTotal, design, ship, step,
+            discount, supply, vat, total, days, dateText};
+  }
+
+  function renderAll(){
+    const r = calc();
+
+    /* totals */
+    $('#totalOut').textContent = won(state.vat ? r.total : r.supply);
+    $('#totalSub').textContent = (state.vat ? '부가세 포함 · ' : '부가세 별도 · ') + '카드 결제 가능';
+    $('#mTotal').textContent = won(state.vat ? r.total : r.supply) + '원';
+
+    /* breakdown */
+    const rows = [];
+    rows.push({k:`${r.p.name} ${r.sizeText} × ${r.qty}장`, v:wonW(r.goods)});
+    if(r.discount) rows.push({k:`수량 할인 (${Math.round(r.step.off*100)}%)`, v:'−'+wonW(r.discount), cls:'disc'});
+    r.eokLines.forEach(l => rows.push({k:`${l.name} × ${l.qty}`, v:'+'+wonW(l.amt)}));
+    if(r.design.price) rows.push({k:r.design.name, v:'+'+wonW(r.design.price)});
+    if(r.ship.price) rows.push({k:r.ship.name, v:'+'+wonW(r.ship.price)});
+    rows.push({k:'공급가액', v:wonW(r.supply), cls:'strong'});
+    rows.push({k: state.vat ? '부가세 (10%)' : '부가세 (별도)', v:wonW(r.vat), cls:'vat'});
+
+    $('#breakdown').innerHTML = rows.map(x =>
+      `<div class="${x.cls||''}"><span>${x.k}</span><b>${x.v}</b></div>`).join('');
+
+    /* area note */
+    if(r.p.unit === 'area'){
+      $('#areaOut').textContent = r.area.toFixed(2);
+      $('#unitOut').textContent = '㎡당 ' + won(r.g.rate) + '원';
+      $('#minNote').style.display = r.goods/r.qty <= r.g.min + 1 ? 'block' : 'none';
+    }
+
+    /* eta */
+    $('#etaOut').textContent = '영업일 ' + r.days + '일';
+    $('#etaDate').textContent = r.dateText;
+
+    $('#qtyIn').value = r.qty;
+    renderQtyChips();
+  }
+
+  /* ---------------- interactions ---------------- */
+  function setProd(id){
+    const p = PRODUCTS[id];
+    state.prod = id;
+    state.grade = p.grades[0].id;
+    state.w = p.def.w; state.h = p.def.h;
+    state.eoks = {};
+    $$('#prods .prod').forEach(b => b.classList.toggle('on', b.dataset.prod === id));
+    renderGrades(); renderSizes(); renderExtras(); renderChips(); renderAll();
+  }
+
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-prod],[data-grade],[data-eok],[data-design],[data-ship],[data-qty],[data-w],[data-close]');
+    if(!t) return;
+
+    if(t.dataset.prod){ setProd(t.dataset.prod); return; }
+    if(t.dataset.grade){ state.grade = t.dataset.grade; renderGrades(); renderAll(); return; }
+    if(t.dataset.eok){
+      state.eoks[t.dataset.eok] = !state.eoks[t.dataset.eok];
+      renderExtras(); renderAll(); return;
+    }
+    if(t.dataset.design){ state.design = t.dataset.design; renderChips(); renderAll(); return; }
+    if(t.dataset.ship){ state.ship = t.dataset.ship; renderChips(); renderAll(); return; }
+    if(t.dataset.qty){ state.qty = Number(t.dataset.qty); renderAll(); return; }
+    if(t.dataset.w){ state.w = Number(t.dataset.w); state.h = Number(t.dataset.h); $('#wIn').value = state.w; $('#hIn').value = state.h; renderAll(); return; }
+    if(t.dataset.close){ closeOverlay(t.dataset.close); return; }
+  });
+
+  $('#wIn').addEventListener('input', e => { state.w = Number(e.target.value); renderAll(); });
+  $('#hIn').addEventListener('input', e => { state.h = Number(e.target.value); renderAll(); });
+  $('#qtyIn').addEventListener('input', e => { state.qty = Number(e.target.value); renderAll(); });
+  $('#qtyIn').addEventListener('blur', e => { if(!e.target.value || Number(e.target.value) < 1) { state.qty = 1; renderAll(); } });
+  $('#qMinus').addEventListener('click', () => { state.qty = Math.max(1, state.qty - 1); renderAll(); });
+  $('#qPlus').addEventListener('click', () => { state.qty = Math.min(500, state.qty + 1); renderAll(); });
+
+  /* ---------------- overlays ---------------- */
+  let lastFocus = null;
+  function openOverlay(id){
+    lastFocus = document.activeElement;
+    $('#'+id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+    const first = $('#'+id).querySelector('button, input, textarea');
+    if(first) setTimeout(() => first.focus(), 60);
+  }
+  function closeOverlay(id){
+    $('#'+id).classList.remove('open');
+    document.body.style.overflow = '';
+    if(lastFocus) lastFocus.focus();
+  }
+  $$('.overlay').forEach(ov => {
+    ov.addEventListener('mousedown', e => { if(e.target === ov) closeOverlay(ov.id); });
+  });
+  document.addEventListener('keydown', e => {
+    if(e.key === 'Escape') $$('.overlay.open').forEach(o => closeOverlay(o.id));
+  });
+
+  /* ---------------- quote document ---------------- */
+  function quoteNo(){
+    const d = new Date();
+    const p2 = n => String(n).padStart(2,'0');
+    return `PL-${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}-${String(1000 + (d.getSeconds()*7 + d.getMinutes())%9000).slice(-4)}`;
+  }
+  function fillDoc(){
+    const r = calc();
+    const d = new Date();
+    const v = new Date(); v.setDate(v.getDate() + 7);
+    const fmt = x => `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`;
+    $('#docNo').textContent = quoteNo();
+    $('#docDate').textContent = fmt(d);
+    $('#docValid').textContent = fmt(v) + '까지';
+
+    const rows = [];
+    rows.push(`<tr><td>${r.p.name} · ${r.g.name}<br><span style="color:#6B7280;font-size:11.5px">${r.sizeText} / ${r.p.unit==='area'?'면적 '+r.area.toFixed(2)+'㎡ · ':''}${r.g.name} 소재</span></td>
+      <td class="r">${r.qty}장</td><td class="r">${wonW(r.unitPrice)}</td><td class="r">${wonW(r.goods)}</td></tr>`);
+    r.eokLines.forEach(l => rows.push(`<tr><td>${l.name} <span style="color:#6B7280;font-size:11.5px">후가공</span></td><td class="r">${l.qty}</td><td class="r">${wonW(l.unit)}</td><td class="r">${wonW(l.amt)}</td></tr>`));
+    if(r.design.price) rows.push(`<tr><td>${r.design.name}</td><td class="r">1</td><td class="r">${wonW(r.design.price)}</td><td class="r">${wonW(r.design.price)}</td></tr>`);
+    if(r.ship.price) rows.push(`<tr><td>${r.ship.name}</td><td class="r">1</td><td class="r">${wonW(r.ship.price)}</td><td class="r">${wonW(r.ship.price)}</td></tr>`);
+    $('#docRows').innerHTML = rows.join('');
+
+    const sum = [];
+    sum.push(`<tr><td>소계</td><td class="r">${wonW(r.goods + r.eokTotal + r.design.price + r.ship.price)}</td></tr>`);
+    if(r.discount) sum.push(`<tr><td>수량 할인 (${Math.round(r.step.off*100)}%)</td><td class="r">−${wonW(r.discount)}</td></tr>`);
+    sum.push(`<tr><td>공급가액</td><td class="r">${wonW(r.supply)}</td></tr>`);
+    sum.push(`<tr><td>부가세 ${state.vat?'(10%)':'(별도)'}</td><td class="r">${wonW(r.vat)}</td></tr>`);
+    sum.push(`<tr class="total"><td>합계</td><td class="r">${wonW(r.total)}</td></tr>`);
+    $('#docSum').innerHTML = sum.join('');
+  }
+
+  $('#vatToggle').addEventListener('click', () => {
+    state.vat = !state.vat;
+    const b = $('#vatToggle');
+    b.classList.toggle('on', state.vat);
+    b.setAttribute('aria-checked', String(state.vat));
+    renderAll();
+  });
+
+  $('#btnQuote').addEventListener('click', () => { fillDoc(); openOverlay('ovQuote'); });
+  $('#mQuote').addEventListener('click', () => { fillDoc(); openOverlay('ovQuote'); });
+
+  $('#btnPrint').addEventListener('click', () => {
+    window.print();
+  });
+
+  $('#btnCopy').addEventListener('click', async () => {
+    const txt = $('#docNo').textContent;
+    try{
+      await navigator.clipboard.writeText(txt);
+      toast('견적번호 ' + txt + ' 복사됨');
+    }catch(err){
+      toast('이 브라우저에서는 복사가 제한됩니다');
+    }
+  });
+
+  /* ---------------- inquiry ---------------- */
+  function fillInquiry(){
+    const r = calc();
+    const lines = [
+      `[견적 계산기 문의] ${r.p.name} ${r.sizeText} × ${r.qty}장 / ${r.g.name}`,
+      `- 후가공: ${r.eokLines.length ? r.eokLines.map(l=>l.name).join(', ') : '없음'}`,
+      `- 디자인: ${r.design.name}`,
+      `- 수령: ${r.ship.name}`,
+      `- 예상 금액: ${wonW(state.vat ? r.total : r.supply)} (${state.vat?'부가세 포함':'부가세 별도'})`,
+      `- 예상 납기: 영업일 ${r.days}일 (${r.dateText} 수령)`
+    ];
+    $('#iMsg').value = lines.join('\n');
+  }
+  $('#btnInquiry').addEventListener('click', () => { fillInquiry(); openOverlay('ovInquiry'); });
+  $('#mInquiry').addEventListener('click', () => { fillInquiry(); openOverlay('ovInquiry'); });
+
+  $('#inquiryForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#iName').value.trim();
+    if(!name){ $('#iName').focus(); toast('성함 또는 업체명을 입력해 주세요'); return; }
+    $('#inquiryForm').style.display = 'none';
+    $('#inquiryDone').style.display = 'block';
+  });
+
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg; t.classList.add('on');
+    clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800);
+  }
+
+  /* ---------------- init ---------------- */
+  renderGrades(); renderSizes(); renderExtras(); renderChips(); renderAll();
+})();
+</script>
+</body>
+</html>
