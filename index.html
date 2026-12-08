@@ -1264,7 +1264,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--ink-3);f
   function sendChain(d,i){
     if(i>=RELAYS.length){ fail(d,'접수 채널 연결 실패'); finish(); return; }
     postOnce(RELAYS[i],d).then(function(){
-      form.reset(); openModal(d); finish();
+      form.reset(); clearBad(); clearErr();
+      if(cntEl) cntEl.textContent='0 / 2000자';
+      openModal(d); finish();
     }).catch(function(){ sendChain(d,i+1); });
   }
   function finish(){ btn.disabled=false; btn.innerHTML=sendLabel; }
