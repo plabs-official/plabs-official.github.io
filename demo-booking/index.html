@@ -1122,14 +1122,18 @@ $('#btnQuote').addEventListener('click', () => {
   $('#qCustomer').textContent = s.name;
   $('#qPhone').textContent = s.phone;
   $('#qWhen').textContent = fmtDateKR(s.date) + ' ' + s.time;
-  $('#qItems').innerHTML = (s.items||[]).map(it => `<tr><td>${esc(it.l)}</td><td>${it.l.includes('×')?'-':'1'}</td><td>${money(it.a)}</td></tr>`).join('');
+  $('#qItems').innerHTML = (s.items||[]).map(it => `<tr><td>${esc(it.l)}</td><td>${(it.l.includes('×')||it.a<0)?'-':'1'}</td><td>${money(it.a)}</td></tr>`).join('');
   const vat = s.vat || 0;
   $('#qSupply').textContent = WON(s.amount - vat);
   $('#qVat').textContent = vat ? WON(vat) + ' (10%)' : '면제';
   $('#qTotal').textContent = WON(s.amount) + '원';
   $('#qContact').textContent = I.contact;
   $('#qBrandFoot').textContent = I.brand;
-  setTimeout(() => window.print(), 60);
+  const prevTitle = document.title;
+  document.title = `견적서_${s.no}_${s.name}`;
+  const restore = () => { document.title = prevTitle; };
+  window.onafterprint = () => setTimeout(restore, 200);
+  setTimeout(() => { window.print(); setTimeout(restore, 1500); }, 80);
 });
 
 /* ---------------- 시작 ---------------- */
