@@ -120,6 +120,7 @@ header.scrolled{border-bottom-color:var(--line);background:rgba(5,11,20,.9)}
 .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:right .25s}
 .nav-links a:hover::after{right:0}
 .nav-cta{display:flex;align-items:center;gap:12px}
+.mnav{display:none}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
   border-radius:12px;font-weight:700;font-size:15px;letter-spacing:-.02em;
@@ -496,6 +497,10 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--ink-3);f
 }
 @media (max-width:899px){
   .nav-links{display:none}
+  .mnav{display:flex;gap:8px;overflow-x:auto;margin:0 0 26px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .mnav::-webkit-scrollbar{display:none}
+  .mnav a{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--ink-2);padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);white-space:nowrap}
+  .mnav a:active,.mnav a:focus-visible{color:#fff;border-color:var(--line-strong);background:rgba(47,123,255,.14)}
   .nav-cta .btn-ghost{display:inline-flex}
   .device{transform:none;width:100%;margin-left:0}
   .phone{display:none}
@@ -558,6 +563,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 54px;color:var(--ink-3);f
   <div class="wrap">
     <div class="hero-grid">
       <div>
+        <nav class="mnav" aria-label="빠른 이동">
+          <a href="#services">서비스</a>
+          <a href="#showcase">데모</a>
+          <a href="#process">진행 과정</a>
+          <a href="#pricing">가격</a>
+          <a href="#channels">채널</a>
+          <a href="#direct-inquiry">문의</a>
+          <a href="#faq">FAQ</a>
+        </nav>
         <span class="eyebrow">Plabs · Work Automation</span>
         <h1>반복되는 업무를,<br><span class="grad">자동으로</span> 바꿉니다.</h1>
         <p class="lead">
