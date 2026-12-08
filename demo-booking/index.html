@@ -1015,7 +1015,7 @@ $('#btnAgain').addEventListener('click', () => {
 /* ---------------- 메일/시트 미리보기 ---------------- */
 function buildMailPreview(){
   const last = subs[subs.length-1];
-  if (!last) return;
+  if (!last){ showSampleMail(); return; }
   const body = {
     subject: `[${last.brand}] 상담 예약 접수 — ${last.name} (${last.when})`,
     to: 'sample@plabs-demo.kr',
@@ -1040,6 +1040,13 @@ function buildMailPreview(){
     toast('메일 앱으로 접수 내용을 넘겼습니다');
     window.location.href = href;
   };
+}
+function showSampleMail(){
+  $('#mailPreview').innerHTML = syntax(JSON.stringify({
+    subject:'[온유의원 피부과] 상담 예약 접수 — 김서연 (12월 10일 14:00)',
+    to:'sample@plabs-demo.kr',
+    body:{ 접수번호:'CL-261208-001', 이름:'김서연', 연락처:'010-****-7730', 희망일시:'2026-12-10 14:00', 선택옵션:'색소·잡티 토닝 5회 + 진정 관리', 예상금액:'415,000원' }
+  }, null, 2));
 }
 function syntax(json){
   return esc(json)
@@ -1086,7 +1093,7 @@ $('#btnClear').addEventListener('click', () => {
   if (!confirm('이 브라우저에 저장된 접수 내역을 모두 지울까요?')) return;
   subs = [];
   try { localStorage.removeItem(STORE); } catch(e){}
-  renderAdmin(); renderSheetPreview(); toast('접수 내역을 비웠습니다');
+  renderAdmin(); renderSheetPreview(); buildMailPreview(); toast('접수 내역을 비웠습니다');
 });
 $('#btnCsv').addEventListener('click', () => {
   const head = ['접수번호','접수시각','업종','이름','연락처','희망일시','상담방식','옵션','예상금액','문의'];
@@ -1130,11 +1137,6 @@ renderIndustry('clinic');
 renderSheetPreview();
 renderAdmin();
 buildMailPreview();
-if (!subs.length) $('#mailPreview').innerHTML = syntax(JSON.stringify({
-  subject:'[온유의원 피부과] 상담 예약 접수 — 김서연 (12월 10일 14:00)',
-  to:'sample@plabs-demo.kr',
-  body:{ 접수번호:'CL-261208-001', 이름:'김서연', 연락처:'010-****-7730', 희망일시:'2026-12-10 14:00', 선택옵션:'색소·잡티 토닝 5회 + 진정 관리', 예상금액:'415,000원' }
-}, null, 2));
 </script>
 </body>
 </html>
