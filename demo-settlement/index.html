@@ -158,6 +158,14 @@
   .chart-b svg{width:100%;height:auto;display:block;overflow:visible}
   .legend{display:flex;flex-wrap:wrap;gap:12px;margin:2px 0 6px;font-size:11.4px;color:var(--dim);font-weight:650}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .stack-tbl{margin-top:10px;border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+  .stack-tbl .sr{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim)}
+  .stack-tbl .sr i{width:8px;height:8px;border-radius:2px;flex:0 0 auto}
+  .stack-tbl .sr span.t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .stack-tbl .sr b{font-variant-numeric:tabular-nums;font-weight:800;color:var(--text);min-width:72px;text-align:right}
+  .stack-tbl .sr small{min-width:52px;text-align:right;color:var(--dim2);font-weight:700;font-variant-numeric:tabular-nums}
+  .stack-tbl .head{font-size:10.8px;color:var(--dim2);font-weight:800;letter-spacing:.02em}
+  .stack-tbl .head b,.stack-tbl .head small{color:var(--dim2);font-weight:800}
 
   .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line)}
   table{border-collapse:collapse;width:100%;font-size:12.6px;min-width:820px}
@@ -354,6 +362,7 @@
         <div class="chart-b">
           <div id="chartStack"></div>
           <div id="stackLegend" class="legend" style="margin-top:8px"></div>
+          <div class="stack-tbl" id="stackTable"></div>
         </div>
       </section>
     </div>
@@ -791,6 +800,13 @@ function chartStack(d){
     const v = t[p.k];
     return `<span><i style="background:${p.c}"></i>${p.l} ${(v/rev*100).toFixed(1)}% <span style="color:var(--dim2);font-weight:600">${manwon(v)}원</span></span>`;
   }).join('');
+  const per1000 = 10000000;   // 매출 1,000만원 기준
+  $('#stackTable').innerHTML =
+    `<div class="sr head"><span style="width:8px"></span><span class="t">매출 1,000만원이면</span><b>금액(원)</b><small>비중</small></div>` +
+    parts.map(p => {
+      const v = t[p.k];
+      return `<div class="sr"><i style="background:${p.c}"></i><span class="t">${p.l}</span><b>${WON(per1000*v/rev)}</b><small>${(v/rev*100).toFixed(1)}%</small></div>`;
+    }).join('');
 }
 
 /* ---------------- 표 ---------------- */
