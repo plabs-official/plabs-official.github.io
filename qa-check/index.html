@@ -37,7 +37,7 @@ async function load(cell, c){
   f.width = c.w; f.height = c.h;
   f.setAttribute('title', c.label);
   cell.appendChild(f);
-  const html = await (await fetch('../' + c.app + '/?qa=1')).text();
+  const html = await (await fetch('../' + c.app + '/?qa=' + Date.now() + Math.random(), {cache:'reload'})).text();
   const doc = f.contentDocument;
   doc.open();
   doc.write(PROBE + html.replace(/^<!doctype html>/i, ''));
