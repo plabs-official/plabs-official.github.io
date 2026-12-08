@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>매출·재고 대시보드</title>
+<style>
+  :root{
+    --bg:#070B14; --bg2:#0A1020; --panel:#0E1526; --panel2:#121B2E; --panel3:#162035;
+    --line:rgba(255,255,255,.075); --line2:rgba(255,255,255,.14);
+    --text:#EAF0FB; --dim:#9EAEC9; --dim2:#6B7C9A;
+    --brand:#3B7BFF; --brand2:#41D8F0;
+    --good:#2ED48B; --warn:#FFB43B; --bad:#FF5D6C;
+    --ch1:#03C75A; --ch2:#FF5A3C; --ch3:#2FA8FF; --ch4:#B265F5;
+    --shadow:0 18px 44px rgba(0,0,0,.36);
+    --r:18px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#F3F6FC; --bg2:#EDF2FA; --panel:#FFFFFF; --panel2:#F7FAFF; --panel3:#EEF4FD;
+      --line:rgba(13,21,38,.09); --line2:rgba(13,21,38,.16);
+      --text:#0D1526; --dim:#5A6B87; --dim2:#8494AE;
+      --brand:#2F6BFF; --brand2:#0FA6C4;
+      --good:#0E9F6E; --warn:#B87400; --bad:#D9364A;
+      --ch1:#03C75A; --ch2:#F0442A; --ch3:#1F8FE0; --ch4:#8B48D9;
+      --shadow:0 14px 34px rgba(20,40,80,.10);
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(900px 520px at 8% -12%, color-mix(in srgb, var(--brand) 26%, transparent), transparent 62%),
+      radial-gradient(760px 460px at 96% -10%, color-mix(in srgb, var(--brand2) 16%, transparent), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:Pretendard,"Noto Sans CJK KR","Apple SD Gothic Neo",system-ui,-apple-system,sans-serif;
+    font-size:14px; line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+  .app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100vh}
+
+  /* ---------- sidebar ---------- */
+  .side{
+    border-right:1px solid var(--line);
+    background:linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,0) 40%), var(--bg2);
+    padding:20px 14px 18px; display:flex; flex-direction:column; gap:22px;
+    position:sticky; top:0; height:100vh;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+  .mark{width:32px;height:32px;border-radius:9px;flex:0 0 auto;
+    background:linear-gradient(140deg,#2F6BFF 8%,#3B9BFF 52%,#41D8F0 100%);
+    display:grid;place-items:center;box-shadow:0 6px 16px rgba(47,107,255,.35), inset 0 1px 0 rgba(255,255,255,.28)}
+  .mark svg{width:18px;height:18px}
+  .brand b{font-size:15px;letter-spacing:.14em;font-weight:800}
+  .brand span{display:block;font-size:10.5px;color:var(--dim2);letter-spacing:.02em;margin-top:1px}
+  .nav{display:flex;flex-direction:column;gap:3px}
+  .nav a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:11px;color:var(--dim);
+    font-size:13.5px;font-weight:600;text-decoration:none;transition:.16s}
+  .nav a svg{width:17px;height:17px;opacity:.85;flex:0 0 auto}
+  .nav a:hover{background:var(--panel2);color:var(--text)}
+  .nav a.on{background:linear-gradient(100deg, color-mix(in srgb, var(--brand) 22%, transparent), color-mix(in srgb, var(--brand2) 10%, transparent));
+    color:var(--text);box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--brand) 34%, transparent)}
+  .nav .tag{margin-left:auto;font-size:10px;font-weight:700;color:var(--dim2);border:1px solid var(--line2);
+    padding:1px 6px;border-radius:999px}
+  .side-foot{margin-top:auto;border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 13px}
+  .side-foot .t{font-size:11px;color:var(--dim2);font-weight:700;letter-spacing:.06em}
+  .side-foot .v{display:flex;align-items:center;gap:7px;margin-top:7px;font-size:12.5px;font-weight:600}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px color-mix(in srgb,var(--good) 22%,transparent)}
+  .side-foot .s{font-size:11px;color:var(--dim2);margin-top:5px}
+
+  /* ---------- main ---------- */
+  .main{padding:18px 22px 34px;min-width:0}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .store{display:flex;align-items:center;gap:11px;min-width:0}
+  .store .ava{width:38px;height:38px;border-radius:12px;background:var(--panel3);border:1px solid var(--line);
+    display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--brand2)}
+  .store h1{margin:0;font-size:17.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .store p{margin:2px 0 0;font-size:11.5px;color:var(--dim2)}
+  .top .grow{flex:1}
+  .seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px}
+  .seg button{padding:6px 12px;border-radius:9px;font-size:12.5px;font-weight:700;color:var(--dim)}
+  .seg button.on{background:var(--panel3);color:var(--text);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;
+    border:1px solid var(--line2);background:var(--panel);transition:.15s}
+  .btn:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+  .btn.primary{background:linear-gradient(135deg,#2F6BFF,#2FA6FF 60%,#41D8F0);border:0;color:#fff;
+    box-shadow:0 10px 22px rgba(47,107,255,.32)}
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn svg{width:15px;height:15px}
+  .icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--panel);
+    display:grid;place-items:center;position:relative}
+  .icon-btn svg{width:17px;height:17px;color:var(--dim)}
+  .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);
+    color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;
+    box-shadow:0 0 0 2px var(--bg)}
+
+  /* ---------- cards ---------- */
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card-h{display:flex;align-items:center;gap:10px;padding:15px 17px 0}
+  .card-h h2{margin:0;font-size:13.5px;font-weight:800;letter-spacing:-.005em}
+  .card-h .sub{font-size:11.5px;color:var(--dim2);font-weight:600}
+  .card-h .grow{flex:1}
+
+  .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-bottom:14px}
+  .kpi{padding:15px 16px 14px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;
+    background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--brand) 60%,transparent),transparent);opacity:.5}
+  .kpi .lb{font-size:11.5px;color:var(--dim2);font-weight:700;letter-spacing:.02em}
+  .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.03em;margin-top:6px;white-space:nowrap}
+  .kpi .v small{font-size:13px;font-weight:700;color:var(--dim);margin-left:2px;letter-spacing:0}
+  .kpi .f{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:11.5px;color:var(--dim2);font-weight:600}
+  .delta{font-weight:800;padding:1px 6px;border-radius:7px;font-size:11px}
+  .delta.up{color:var(--good);background:color-mix(in srgb,var(--good) 14%,transparent)}
+  .delta.down{color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+  .spark{position:absolute;right:12px;top:14px;bottom:auto;opacity:.9}
+
+  .mid{display:grid;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr);gap:13px;margin-bottom:13px}
+  .chart-wrap{padding:8px 8px 6px 0;min-width:0}
+  #chart{width:100%;height:286px;display:block}
+  .legend{display:flex;flex-wrap:wrap;gap:7px;padding:10px 17px 14px}
+  .insights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border-top:1px solid var(--line);
+    margin:0 17px;padding:13px 0 16px}
+  .ins{display:flex;gap:9px;align-items:flex-start;min-width:0}
+  .ins .ic{width:26px;height:26px;border-radius:8px;background:var(--panel3);display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+  .ins .lb{font-size:10.5px;color:var(--dim2);font-weight:700}
+  .ins .vv{font-size:12.5px;font-weight:800;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .settle-foot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);
+    margin:4px 17px 0;padding:12px 0 16px;font-size:12px;color:var(--dim2);font-weight:700}
+  .settle-foot b{font-size:16px;color:var(--text);font-weight:800;letter-spacing:-.02em}
+  .snext{margin:0 17px 16px;padding-top:12px;border-top:1px dashed var(--line)}
+  .snext .hd{font-size:11px;color:var(--dim2);font-weight:800;letter-spacing:.03em;margin-bottom:7px}
+  .snext .row{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-top:6px;color:var(--dim)}
+  .snext .row .dt{color:var(--text);font-weight:800;min-width:70px}
+  .snext .row .amt{margin-left:auto;color:var(--text);font-weight:800}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .mob-only{display:none}
+  .lg{display:inline-flex;align-items:center;gap:7px;padding:5px 11px 5px 9px;border-radius:999px;
+    border:1px solid var(--line2);font-size:12px;font-weight:700;color:var(--dim);background:var(--panel2);transition:.15s}
+  .lg i{width:8px;height:8px;border-radius:3px;display:block}
+  .lg .amt{color:var(--text);font-weight:800}
+  .lg.off{opacity:.42;text-decoration:line-through}
+  .lg:hover{border-color:color-mix(in srgb,var(--brand) 40%,transparent)}
+
+  .col{display:grid;grid-template-rows:auto 1fr;gap:13px;min-width:0}
+  .donut-wrap{display:flex;align-items:center;gap:12px;padding:12px 16px 16px}
+  #donut{width:132px;height:132px;flex:0 0 auto}
+  .dlist{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+  .drow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--dim);cursor:pointer}
+  .drow .nm{color:var(--text);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .drow .pc{margin-left:auto;color:var(--text);font-weight:800}
+  .drow.off{opacity:.4}
+
+  .alerts{padding:0 0 8px}
+  .alert-h{display:flex;align-items:center;gap:8px;padding:15px 17px 10px}
+  .alert-h h2{margin:0;font-size:13.5px;font-weight:800}
+  .pill{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+    background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+  .alert{display:flex;align-items:center;gap:10px;padding:9px 17px;border-top:1px solid var(--line)}
+  .alert:first-of-type{border-top:0}
+  .alert .txt{min-width:0;flex:1}
+  .alert .nm{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .alert .meta{font-size:11px;color:var(--dim2);margin-top:2px}
+  .dday{font-size:11.5px;font-weight:800;color:var(--bad);white-space:nowrap}
+  .mini{padding:5px 10px;border-radius:9px;font-size:11.5px;font-weight:800;
+    border:1px solid color-mix(in srgb,var(--brand) 45%,transparent);color:var(--brand);white-space:nowrap}
+  .mini.done{border-color:var(--line2);color:var(--dim2);background:var(--panel2)}
+  .alert-note{padding:9px 17px 4px;font-size:11px;color:var(--dim2)}
+
+  .bot{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:13px}
+  table{width:100%;border-collapse:collapse}
+  thead th{font-size:11px;color:var(--dim2);font-weight:700;text-align:left;padding:10px 10px 8px;
+    border-bottom:1px solid var(--line);letter-spacing:.02em;white-space:nowrap}
+  tbody td{padding:10px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:var(--panel2)}
+  .tbl-wrap{padding:2px 8px 6px;overflow-x:auto}
+  .prod{display:flex;align-items:center;gap:9px;min-width:0}
+  .thumb{width:30px;height:30px;border-radius:8px;background:var(--panel3);border:1px solid var(--line);
+    display:grid;place-items:center;font-size:13px;flex:0 0 auto}
+  .prod .nm{font-weight:700;white-space:nowrap}
+  .prod .sku{font-size:10.5px;color:var(--dim2);font-weight:600;letter-spacing:.02em}
+  .chip{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:7px;white-space:nowrap}
+  .chip.bad{background:color-mix(in srgb,var(--bad) 15%,transparent);color:var(--bad)}
+  .chip.warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+  .chip.ok{background:color-mix(in srgb,var(--good) 14%,transparent);color:var(--good)}
+  .chip.mute{background:var(--panel2);color:var(--dim2)}
+  .bar{height:5px;border-radius:3px;background:var(--panel3);overflow:hidden;margin-top:6px;width:96px}
+  .bar>i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+  .bar.hot>i{background:linear-gradient(90deg,#FF7A5C,var(--bad))}
+  .bar.warm>i{background:linear-gradient(90deg,var(--warn),#FFD37A)}
+
+  .foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;padding:0 2px;
+    font-size:11.5px;color:var(--dim2)}
+  .foot b{color:var(--dim);letter-spacing:.12em;font-weight:800}
+  .foot .grow{flex:1}
+  .foot .foot-link{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:1px}
+  .foot .foot-link:hover{color:var(--text)}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+    background:var(--panel3);border:1px solid var(--line2);color:var(--text);font-size:12.5px;font-weight:700;
+    padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);transition:.25s;z-index:60;max-width:calc(100% - 32px)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  .sheet-bg{position:fixed;inset:0;background:rgba(4,8,16,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;
+    transition:.2s;z-index:50}
+  .sheet-bg.on{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-46%) scale(.98);width:min(420px,calc(100% - 28px));
+    background:var(--panel);border:1px solid var(--line2);border-radius:20px;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:.2s;z-index:55;padding:18px;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+  .sheet.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .sheet h3{margin:0 0 3px;font-size:15px;font-weight:800}
+  .sheet p{margin:0 0 14px;font-size:12px;color:var(--dim2)}
+  .sheet .opt{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:12px;border-radius:13px;
+    border:1px solid var(--line);background:var(--panel2);margin-bottom:8px;transition:.15s}
+  .sheet .opt:hover{border-color:color-mix(in srgb,var(--brand) 45%,transparent)}
+  .sheet .opt .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--panel3);font-size:15px}
+  .sheet .opt b{display:block;font-size:13px}
+  .sheet .opt span{display:block;font-size:11px;color:var(--dim2);margin-top:1px}
+  .sheet .close{width:100%;padding:11px;border-radius:12px;background:var(--panel2);font-weight:800;font-size:13px;color:var(--dim)}
+
+  .tooltip{position:fixed;z-index:40;pointer-events:none;background:var(--panel3);border:1px solid var(--line2);
+    border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);font-size:11.5px;opacity:0;transition:opacity .12s;
+    min-width:158px}
+  .tooltip.on{opacity:1}
+  .tooltip .d{font-weight:800;font-size:12px;margin-bottom:6px;display:flex;justify-content:space-between;gap:10px}
+  .tooltip .r{display:flex;align-items:center;gap:7px;color:var(--dim);margin-top:3px}
+  .tooltip .r i{width:7px;height:7px;border-radius:2px}
+  .tooltip .r b{margin-left:auto;color:var(--text);font-weight:800}
+  .tooltip .tot{border-top:1px solid var(--line2);margin-top:7px;padding-top:6px;font-weight:800;color:var(--text);
+    display:flex;justify-content:space-between}
+
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .kpi,.mid,.bot{animation:rise .45s ease both}
+  .kpi:nth-child(2){animation-delay:.04s}.kpi:nth-child(3){animation-delay:.08s}
+  .kpi:nth-child(4){animation-delay:.12s}.kpi:nth-child(5){animation-delay:.16s}
+
+  @media (max-width:1180px){
+    .app{grid-template-columns:74px minmax(0,1fr)}
+    .brand b,.brand span,.nav a span,.nav .tag,.side-foot{display:none}
+    .nav a{justify-content:center;padding:11px 0}
+    .side{align-items:center;padding:18px 10px}
+  }
+  @media (max-width:1080px){
+    .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .mid,.bot{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:900px){
+    .app{grid-template-columns:minmax(0,1fr)}
+    .side{display:none}
+    .main{padding:14px 14px 40px}
+    .store h1{font-size:16px}
+    .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 10px;margin-bottom:14px}
+    .top .grow{display:none}
+    .top .icon-btn{grid-column:2;grid-row:1}
+    .top-actions{grid-column:1/-1;grid-row:2;width:auto;gap:8px}
+    .top-actions .seg{flex:1;justify-content:space-between}
+    .top-actions .seg button{flex:1;padding:7px 4px;text-align:center}
+    .top .btn.primary{padding:9px 13px}
+    .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .kpi .v{font-size:20px}
+    .kpi:nth-child(5){grid-column:span 2}
+    #chart{height:216px}
+    .donut-wrap{flex-direction:column;align-items:stretch}
+    #donut{margin:0 auto}
+    .insights{grid-template-columns:1fr;gap:10px;padding:13px 0 14px}
+    .ins .vv{font-size:12px}
+    .kpi:nth-child(5){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+    .kpi:nth-child(5) .lb{grid-column:1;grid-row:1}
+    .kpi:nth-child(5) .v{grid-column:1;grid-row:2}
+    .kpi:nth-child(5) .f{grid-column:2;grid-row:1 / span 2;margin:0;align-self:center;text-align:right}
+    .foot{font-size:11px}
+    /* --- tables become card rows on phones --- */
+    .tbl-wrap{overflow:visible;padding:0 4px 6px}
+    table thead{display:none}
+    tbody tr{display:grid;align-items:center;column-gap:10px;row-gap:5px;padding:11px 6px;
+      border-bottom:1px solid var(--line);grid-template-columns:minmax(0,1fr) auto}
+    tbody tr:last-child{border-bottom:0}
+    tbody tr:hover{background:none}
+    tbody td{border:0;padding:0}
+    #stockBody td:nth-child(1){grid-area:1/1}
+    #stockBody td:nth-child(2){grid-area:2/1;text-align:left;white-space:nowrap;color:var(--dim)}
+    #stockBody td:nth-child(2) .bar{display:none}
+    #stockBody td:nth-child(3),#stockBody td:nth-child(4){display:none}
+    #stockBody td:nth-child(5){grid-area:2/2;text-align:right}
+    #stockBody td:nth-child(6){grid-area:1/2;padding-left:8px}
+    #settleBody td:nth-child(1){grid-area:1/1}
+    #settleBody td:nth-child(3){grid-area:1/2;text-align:right;white-space:nowrap}
+    #settleBody td:nth-child(2){grid-area:2/1;color:var(--dim2);font-size:11.5px}
+    #settleBody td:nth-child(4){grid-area:2/2;text-align:right}
+    .cyc{display:none}
+    .mob-only{display:inline}
+  }
+  .chname{display:flex;align-items:center;gap:7px;min-width:0}
+  .chname .nm{white-space:nowrap}
+  .cyc{color:var(--dim2);font-size:10.5px;font-weight:600;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M8 19V6.5C8 5.7 8.7 5 9.5 5h5a4.5 4.5 0 0 1 0 9H8" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <span><b>PLABS</b><span>운영 자동화</span></span>
+    </div>
+    <nav class="nav">
+      <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>대시보드</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>주문 관리</span><em class="tag">12</em></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg><span>상품·재고</span><em class="tag">3</em></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><span>정산</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>리포트</span></a>
+      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 15H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.3 8.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.6V4a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 16.1 4.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.2z"/></svg><span>설정</span></a>
+    </nav>
+    <div class="side-foot">
+      <div class="t">자동 집계</div>
+      <div class="v"><i class="dot"></i>정상 동작</div>
+      <div class="s">매일 08:00 · 채널 4곳 연동</div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <div class="store">
+        <div class="ava">듀</div>
+        <div>
+          <h1>듀이룸 <span style="font-weight:700;font-size:12px;color:var(--dim2);letter-spacing:0">Dewy Room</span></h1>
+          <p><span id="syncLine">전일 마감 집계</span> · 채널 4곳 연동</p>
+        </div>
+      </div>
+      <div class="grow"></div>
+      <div class="top-actions">
+        <div class="seg" id="periodSeg" role="tablist" aria-label="조회 기간">
+          <button data-days="7">7일</button>
+          <button data-days="14" class="on">14일</button>
+          <button data-days="30">30일</button>
+        </div>
+        <button class="btn primary" id="csvBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l4-4m-4 4l-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          내보내기
+        </button>
+      </div>
+      <button class="icon-btn" aria-label="알림"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10.3 20a2 2 0 0 0 3.4 0"/></svg><i class="badge" id="bellBadge">3</i></button>
+    </div>
+
+    <section class="kpis">
+      <div class="card kpi">
+        <div class="lb">기간 매출</div>
+        <div class="v num" id="kpiSales">₩0</div>
+        <div class="f"><span class="delta up" id="kpiSalesDelta">+0%</span><span>전 기간 대비</span></div>
+        <svg class="spark" width="64" height="22" viewBox="0 0 64 22" aria-hidden="true"><path id="sparkPath" d="" fill="none" stroke="url(#sg)" stroke-width="1.8" stroke-linecap="round"/><defs><linearGradient id="sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3B7BFF"/><stop offset="1" stop-color="#41D8F0"/></linearGradient></defs></svg>
+      </div>
+      <div class="card kpi">
+        <div class="lb">주문 건수</div>
+        <div class="v num" id="kpiOrders">0<small>건</small></div>
+        <div class="f"><span class="delta up" id="kpiOrdersDelta">+0%</span><span>전 기간 대비</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="lb">평균 객단가</div>
+        <div class="v num" id="kpiAov">₩0</div>
+        <div class="f"><span class="delta up" id="kpiAovDelta">+0%</span><span>전 기간 대비</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="lb">취소·반품률</div>
+        <div class="v num" id="kpiCancel">0.0<small>%</small></div>
+        <div class="f"><span class="delta down" id="kpiCancelDelta">0.0%p</span><span>전 기간 대비</span></div>
+      </div>
+      <div class="card kpi">
+        <div class="lb">정산 예정 금액</div>
+        <div class="v num" id="kpiSettle">₩0</div>
+        <div class="f"><span id="kpiSettleNext">다음 정산 —</span></div>
+      </div>
+    </section>
+
+    <section class="mid">
+      <div class="card chart-card">
+        <div class="card-h">
+          <div>
+            <h2>매출 추이</h2>
+            <div class="sub" id="chartSub">채널별 누적 · 전일 마감 기준</div>
+          </div>
+          <div class="grow"></div>
+          <div class="seg" id="metricSeg">
+            <button data-metric="sales" class="on">매출</button>
+            <button data-metric="orders">주문 수</button>
+          </div>
+        </div>
+        <div class="chart-wrap"><svg id="chart" preserveAspectRatio="none"></svg></div>
+        <div class="legend" id="legend"></div>
+        <div class="insights" id="insights"></div>
+      </div>
+
+      <div class="col">
+        <div class="card">
+          <div class="card-h"><h2>채널 비중</h2><div class="grow"></div><div class="sub" id="donutSub">기간 합계</div></div>
+          <div class="donut-wrap">
+            <svg id="donut" viewBox="0 0 140 140"></svg>
+            <div class="dlist" id="donutList"></div>
+          </div>
+        </div>
+        <div class="card alerts">
+          <div class="alert-h">
+            <h2>발주 알림</h2><span class="pill" id="alertCount">3건</span>
+            <div class="grow"></div>
+            <span class="sub" id="alertSub">안전재고 7일</span>
+          </div>
+          <div id="alertList"></div>
+          <div class="alert-note">재고 소진 예상일이 안전재고보다 짧은 상품입니다. 요청 시 매일 08:00 발주 메일로 전달됩니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bot">
+      <div class="card">
+        <div class="card-h"><h2>재고 현황</h2><div class="grow"></div>
+          <div class="seg" id="thrSeg" title="안전재고 일수">
+            <button data-thr="5">5일</button><button data-thr="7" class="on">7일</button><button data-thr="10">10일</button>
+          </div>
+        </div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>상품</th><th>재고</th><th>일평균 판매</th><th>소진 예상</th><th>상태</th><th></th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-h"><h2>채널별 정산</h2><div class="grow"></div><div class="sub" id="settleSub">기간 발생분</div></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>채널</th><th>정산 예정일</th><th>실수령</th><th>상태</th></tr></thead>
+            <tbody id="settleBody"></tbody>
+          </table>
+        </div>
+        <div class="settle-foot"><span>수수료·취소 반영 후 실수령 합계</span><b id="settleTotal">—</b></div>
+        <div class="snext" id="settleNext"></div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <b>PLABS</b>
+      <span>가상 스토어·샘플 데이터로 구성한 데모 대시보드입니다.</span>
+      <div class="grow"></div>
+      <a class="foot-link" href="https://plabs-official.github.io/" target="_blank" rel="noopener">Plabs 공식 사이트</a>
+      <span id="footRange">—</span>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="tooltip" id="tip"></div>
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="csvSheet">
+  <h3>내보내기</h3>
+  <p id="csvDesc">현재 조건으로 CSV 파일을 만듭니다.</p>
+  <button class="opt" data-csv="daily"><span class="ic">📄</span><span><b>일별 매출 내역</b><span>날짜 · 채널 · 매출 · 주문 · 취소</span></span></button>
+  <button class="opt" data-csv="stock"><span class="ic">📦</span><span><b>재고 현황</b><span>상품 · 재고 · 일평균 · 소진 예상</span></span></button>
+  <button class="opt" data-csv="settle"><span class="ic">🏦</span><span><b>정산 내역</b><span>채널 · 정산 예정일 · 수수료 · 실수령</span></span></button>
+  <button class="close" id="sheetClose">닫기</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* ------------------------------------------------------------------ *
+   *  0. helpers
+   * ------------------------------------------------------------------ */
+  const $  = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const nf = new Intl.NumberFormat('ko-KR');
+  const DAY = 86400000;
+  const WK = ['일','월','화','수','목','금','토'];
+
+  const won   = n => nf.format(Math.round(n)) + '원';
+  const shortW= n => { n = Math.round(n);
+    if (n >= 1e8) return (n/1e8).toFixed(n/1e8 >= 10 ? 0 : 1).replace(/\.0$/,'') + '억';
+    if (n >= 1e4) return nf.format(Math.round(n/1e4)) + '만';
+    return nf.format(n); };
+  const shortWon = n => shortW(n) + '원';
+  const md    = d => (d.getMonth()+1) + '.' + String(d.getDate()).padStart(2,'0');
+  const mdw   = d => md(d) + ' (' + WK[d.getDay()] + ')';
+  const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+  function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  const TODAY = new Date(); TODAY.setHours(0,0,0,0);
+  const REF   = new Date(TODAY.getTime() - DAY);          // 전일 마감 기준일
+  const addBiz = (d,n) => { const x = new Date(d); let c=0;
+    while(c<n){ x.setDate(x.getDate()+1); if(x.getDay()!==0 && x.getDay()!==6) c++; } return x; };
+  const nextThu = d => { const x = new Date(d); do { x.setDate(x.getDate()+1); } while (x.getDay() !== 4); return x; };
+
+  /* ------------------------------------------------------------------ *
+   *  1. data model  (deterministic — the same day always yields the same numbers)
+   * ------------------------------------------------------------------ */
+  const CH = [
+    { id:'smart',  name:'스마트스토어', color:'var(--ch1)', hex:'#03C75A', orders:44, aov:33800, fee:0.049, cycle:'영업일 D+5' },
+    { id:'coupang',name:'쿠팡',        color:'var(--ch2)', hex:'#FF5A3C', orders:24, aov:28300, fee:0.108, cycle:'매주 목요일' },
+    { id:'own',    name:'자사몰',       color:'var(--ch3)', hex:'#2FA8FF', orders:9,  aov:41600, fee:0.033, cycle:'결제 D+2' },
+    { id:'insta',  name:'인스타그램',   color:'var(--ch4)', hex:'#B265F5', orders:5,  aov:31200, fee:0.022, cycle:'결제 D+3' }
+  ];
+  const CHBY = Object.fromEntries(CH.map(c => [c.id, c]));
+
+  function dayFactor(d){
+    const wd  = [1.16,0.94,0.92,0.98,1.04,1.14,1.26][d.getDay()];
+    const dom = d.getDate();
+    const promo = dom <= 3 ? 1.27 : dom === 15 ? 1.11 : 1;
+    return wd * promo;
+  }
+  function settleDateOf(chId, d){
+    if (chId === 'smart')   return addBiz(d, 5);
+    if (chId === 'coupang') return nextThu(d);
+    if (chId === 'own')     return new Date(d.getTime() + 2*DAY);
+    return new Date(d.getTime() + 3*DAY);
+  }
+
+  const ROWS = [];   // {d, date, ch, orders, sales, cOrders, cAmount}
+  const WINDOW = 96;
+  for (let i = WINDOW - 1; i >= 0; i--){
+    const date = new Date(REF.getTime() - i*DAY);
+    const ordinal = Math.floor(date.getTime() / DAY);
+    CH.forEach((ch, ci) => {
+      const r = mulberry32(ordinal * 2654435761 + ci * 7919);
+      const trend = 1 + 0.0021 * (WINDOW - 1 - i);
+      const f = dayFactor(date) * (0.87 + r()*0.27) * trend;
+      const orders = Math.max(1, Math.round(ch.orders * f));
+      const sales  = Math.round(orders * ch.aov * (0.95 + r()*0.12) / 100) * 100;
+      const cRate  = 0.010 + r()*0.026 + (r() < 0.07 ? 0.02 : 0);
+      const cOrders = Math.min(orders, Math.round(orders * cRate));
+      const cAmount = Math.round(cOrders * ch.aov * 0.92 / 100) * 100;
+      ROWS.push({ date, ch: ch.id, orders, sales, cOrders, cAmount,
+                  settle: settleDateOf(ch.id, date) });
+    });
+  }
+
+  const STOCK = [
+    { sku:'DR-CR-050', name:'히알루론 수분크림 50ml', emoji:'🧴', stock: 42, daily:12.4, price:28000, lead:'12.11 입고 200' },
+    { sku:'DR-SN-040', name:'데일리 선크림 SPF50+ 40ml', emoji:'☀️', stock:210, daily:18.1, price:19000, lead:'' },
+    { sku:'DR-CL-150', name:'약산성 클렌징폼 150ml', emoji:'🫧', stock: 88, daily: 9.3, price:16000, lead:'' },
+    { sku:'DR-AM-030', name:'시카 리페어 앰플 30ml', emoji:'💧', stock: 23, daily: 7.1, price:34000, lead:'12.09 입고 120' },
+    { sku:'DR-SE-030', name:'비타민C 브라이트닝 세럼 30ml', emoji:'🍊', stock:156, daily:11.2, price:32000, lead:'' },
+    { sku:'DR-LP-015', name:'립 슬리핑 마스크 15g', emoji:'💋', stock: 64, daily: 5.4, price:14000, lead:'' },
+    { sku:'DR-PD-060', name:'순면 클렌징 패드 60매', emoji:'🧻', stock: 12, daily: 6.2, price: 9000, lead:'' },
+    { sku:'DR-TN-300', name:'저자극 토너 300ml', emoji:'🌿', stock:340, daily:13.6, price:21000, lead:'' }
+  ];
+
+  /* ------------------------------------------------------------------ *
+   *  2. view state
+   * ------------------------------------------------------------------ */
+  const SS = { get: k => { try { return sessionStorage.getItem(k); } catch(e){ return null; } },
+               set: (k,v) => { try { sessionStorage.setItem(k,v); } catch(e){} } };
+  const LS = { get: k => { try { return localStorage.getItem(k); } catch(e){ return null; } },
+               set: (k,v) => { try { localStorage.setItem(k,v); } catch(e){} } };
+
+  const state = {
+    days:   Number(SS.get('period')) || 14,
+    metric: SS.get('metric') || 'sales',
+    thr:    Number(SS.get('thr')) || 7,
+    off:    new Set(JSON.parse(SS.get('off') || '[]'))
+  };
+  const ORDER_KEY = sku => 'dewy.order.' + sku;
+  const requested = sku => LS.get(ORDER_KEY(sku)) === 'requested';
+
+  /* ------------------------------------------------------------------ *
+   *  3. selectors / aggregates
+   * ------------------------------------------------------------------ */
+  const inPeriod = (row, offset=0) => {
+    const end   = REF.getTime() - offset*state.days*DAY;
+    const start = end - state.days*DAY + DAY;
+    const t = row.date.getTime();
+    return t >= start && t <= end;
+  };
+  const activeRows = (offset=0) => ROWS.filter(r => inPeriod(r, offset) && !state.off.has(r.ch));
+
+  const sum = (rows, f) => rows.reduce((a,r) => a + f(r), 0);
+
+  function totals(offset=0){
+    const rows = activeRows(offset);
+    const sales = sum(rows, r => r.sales);
+    const orders = sum(rows, r => r.orders);
+    return { rows, sales, orders,
+      aov: orders ? sales/orders : 0,
+      cAmount: sum(rows, r => r.cAmount),
+      cRate: sales ? sum(rows, r => r.cAmount)/sales*100 : 0 };
+  }
+
+  function dailySeries(){
+    const map = new Map();
+    for (let i = state.days - 1; i >= 0; i--){
+      const d = new Date(REF.getTime() - i*DAY);
+      map.set(d.getTime(), { d, total:0, orders:0, ch:{} });
+    }
+    activeRows().forEach(r => {
+      const e = map.get(r.date.getTime());
+      if (!e) return;
+      e.ch[r.ch] = (e.ch[r.ch] || 0) + (state.metric === 'sales' ? r.sales : r.orders);
+      e.total += (state.metric === 'sales' ? r.sales : r.orders);
+      e.orders += r.orders;
+    });
+    return Array.from(map.values());
+  }
+
+  function channelTotals(offset=0){
+    const out = {};
+    CH.forEach(c => out[c.id] = { sales:0, orders:0, cAmount:0, unpaid:0, firstSettle:null });
+    activeRows(offset).forEach(r => {
+      const o = out[r.ch];
+      o.sales += r.sales; o.orders += r.orders; o.cAmount += r.cAmount;
+      if (r.settle > TODAY){
+        o.unpaid += (r.sales - r.cAmount) * (1 - CHBY[r.ch].fee);
+        if (!o.firstSettle || r.settle < o.firstSettle) o.firstSettle = r.settle;
+      }
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  4. render — KPI
+   * ------------------------------------------------------------------ */
+  function setDelta(el, value, suffix, inverse){
+    const good = inverse ? value <= 0 : value >= 0;
+    el.className = 'delta ' + (good ? 'up' : 'down');
+    el.textContent = (value >= 0 ? '+' : '−') + Math.abs(value).toFixed(suffix === '%p' ? 1 : 1) + suffix;
+  }
+
+  function renderKPI(){
+    const cur  = totals(0);
+    const prev = totals(1);
+    const dSales  = prev.sales  ? (cur.sales  - prev.sales)  / prev.sales  * 100 : 0;
+    const dOrders = prev.orders ? (cur.orders - prev.orders) / prev.orders * 100 : 0;
+    const dAov    = prev.aov    ? (cur.aov    - prev.aov)    / prev.aov    * 100 : 0;
+    const dCancel = cur.cRate - prev.cRate;
+
+    $('#kpiSales').innerHTML = nf.format(cur.sales) + '<small>원</small>';
+    $('#kpiOrders').innerHTML  = nf.format(cur.orders) + '<small>건</small>';
+    $('#kpiAov').innerHTML   = nf.format(Math.round(cur.aov)) + '<small>원</small>';
+    $('#kpiCancel').innerHTML  = cur.cRate.toFixed(1) + '<small>%</small>';
+    setDelta($('#kpiSalesDelta'), dSales, '%');
+    setDelta($('#kpiOrdersDelta'), dOrders, '%');
+    setDelta($('#kpiAovDelta'), dAov, '%');
+    setDelta($('#kpiCancelDelta'), dCancel, '%p', true);
+
+    // settlement expectation
+    const chT = channelTotals(0);
+    const unpaid = CH.reduce((a,c) => a + (state.off.has(c.id) ? 0 : chT[c.id].unpaid), 0);
+    $('#kpiSettle').innerHTML = nf.format(Math.round(unpaid)) + '<small>원</small>';
+    const nextDates = CH.filter(c => !state.off.has(c.id) && chT[c.id].firstSettle)
+                         .map(c => chT[c.id].firstSettle).sort((a,b) => a-b);
+    $('#kpiSettleNext').textContent = nextDates.length
+      ? '다음 정산 ' + mdw(nextDates[0]) : '정산 대기 없음';
+
+    // sparkline
+    const series = dailySeries();
+    const vals = series.map(s => s.total);
+    const max = Math.max(...vals, 1), min = Math.min(...vals, 0);
+    const pts = vals.map((v,i) => {
+      const x = (i/(vals.length-1||1))*62 + 1;
+      const y = 20 - ((v-min)/(max-min||1))*17;
+      return x.toFixed(1) + ',' + y.toFixed(1);
+    }).join(' ');
+    $('#sparkPath').setAttribute('d', 'M' + pts);
+
+    $('#footRange').textContent = '집계 ' + md(series[0].d) + ' – ' + md(REF) + ' · 전일 마감';
+    $('#syncLine').textContent = mdw(REF) + ' 마감 집계';
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  5. render — chart
+   * ------------------------------------------------------------------ */
+  const chartEl = $('#chart');
+  const tip = $('#tip');
+  let barsCache = [];
+
+  function renderChart(){
+    const series = dailySeries();
+    const box = chartEl.parentElement.getBoundingClientRect();
+    const W = Math.max(280, box.width - 8);
+    const H = chartEl.clientHeight || 286;
+    const padL = 44, padR = 10, padT = 14, padB = 26;
+    const iw = W - padL - padR, ih = H - padT - padB;
+    const chs = CH.filter(c => !state.off.has(c.id));
+    const max = Math.max(1, ...series.map(s => s.total));
+    const step = Math.pow(10, Math.floor(Math.log10(max))) / 2;
+    const top = Math.ceil(max / step) * step;
+    const ticks = [];
+    for (let v = 0; v <= top + 1; v += step) ticks.push(v);
+
+    const n = series.length;
+    const slot = iw / n;
+    const bw = clamp(slot * 0.56, 3, 26);
+
+    const fmtAxis = v => state.metric === 'sales'
+      ? (v === 0 ? '0' : shortW(v))
+      : nf.format(v) + '건';
+
+    let s = '';
+    // grid
+    ticks.forEach(v => {
+      const y = padT + ih - (v/top)*ih;
+      s += `<line x1="${padL}" x2="${W-padR}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"
+             style="stroke:var(--line)" stroke-dasharray="${v===0?'0':'3 5'}"/>`;
+      s += `<text x="${padL-9}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5"
+             style="fill:var(--dim2)" font-weight="700">${fmtAxis(v)}</text>`;
+    });
+
+    // bars
+    barsCache = [];
+    series.forEach((d,i) => {
+      const cx = padL + slot*i + slot/2;
+      let acc = 0;
+      chs.forEach(ch => {
+        const v = d.ch[ch.id] || 0;
+        if (!v) return;
+        const h = (v/top)*ih;
+        const y = padT + ih - acc - h;
+        const isTop = chs.filter(c => (d.ch[c.id]||0) > 0).slice(-1)[0].id === ch.id;
+        const r = isTop ? Math.min(bw/2, 4) : 0;
+        s += `<rect x="${(cx-bw/2).toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(h,1).toFixed(1)}"
+               rx="${r}" style="fill:${ch.color}" opacity="0.92"/>`;
+        acc += h;
+      });
+      // hit area
+      s += `<rect class="hit" data-i="${i}" x="${(padL + slot*i).toFixed(1)}" y="${padT}" width="${slot.toFixed(1)}" height="${ih}"
+             fill="transparent"/>`;
+      barsCache.push({ cx, slot });
+    });
+
+    // x labels
+    const every = n <= 8 ? 1 : n <= 16 ? 2 : 4;
+    series.forEach((d,i) => {
+      if ((n-1-i) % every !== 0 && i !== n-1) return;
+      const x = padL + slot*i + slot/2;
+      s += `<text x="${x.toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10.5" style="fill:var(--dim2)" font-weight="700">${md(d.d)}</text>`;
+    });
+
+    chartEl.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    chartEl.setAttribute('width', W);
+    chartEl.setAttribute('height', H);
+    chartEl.innerHTML = s;
+    chartEl.__series = series;
+    chartEl.__chs = chs;
+  }
+
+  function showTip(e){
+    const hit = e.target.closest('.hit');
+    if (!hit) return;
+    const i = Number(hit.dataset.i);
+    const series = chartEl.__series, chs = chartEl.__chs;
+    const d = series[i];
+    if (!d) return;
+    const isSales = state.metric === 'sales';
+    let html = `<div class="d"><span>${mdw(d.d)}</span><span style="color:var(--dim2);font-weight:700">${isSales?'매출':'주문'}</span></div>`;
+    chs.forEach(ch => {
+      const v = d.ch[ch.id] || 0;
+      html += `<div class="r"><i style="background:${ch.color}"></i><span>${ch.name}</span><b>${isSales?won(v):nf.format(v)+'건'}</b></div>`;
+    });
+    html += `<div class="tot"><span>합계</span><span>${isSales?won(d.total):nf.format(d.total)+'건'}</span></div>`;
+    html += `<div class="tot" style="border:0;padding-top:2px;font-weight:700;color:var(--dim2)"><span>주문</span><span>${nf.format(d.orders)}건</span></div>`;
+    tip.innerHTML = html;
+    tip.classList.add('on');
+    const r = hit.getBoundingClientRect();
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = r.left + r.width/2 - tw/2;
+    let y = r.top - th - 10;
+    x = clamp(x, 8, window.innerWidth - tw - 8);
+    if (y < 8) y = r.bottom + 10;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  }
+  const hideTip = () => tip.classList.remove('on');
+
+  /* ------------------------------------------------------------------ *
+   *  6. render — legend & donut
+   * ------------------------------------------------------------------ */
+  function renderLegend(){
+    const chT = channelTotals(0);
+    $('#legend').innerHTML = CH.map(c => {
+      const on = !state.off.has(c.id);
+      const v = state.metric === 'sales' ? shortWon(chT[c.id].sales) : nf.format(chT[c.id].orders) + '건';
+      return `<button class="lg ${on?'':'off'}" data-ch="${c.id}">
+        <i style="background:${c.color}"></i>${c.name}<span class="amt">${v}</span></button>`;
+    }).join('');
+  }
+
+  function renderDonut(){
+    const chT = channelTotals(0);
+    const total = CH.reduce((a,c) => a + (state.off.has(c.id) ? 0 : chT[c.id].sales), 0) || 1;
+    const R = 54, C = 2*Math.PI*R, gap = 3;
+    let off = 0, segs = '';
+    CH.forEach(c => {
+      if (state.off.has(c.id)) return;
+      const v = chT[c.id].sales;
+      const len = Math.max(0, v/total*C - gap);
+      segs += `<circle cx="70" cy="70" r="${R}" fill="none" style="stroke:${c.color}" stroke-width="13"
+                stroke-linecap="round" stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}"
+                stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)" opacity="0.95"/>`;
+      off += v/total*C;
+    });
+    $('#donut').innerHTML = segs + `
+      <text x="70" y="66" text-anchor="middle" font-size="9.5" style="fill:var(--dim2)" font-weight="700">기간 매출</text>
+      <text x="70" y="86" text-anchor="middle" font-size="16" style="fill:var(--text)" font-weight="800">${shortW(total)}</text>`;
+    $('#donutList').innerHTML = CH.map(c => {
+      const on = !state.off.has(c.id);
+      const pc = (chT[c.id].sales/total*100);
+      return `<div class="drow ${on?'':'off'}" data-ch="${c.id}">
+        <i style="width:8px;height:8px;border-radius:3px;background:${c.color};flex:0 0 auto"></i>
+        <span class="nm">${c.name}</span><span class="pc num">${on?pc.toFixed(1)+'%':'—'}</span></div>`;
+    }).join('');
+    $('#donutSub').textContent = state.days + '일 합계';
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  7. render — stock + alerts
+   * ------------------------------------------------------------------ */
+  function stockRows(){
+    return STOCK.map(p => {
+      const daysLeft = p.stock / p.daily;
+      const req = requested(p.sku);
+      let st = '정상', cls = 'ok';
+      if (req) { st = '발주 요청됨'; cls = 'mute'; }
+      else if (daysLeft <= 3) { st = '발주 필요'; cls = 'bad'; }
+      else if (daysLeft <= state.thr) { st = '주의'; cls = 'warn'; }
+      return { ...p, daysLeft, st, cls, req };
+    });
+  }
+
+  function renderStock(){
+    const rows = stockRows().sort((a,b) => a.daysLeft - b.daysLeft);
+    $('#stockBody').innerHTML = rows.map(p => {
+      const barCls = p.daysLeft <= 3 ? 'hot' : p.daysLeft <= state.thr ? 'warm' : '';
+      const w = clamp(p.daysLeft / (state.thr*2) * 100, 4, 100);
+      const dtxt = p.daysLeft < 1 ? 'D-' + p.daysLeft.toFixed(1) : 'D-' + Math.floor(p.daysLeft);
+      return `<tr>
+        <td><div class="prod"><span class="thumb">${p.emoji}</span><span><span class="nm">${p.name}</span><br><span class="sku">${p.sku}</span></span></div></td>
+        <td class="num">${nf.format(p.stock)}<span style="color:var(--dim2);font-size:10.5px"> 개</span><span class="mob-only" style="color:var(--dim2);font-weight:600;font-size:11px"> · ${dtxt}</span>
+          <div class="bar ${barCls}"><i style="width:${w}%"></i></div></td>
+        <td class="num">${p.daily.toFixed(1)}</td>
+        <td class="num" style="font-weight:800;color:${p.cls==='bad'?'var(--bad)':p.cls==='warn'?'var(--warn)':'var(--text)'}">${dtxt}</td>
+        <td><span class="chip ${p.cls}">${p.st}</span></td>
+        <td style="text-align:right"><button class="mini ${p.req?'done':''}" data-order="${p.sku}">${p.req?'요청됨 ✓':'발주'}</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderAlerts(){
+    const list = stockRows().filter(p => !p.req && p.daysLeft <= state.thr)
+                 .sort((a,b) => a.daysLeft - b.daysLeft).slice(0,4);
+    const need = stockRows().filter(p => !p.req && p.daysLeft <= 3).length;
+    const cnt = stockRows().filter(p => p.daysLeft <= state.thr).length;
+    $('#alertCount').textContent = cnt + '건';
+    $('#alertCount').style.display = cnt ? '' : 'none';
+    $('#bellBadge').textContent = cnt;
+    $('#bellBadge').style.display = cnt ? '' : 'none';
+    $('#alertSub').textContent = '안전재고 ' + state.thr + '일';
+    $('#alertList').innerHTML = list.length ? list.map(p => `
+      <div class="alert">
+        <span class="thumb">${p.emoji}</span>
+        <div class="txt">
+          <div class="nm">${p.name}</div>
+          <div class="meta">재고 ${nf.format(p.stock)}개 · 일 ${p.daily.toFixed(1)}개 · ${p.lead || '리드타임 5일'}</div>
+        </div>
+        <span class="dday">${p.daysLeft < 1 ? 'D-'+p.daysLeft.toFixed(1) : 'D-'+Math.floor(p.daysLeft)}</span>
+        <button class="mini" data-order="${p.sku}">발주 요청</button>
+      </div>`).join('')
+      : `<div class="alert"><div class="txt"><div class="nm">발주가 필요한 상품이 없습니다</div>
+           <div class="meta">모든 상품이 안전재고 ${state.thr}일 이상입니다.</div></div></div>`;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  8. render — settlement table
+   * ------------------------------------------------------------------ */
+  function renderSettle(){
+    const chT = channelTotals(0);
+    $('#settleBody').innerHTML = CH.filter(c => !state.off.has(c.id)).map(c => {
+      const o = chT[c.id];
+      const fee = o.sales * c.fee;
+      const net = o.sales - o.cAmount - fee;
+      const done = o.unpaid === 0;
+      return `<tr>
+        <td><div class="chname"><i style="width:8px;height:8px;border-radius:2px;background:${c.color};flex:0 0 auto"></i><span class="nm">${c.name}</span>
+          <span class="cyc">${c.cycle}</span></div></td>
+        <td class="num">${o.firstSettle ? md(o.firstSettle) : '—'}</td>
+        <td class="num" style="font-weight:800">${won(net)}</td>
+        <td><span class="chip ${done?'mute':'ok'}">${done?'정산 완료':'정산 예정'}</span></td>
+      </tr>`;
+    }).join('');
+    $('#settleSub').textContent = state.days + '일 발생분';
+    const totalNet = CH.filter(c => !state.off.has(c.id))
+      .reduce((a,c) => a + chT[c.id].sales - chT[c.id].cAmount - chT[c.id].sales*c.fee, 0);
+    $('#settleTotal').textContent = won(totalNet);
+    // upcoming settlement schedule
+    const byDate = new Map();
+    activeRows().forEach(r => {
+      if (r.settle <= TODAY) return;
+      const k = new Date(r.settle).setHours(0,0,0,0);
+      const e = byDate.get(k) || { d:new Date(r.settle), chs:new Set(), amt:0 };
+      e.chs.add(r.ch);
+      e.amt += (r.sales - r.cAmount) * (1 - CHBY[r.ch].fee);
+      byDate.set(k, e);
+    });
+    const up = Array.from(byDate.values()).sort((a,b) => a.d - b.d).slice(0,3);
+    $('#settleNext').innerHTML = '<div class="hd">다음 정산 일정</div>' + (up.length ? up.map(e =>
+      `<div class="row"><span class="dt">${mdw(e.d)}</span><span>${[...e.chs].map(id => CHBY[id].name).join(', ')}</span>
+        <span class="amt">${shortWon(e.amt)}</span></div>`).join('')
+      : '<div class="row">예정된 정산이 없습니다</div>');
+  }
+
+  /* ---------- insights strip ---------- */
+  function renderInsights(){
+    const rows = activeRows();
+    const byDay = new Map();
+    rows.forEach(r => byDay.set(r.date.getTime(), (byDay.get(r.date.getTime())||0) + r.sales));
+    let bestV = 0, bestD = REF;
+    byDay.forEach((v,k) => { if (v > bestV){ bestV = v; bestD = new Date(k); } });
+    const total = sum(rows, r => r.sales) || 1;
+    const dayKeys = Array.from(new Set(rows.map(r => r.date.getTime())));
+    const weekend = rows.filter(r => r.date.getDay() === 0 || r.date.getDay() === 6)
+                        .reduce((a,r) => a + r.sales, 0);
+    const weekendDays = dayKeys.filter(k => [0,6].includes(new Date(k).getDay())).length || 1;
+    const chT = channelTotals(0);
+    const best = CH.filter(c => !state.off.has(c.id) && chT[c.id].orders)
+      .map(c => ({ c, aov: chT[c.id].sales / chT[c.id].orders }))
+      .sort((a,b) => b.aov - a.aov)[0];
+    $('#insights').innerHTML = `
+      <div class="ins"><span class="ic">🏆</span><div><div class="lb">최고 매출일</div>
+        <div class="vv">${mdw(bestD)} · ${won(bestV)}</div></div></div>
+      <div class="ins"><span class="ic">📅</span><div><div class="lb">주말 매출 비중</div>
+        <div class="vv">${(weekend/total*100).toFixed(1)}% · 일평균 ${shortWon(weekend/weekendDays)}</div></div></div>
+      <div class="ins"><span class="ic">💳</span><div><div class="lb">객단가 최고 채널</div>
+        <div class="vv">${best ? best.c.name + ' · ' + won(best.aov) : '—'}</div></div></div>`;
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  9. CSV
+   * ------------------------------------------------------------------ */
+  function download(name, rows){
+    const csv = rows.map(r => r.map(v => {
+      const s = String(v ?? '');
+      return /[",\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+    }).join(',')).join('\r\n');
+    const blob = new Blob(['\ufeff' + csv], { type:'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  const stamp = () => {
+    const s = new Date(REF.getTime() - state.days*DAY + DAY);
+    const f = d => d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    return f(s) + '_' + f(REF);
+  };
+
+  function exportDaily(){
+    const rows = [['날짜','요일','채널','매출','주문건수','취소건수','취소금액']];
+    const sorted = activeRows().slice().sort((a,b) => a.date - b.date || a.ch.localeCompare(b.ch));
+    sorted.forEach(r => rows.push([ md(r.date), WK[r.date.getDay()], CHBY[r.ch].name,
+      r.sales, r.orders, r.cOrders, r.cAmount ]));
+    const t = totals(0);
+    rows.push([]);
+    rows.push(['합계','','', t.sales, t.orders, sum(t.rows,r=>r.cOrders), t.cAmount]);
+    download('듀이룸_일별매출_' + stamp() + '.csv', rows);
+    toast('일별 매출 ' + nf.format(sorted.length) + '행을 내려받았습니다');
+  }
+  function exportStock(){
+    const rows = [['SKU','상품명','재고','일평균판매','소진예상일','상태','판매가']];
+    stockRows().sort((a,b)=>a.daysLeft-b.daysLeft).forEach(p => rows.push([
+      p.sku, p.name, p.stock, p.daily.toFixed(1), p.daysLeft.toFixed(1), p.st, p.price ]));
+    download('듀이룸_재고현황_' + stamp() + '.csv', rows);
+    toast('재고 ' + rows.length-1 + '개 상품을 내려받았습니다');
+  }
+  function exportSettle(){
+    const chT = channelTotals(0);
+    const rows = [['채널','정산주기','정산예정일','매출','취소금액','수수료율(%)','수수료','실수령']];
+    CH.filter(c => !state.off.has(c.id)).forEach(c => {
+      const o = chT[c.id], fee = o.sales*c.fee;
+      rows.push([ c.name, c.cycle, o.firstSettle ? md(o.firstSettle) : '-',
+        o.sales, o.cAmount, (c.fee*100).toFixed(1), Math.round(fee), Math.round(o.sales-o.cAmount-fee) ]);
+    });
+    download('듀이룸_정산내역_' + stamp() + '.csv', rows);
+    toast('정산 내역을 내려받았습니다');
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  10. toast / sheet
+   * ------------------------------------------------------------------ */
+  let toastTimer;
+  function toast(msg){
+    const el = $('#toast');
+    el.textContent = msg; el.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('on'), 2200);
+  }
+  function openSheet(){
+    $('#csvDesc').textContent = '최근 ' + state.days + '일 · 채널 ' +
+      CH.filter(c => !state.off.has(c.id)).length + '곳 기준으로 만듭니다.';
+    $('#sheetBg').classList.add('on'); $('#csvSheet').classList.add('on');
+  }
+  function closeSheet(){
+    $('#sheetBg').classList.remove('on'); $('#csvSheet').classList.remove('on');
+  }
+
+  /* ------------------------------------------------------------------ *
+   *  11. render all + events
+   * ------------------------------------------------------------------ */
+  function renderAll(){
+    renderKPI(); renderChart(); renderLegend(); renderDonut();
+    renderStock(); renderAlerts(); renderSettle(); renderInsights();
+  }
+
+  $('#periodSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.days = Number(b.dataset.days); SS.set('period', state.days);
+    $$('#periodSeg button').forEach(x => x.classList.toggle('on', x === b));
+    renderAll();
+  });
+  $('#metricSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.metric = b.dataset.metric; SS.set('metric', state.metric);
+    $$('#metricSeg button').forEach(x => x.classList.toggle('on', x === b));
+    $('#chartSub').textContent = (state.metric === 'sales' ? '채널별 누적' : '채널별 주문 건수') + ' · 전일 마감 기준';
+    renderKPI(); renderChart(); renderLegend();
+  });
+  $('#thrSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.thr = Number(b.dataset.thr); SS.set('thr', state.thr);
+    $$('#thrSeg button').forEach(x => x.classList.toggle('on', x === b));
+    renderStock(); renderAlerts();
+  });
+  document.addEventListener('click', e => {
+    const lg = e.target.closest('[data-ch]');
+    if (lg){
+      const id = lg.dataset.ch;
+      if (state.off.has(id)) state.off.delete(id); else state.off.add(id);
+      if (state.off.size === CH.length) state.off.clear();
+      SS.set('off', JSON.stringify([...state.off]));
+      renderAll(); return;
+    }
+    const ord = e.target.closest('[data-order]');
+    if (ord){
+      const sku = ord.dataset.order;
+      if (!requested(sku)){
+        LS.set(ORDER_KEY(sku), 'requested');
+        const p = STOCK.find(x => x.sku === sku);
+        toast(p.name + ' 발주를 요청했습니다');
+        renderStock(); renderAlerts();
+      }
+      return;
+    }
+    const nav = e.target.closest('.nav a');
+    if (nav){ e.preventDefault(); toast('데모에서는 대시보드 화면만 제공됩니다'); }
+    const opt = e.target.closest('[data-csv]');
+    if (opt){
+      const k = opt.dataset.csv;
+      if (k === 'daily') exportDaily();
+      if (k === 'stock') exportStock();
+      if (k === 'settle') exportSettle();
+      closeSheet();
+    }
+  });
+  $('#csvBtn').addEventListener('click', openSheet);
+  $('#sheetClose').addEventListener('click', closeSheet);
+  $('#sheetBg').addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  chartEl.addEventListener('mousemove', showTip);
+  chartEl.addEventListener('mouseleave', hideTip);
+  chartEl.addEventListener('touchstart', e => { showTip(e); }, { passive:true });
+  chartEl.addEventListener('touchmove', e => { showTip(e); }, { passive:true });
+  document.addEventListener('touchstart', e => { if (!e.target.closest('#chart')) hideTip(); }, { passive:true });
+
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderChart, 90); })
+    .observe($('.chart-wrap'));
+
+  // restore UI state
+  $$('#periodSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.days) === state.days));
+  $$('#metricSeg button').forEach(b => b.classList.toggle('on', b.dataset.metric === state.metric));
+  $$('#thrSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.thr) === state.thr));
+  renderAll();
+})();
+</script>
+</body>
+</html>
