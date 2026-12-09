@@ -71,7 +71,7 @@
   --dark:#07090C;
   --dark-2:#0B0E13;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
-  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Roboto Mono","Droid Sans Mono","Liberation Mono",monospace;
   --wrap:1360px;
   --pad:40px;
   --hdr:86px;
@@ -273,7 +273,7 @@ figure{margin:0}
 /* 숫자·단위: 카드 본문 p 규칙(.bcard p)에 덮이지 않도록 .bcard .b-kw 로 특이도 고정,
    단위는 baseline 정렬로 숫자 바닥선에 맞춤 */
 .bcard .b-kw{margin-top:18px;display:flex;align-items:baseline;flex-wrap:wrap;gap:0 10px;font-size:clamp(2.75rem,4vw,3.4rem);font-weight:800;letter-spacing:-.055em;line-height:1;font-variant-numeric:tabular-nums}
-.bcard .b-kw small{display:inline-block;font-size:14px;font-weight:700;letter-spacing:0;line-height:1;vertical-align:baseline;color:var(--ink-2);font-variant-numeric:normal}
+.bcard .b-kw small{display:inline-block;font-size:15px;font-weight:700;letter-spacing:0;line-height:1;vertical-align:baseline;color:var(--ink-2);font-variant-numeric:normal}
 .bcard.dark .b-kw small{color:rgba(255,255,255,.56)}
 .bcard .b-kw.ko{font-size:clamp(1.85rem,2.6vw,2.3rem);letter-spacing:-.06em;line-height:1.1}
 .bcard h3{margin-top:16px;font-size:18px;line-height:1.42;letter-spacing:-.035em;text-wrap:pretty}
@@ -749,7 +749,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   .bcard{padding:20px 18px 18px}
   .bcard .b-kw{font-size:2.5rem;margin-top:16px;gap:0 8px}
   .bcard .b-kw.ko{font-size:1.78rem}
-  .bcard .b-kw small{font-size:13px}
+  .bcard .b-kw small{font-size:14px}
   .bcard h3{font-size:17px}
   .bcard > p:not(.b-kw){font-size:13.8px;line-height:1.8}
   .mock-kpi b{font-size:13px}
