@@ -1778,7 +1778,6 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   var err=document.getElementById('iqError');
   var modal=document.getElementById('iqModal');
   var summary=document.getElementById('iqSummary');
-  var ENDPOINT='https://formsubmit.co/ajax/plabs_official@naver.com';
   var ADDR='plabs_official@naver.com';
   var sendLabel=btn.innerHTML;
   var msgEl=document.getElementById('iqMessage');
@@ -1816,12 +1815,14 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&modal.classList.contains('on')) closeModal(); });
 
   var RELAYS=[
-    {url:'https://sendm8.com/f/v154jsyytg', timeout:8000,
+    /* 대표 메일함(plabs_official@naver.com)으로 전달되는 주소. 2026-12-10 전달 확인 완료. */
+    {url:'https://sendm8.com/f/btcwvtgt64', timeout:8000,
      body:function(d){return {'성함/업체명':d.name,'회신 이메일':d.email,'연락처':d.tel||'미입력','원하는 서비스':d.service,'작업 내용':d.message,'email':d.email,'subject':'[Plabs 직거래 문의] '+d.name+' · '+d.service};},
      ok:function(j){return !!(j&&(j.ok===true||j.success===true));}},
-    {url:ENDPOINT, timeout:8000,
-     body:function(d){return {_subject:'[Plabs 직거래 문의] '+d.name+' · '+d.service,_captcha:'false',_template:'table',_replyto:d.email,'성함/업체명':d.name,'회신 이메일':d.email,'연락처':d.tel||'미입력','원하는 서비스':d.service,'작업 내용':d.message,'접수 경로':'https://plabs-official.github.io/ #direct-inquiry'};},
-     ok:function(j){return !!(j&&(j.success===true||j.success==='true'));}}
+    /* 보조: 운영 계정 메일함으로 가는 기존 주소(첫 주소가 응답하지 않을 때만) */
+    {url:'https://sendm8.com/f/v154jsyytg', timeout:8000,
+     body:function(d){return {'성함/업체명':d.name,'회신 이메일':d.email,'연락처':d.tel||'미입력','원하는 서비스':d.service,'작업 내용':d.message,'email':d.email,'subject':'[Plabs 직거래 문의] '+d.name+' · '+d.service};},
+     ok:function(j){return !!(j&&(j.ok===true||j.success===true));}}
   ];
   function postOnce(relay,d){
     return new Promise(function(resolve,reject){
