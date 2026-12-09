@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Plabs 플랩스 — 반복되는 업무를 줄이는 AI·웹 제작 스튜디오</title>
-<meta name="description" content="업무 자동화, 매출·정산 대시보드, 홈페이지, 웹 견적기, 사내 어드민을 만드는 제작 스튜디오입니다. 문의한 다음 영업일 안에 실제로 열어 볼 수 있는 화면을 먼저 보냅니다. 전 과정 채팅·메일 비대면.">
-<meta name="keywords" content="구글시트 자동화, 업무 자동화, 엑셀 자동화, 매출 대시보드, 스마트스토어 정산, 재고 관리, 랜딩페이지 제작, 사내 웹 어드민, B2B 홈페이지 제작, 주문 발주 정산 시스템, 웹 견적기, AI 업무 자동화">
+<title>플랩스 Plabs — 반복되는 업무를 줄이는 웹·자동화 제작 스튜디오</title>
+<meta name="description" content="업무 자동화, 매출·정산 대시보드, 홈페이지, 웹 견적기, 사내 어드민을 만드는 제작 스튜디오입니다. 문의한 다음 영업일 안에 실제로 열어 볼 수 있는 화면을 먼저 보냅니다. 접수부터 견적·일정 확정까지 온라인으로 진행합니다.">
+<meta name="keywords" content="구글시트 자동화, 업무 자동화, 엑셀 자동화, 매출 대시보드, 스마트스토어 정산, 재고 관리, 랜딩페이지 제작, 사내 웹 어드민, B2B 홈페이지 제작, 주문 발주 정산 시스템, 웹 견적기, 업무 자동화 구축">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="Plabs">
@@ -36,7 +36,7 @@
   "image":"https://plabs-official.github.io/plabs-og-cover.jpg",
   "areaServed":"KR",
   "priceRange":"39,000원 ~ 8,000,000원",
-  "address":{"@type":"PostalAddress","streetAddress":"경기도 파주시 고봉로 755-27, 2층 201-A150호","addressLocality":"파주시","addressRegion":"경기도","addressCountry":"KR"},
+  "address":{"@type":"PostalAddress","streetAddress":"경기도 파주시 고봉로 755-27, 2층","addressLocality":"파주시","addressRegion":"경기도","addressCountry":"KR"},
   "sameAs":["https://kmong.com/@Plabs","https://www.jaenung.net/profile/pla459","https://www.wishket.com/partners/p/plabs_official/","https://www.freemoa.net/m7/freelance_detail?fno=55924"],
   "makesOffer":[
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"구글시트·엑셀 반복업무 자동화"},"price":"49000","priceCurrency":"KRW"},
@@ -44,7 +44,7 @@
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"반응형 랜딩페이지 제작"},"price":"59000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"데이터 수집 자동화"},"price":"59000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"맞춤형 웹 견적기·계산기"},"price":"79000","priceCurrency":"KRW"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 업무 자동화(문의 분류·답변 초안·보고서)"},"price":"800000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"업무 시스템 구축(문의 분류·답변 초안·보고서)"},"price":"800000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"쇼핑몰 주문·발주·정산 운영 시스템"},"price":"1200000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"엑셀 업무 → 사내 웹 어드민"},"price":"2000000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"B2B 브랜드 웹·운영 시스템 구축"},"price":"3000000","priceCurrency":"KRW"}
@@ -145,6 +145,8 @@ figure{margin:0}
 .hero-media,.hero-media img{position:absolute;inset:0;width:100%;height:100%}
 .hero-media{z-index:-2;overflow:hidden}
 .hero-media img{object-fit:cover;object-position:58% 50%;transform:scale(1.04);animation:kb 28s ease-in-out infinite alternate}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%;opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+.hero-media video.is-on{opacity:1}
 @keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.12)}}
 .hero-veil{position:absolute;inset:0;z-index:-1;background:
   linear-gradient(180deg,rgba(5,7,10,.78) 0%,rgba(5,7,10,.32) 34%,rgba(5,7,10,.52) 62%,rgba(5,7,10,.94) 100%),
@@ -283,20 +285,6 @@ figure{margin:0}
 .tlink:hover{color:var(--blue)}
 .tlink svg{width:12px;height:12px}
 
-/* ---------- scope ---------- */
-.scope{background:#fff;padding:clamp(76px,9vw,124px) 0}
-.scope-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,80px);align-items:end}
-.scope h2{margin-top:22px;font-size:clamp(1.75rem,3.5vw,2.7rem);line-height:1.36;letter-spacing:-.045em}
-.scope-head .lede{font-size:14.5px;line-height:1.9;max-width:34em}
-.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,3vw,48px);margin-top:clamp(36px,5vw,56px)}
-.sc-h{display:flex;align-items:center;gap:12px;padding:16px 20px;background:var(--navy);color:#fff;font-size:14px;font-weight:700;letter-spacing:-.02em}
-.sc-h span{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;padding:3px 7px;background:var(--blue);color:#fff}
-.scope.no .sc-h{background:#EDEDE8;color:#5C5F65}
-.scope.no .sc-h span{background:#fff;color:#5C5F65}
-.scope li{padding:16px 0;border-bottom:1px solid var(--line);font-size:14.6px;line-height:1.8;color:var(--ink-2)}
-.scope li b{display:inline-block;margin-right:8px;color:var(--ink);font-weight:700}
-.scope-rule{margin-top:clamp(28px,4vw,40px);padding:24px 28px;background:var(--light);border-left:3px solid var(--blue);font-size:14.2px;line-height:1.85;color:var(--ink-2)}
-.scope-rule b{color:var(--ink)}
 
 /* ---------- faq ---------- */
 .faq-sec{background:var(--light);padding:clamp(76px,9vw,124px) 0}
@@ -406,7 +394,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   .hdr-cta{display:none}
   .contact-grid{grid-template-columns:1fr;gap:44px}
   .form-card{max-width:600px}
-  .price-head,.scope-head{grid-template-columns:1fr;gap:20px;align-items:start}
+  .price-head{grid-template-columns:1fr;gap:20px;align-items:start}
   .how-grid{grid-template-columns:1fr;gap:40px}
   .faq-grid{grid-template-columns:1fr;gap:30px}
   .work-head{grid-template-columns:1fr;gap:22px}
@@ -415,13 +403,15 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 }
 @media (max-width:900px){
   :root{--pad:24px;--hdr:68px}
-  .scope-grid{grid-template-columns:1fr}
   .foot-cols{grid-template-columns:1fr 1fr;gap:34px}
 }
 @media (max-width:680px){
   body{font-size:16px}
   .hero{min-height:auto;padding-top:calc(var(--hdr) + 40px);padding-bottom:32px}
-  .hero-media img{object-position:62% 50%}
+  .hero-media img,.hero-media video{object-position:62% 50%}
+  .hero-veil{background:linear-gradient(180deg,rgba(5,7,10,.86) 0%,rgba(5,7,10,.62) 38%,rgba(5,7,10,.70) 66%,rgba(5,7,10,.96) 100%),linear-gradient(90deg,rgba(4,6,9,.88) 0%,rgba(4,6,9,.68) 55%,rgba(4,6,9,.34) 100%)}
+  .hero-eyebrow{font-size:10.4px;letter-spacing:.13em;gap:10px;white-space:nowrap}
+  .hero-eyebrow::before{width:26px}
   .hero h1{font-size:clamp(1.95rem,8.4vw,2.6rem);line-height:1.26}
   .hero h1 em{white-space:normal}
   .hero-sub{font-size:15px}
@@ -460,6 +450,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
+  .hero-media video{display:none}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .js .rv{opacity:1;transform:none}
 }
@@ -470,15 +461,14 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 <header class="hdr" id="hdr">
   <div class="hdr-in">
     <a class="brand" href="#top" aria-label="Plabs 홈">
-      <b>PLABS</b><span>AI Workflow Studio</span>
+      <b>PLABS</b><span>Digital Workflow Studio</span>
     </a>
     <nav class="nav" aria-label="주요 메뉴">
-      <a href="#business">서비스</a>
-      <a href="#work">데모</a>
-      <a href="#how">진행 방식</a>
-      <a href="#price">값</a>
-      <a href="#scope">범위</a>
-      <a href="#faq">질문</a>
+      <a href="#business">사업영역</a>
+      <a href="#work">포트폴리오</a>
+      <a href="#how">진행 절차</a>
+      <a href="#price">비용 안내</a>
+      <a href="#faq">FAQ</a>
     </nav>
     <a class="hdr-cta" href="#direct-inquiry">견적 문의
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -488,16 +478,15 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 </header>
 
 <div class="mmenu" id="mMenu" aria-hidden="true">
-  <a class="mlink" href="#business">서비스 <span>BUSINESS</span></a>
-  <a class="mlink" href="#work">데모 <span>WORK</span></a>
-  <a class="mlink" href="#how">진행 방식 <span>PROCESS</span></a>
-  <a class="mlink" href="#price">값 <span>PRICE</span></a>
-  <a class="mlink" href="#scope">되는 일·안 되는 일 <span>SCOPE</span></a>
-  <a class="mlink" href="#faq">질문 <span>FAQ</span></a>
+  <a class="mlink" href="#business">사업영역 <span>BUSINESS</span></a>
+  <a class="mlink" href="#work">포트폴리오 <span>PORTFOLIO</span></a>
+  <a class="mlink" href="#how">진행 절차 <span>PROCESS</span></a>
+  <a class="mlink" href="#price">비용 안내 <span>PRICING</span></a>
+  <a class="mlink" href="#faq">FAQ <span>Q&amp;A</span></a>
   <a class="mlink" href="#direct-inquiry">견적 문의 <span>CONTACT</span></a>
   <div class="mfoot">
-    <b>채팅과 메일로만 진행합니다</b>
-    <span>전화·화상·대면 미팅은 받지 않습니다.</span>
+    <b>상담·견적 무료</b>
+    <span>영업일 기준 24시간 안에 회신드립니다.</span>
   </div>
 </div>
 
@@ -507,12 +496,15 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 <section class="hero" aria-labelledby="heroTitle">
   <div class="hero-media">
     <img src="assets/hero-studio.jpg" alt="밤늦게까지 켜 둔 작업등 아래, 코드가 열린 노트북과 수첩, 커피가 놓인 책상" width="1672" height="941" fetchpriority="high">
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero-studio.jpg" disablepictureinpicture aria-hidden="true" tabindex="-1">
+      <source src="assets/hero-bg.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="hero-veil"></div>
   <div class="hero-in">
-    <p class="hero-eyebrow">Plabs — AI Workflow Studio<span class="hide-sm"> · Seoul</span></p>
+    <p class="hero-eyebrow">Plabs — Digital Workflow Studio<span class="hide-sm"> · Seoul</span></p>
     <h1 id="heroTitle">매일 아침 반복되는 그 일을,<br><em>작동하는 화면</em>으로 바꿉니다.</h1>
-    <p class="hero-sub">업무 자동화, 매출·정산 대시보드, 홈페이지, 웹 견적기, 사내 어드민을 직접 설계하고 만듭니다. 문의한 다음 영업일 안에 실제로 열어 볼 수 있는 화면을 먼저 보내드리고, 모든 과정은 채팅과 메일로만 진행합니다.</p>
+    <p class="hero-sub">업무 자동화, 매출·정산 대시보드, 홈페이지, 웹 견적기, 사내 어드민을 직접 설계하고 만듭니다. 문의한 다음 영업일 안에 실제로 열어 볼 수 있는 화면을 먼저 보내드리고, 견적·일정·산출물은 문서로 확정한 뒤 진행합니다.</p>
     <div class="hero-acts">
       <a class="btn btn-w" href="#work">만든 화면 6종 보기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -529,7 +521,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <div><b>24H</b><span>문의 다음 영업일 안에<br>첫 화면</span></div>
       <div><b>06</b><span>지금 눌러 볼 수 있는<br>실제 데모</span></div>
       <div><b>14D</b><span>납품 후 오류·사용 문의<br>무상 대응</span></div>
-      <div><b>100%</b><span>채팅·메일로만<br>비대면 진행</span></div>
+      <div><b>0원</b><span>상담·견적 비용<br>무료</span></div>
     </div>
   </div>
 </section>
@@ -584,8 +576,8 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
         <img class="biz-bg" src="assets/ai-workflow.jpg" alt="유리 패널과 푸른 빛 선으로 표현한 업무 자동화 흐름 이미지" width="1536" height="1024" loading="lazy">
         <span class="biz-no">06</span>
         <span class="biz-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="18" cy="12" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.6 6H13a2.5 2.5 0 0 1 2.5 2.5v1M15.5 14v1A2.5 2.5 0 0 1 13 17.5H8.6"/></svg></span>
-        <h3>AI 에이전트</h3>
-        <p>문의 분류, 답변 초안, 보고서 요약처럼 매일 반복되는 판단을 돕는 흐름을 만듭니다.</p>
+        <h3>문의·보고 자동화</h3>
+        <p>문의 분류, 답변 초안, 주간 보고서 요약처럼 매일 손으로 정리하던 일을 대신 돌아가는 흐름으로 만듭니다.</p>
       </li>
       <li class="rv">
         <img class="biz-bg" src="assets/work-laptop.jpg" alt="노트북으로 작업하는 모습 — 어깨 너머로 본 책상" width="1400" height="933" loading="lazy">
@@ -742,8 +734,8 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </article>
       <article class="pcard rv" style="--d:.05s">
         <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-4 3V11.5A8.5 8.5 0 0 1 11.5 3h1A8.5 8.5 0 0 1 21 11.5z"/></svg></span>
-        <h3>100% 비대면</h3>
-        <p>대면·화상·전화 미팅 없이 채팅과 메일로만 진행합니다. 정한 것은 전부 글로 남습니다.</p>
+        <h3>진행 상황 공유</h3>
+        <p>단계마다 무엇이 끝났고 다음에 무엇을 하는지 문서로 정리해 보냅니다. 작업 화면은 링크로 언제든 열어 보실 수 있습니다.</p>
       </article>
       <article class="pcard rv" style="--d:.1s">
         <span class="pic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="13"/><path d="M8 21h8M12 17v4"/></svg></span>
@@ -759,9 +751,9 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   <div class="wrap how-grid">
     <div class="how-side rv">
       <p class="eyebrow">Process — 04</p>
-      <h2>미팅은 잡지 않습니다.<br>대신 글로 남깁니다.</h2>
-      <p>모든 프로젝트를 채팅과 메일로만 진행합니다. 대면·화상·전화 미팅을 하지 않으니 일정을 맞출 일도, 통화 내용을 다시 확인할 일도 없습니다.</p>
-      <p>요구사항은 제가 문서로 정리해 확인을 받고, 화면은 링크로 열어 보시며 고치시면 됩니다. 회의를 줄인 만큼 그 시간은 만드는 데 씁니다.</p>
+      <h2>기획은 문서로,<br>확인은 화면으로.</h2>
+      <p>말로만 오가는 요구사항은 문서로 정리해 서로 같은 그림을 보고 출발합니다. 정한 것은 전부 글로 남기 때문에 나중에 기준이 흔들리지 않습니다.</p>
+      <p>요구사항은 제가 문서로 정리해 확인을 받고, 화면은 링크로 열어 보시며 고치시면 됩니다. 정리하는 시간을 줄인 만큼 만드는 데 집중합니다.</p>
       <figure class="how-shot"><img src="assets/work-laptop.jpg" alt="노트북으로 작업하는 모습 — 어깨 너머로 본 책상" width="1400" height="933" loading="lazy"></figure>
       <figcaption class="how-cap">첫 화면은 대개 문의 다음 날 오전에 보냅니다. 그 전날 밤에 이렇게 앉아 있습니다.</figcaption>
     </div>
@@ -816,9 +808,9 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     <div class="price-head rv">
       <div>
         <p class="eyebrow light">Price — 05</p>
-        <h2>필요한 만큼만,<br>적어 둔 값으로</h2>
+        <h2>필요한 만큼만,<br>확정된 비용으로</h2>
       </div>
-      <p class="lede">스몰 서비스는 아래 시작가로, 규모가 있는 구축은 범위를 확인한 뒤 견적으로 안내합니다. 상담과 견적은 무료이고, 금액이 맞지 않으면 진행하지 않으셔도 됩니다.</p>
+      <p class="lede">스몰 서비스는 아래 시작가로, 규모가 있는 구축은 범위를 확인한 뒤 견적으로 안내합니다. 상담과 견적은 무료이고, 진행 여부는 견적서를 보고 결정하시면 됩니다.</p>
     </div>
     <table class="ptable">
       <thead><tr><th scope="col">작업</th><th scope="col">시작가</th><th scope="col">기간</th></tr></thead>
@@ -844,7 +836,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
           <td>79,000원~</td><td>2~7일</td>
         </tr>
         <tr>
-          <td>AI 업무 자동화<small>문의 분류·답변 초안·보고서 자동 작성</small></td>
+          <td>업무 시스템 구축<small>문의 분류·답변 초안·보고서 자동 작성</small></td>
           <td>800,000원~</td><td>2~4주</td>
         </tr>
         <tr>
@@ -871,47 +863,11 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   </div>
 </section>
 
-<!-- SCOPE -->
-<section class="scope" id="scope">
-  <div class="wrap">
-    <div class="scope-head rv">
-      <div>
-        <p class="eyebrow">Scope — 06</p>
-        <h2>안 되는 일은<br>시작 전에 말합니다</h2>
-      </div>
-      <p class="lede">나중에 밝히면 서로 시간만 버립니다. 경계를 먼저 적어 두고, 범위 안의 일은 끝까지 책임집니다.</p>
-    </div>
-    <div class="scope-grid">
-      <div class="scope rv">
-        <h3 class="sc-h"><span>DO</span>이런 일을 합니다</h3>
-        <ul>
-          <li><b>업무 자동화·대시보드</b> 구글시트·Apps Script, 엑셀 수식, 정산·재고·매출 집계</li>
-          <li><b>웹 제작</b> 랜딩페이지, 기업 홈페이지, 웹 견적기, 사내 웹 어드민</li>
-          <li><b>데이터 수집</b> 공개된 페이지의 가격·리뷰·순위·재고 표시 (이용약관·robots 확인 후)</li>
-          <li><b>납품물</b> 스크립트 원본과 주석, 한글 사용 가이드, 필요 시 .xlsx 변환</li>
-          <li><b>사업자 거래</b> 견적서·계약서·세금계산서 발행, 사업자통장 입금</li>
-        </ul>
-      </div>
-      <div class="scope no rv" style="--d:.06s">
-        <h3 class="sc-h"><span>NOT</span>이런 일은 못 합니다</h3>
-        <ul>
-          <li><b>비공개 영역 수집</b> 로그인이 필요한 데이터, 캡차·차단 우회, 타인 계정 접근</li>
-          <li><b>민감정보 처리</b> 주민등록번호·카드번호가 섞인 데이터의 보관·가공</li>
-          <li><b>상시 운영·SLA</b> 서버 24시간 상주 운영과 장애 대응 (월 단위 유지보수는 별도 협의)</li>
-          <li><b>전문 자문</b> 의료·법률·세무·회계 판단, 인허가 대행</li>
-          <li><b>미팅</b> 대면·화상·전화 미팅, 상주 근무, 현장 방문</li>
-        </ul>
-      </div>
-    </div>
-    <div class="scope-rule rv"><b>시작 전에 문서로 확정하는 것 —</b> 산출물 목록, 수정 횟수, 일정, 금액, 완료 기준. 완료 기준에 없는 기능은 덤이 아니라 별도 견적으로 안내드리고, 반대로 적어 둔 것은 범위 안에서 끝까지 처리합니다. 애매한 요청은 제가 먼저 물어서 확정합니다.</div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="faq-sec" id="faq">
   <div class="wrap faq-grid">
     <div class="faq-side rv">
-      <p class="eyebrow">FAQ — 07</p>
+      <p class="eyebrow">FAQ — 06</p>
       <h2>여기 없는 건<br>그냥 물으세요</h2>
       <p>아래에 없는 내용은 견적 문의 폼이나 크몽·재능넷·위시켓 메시지로 물어보시면 됩니다. 견적 받기 전에 확인하고 싶은 것도 그냥 물으시면 됩니다.</p>
     </div>
@@ -934,11 +890,11 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </details>
       <details>
         <summary>회사 자료나 개인정보를 보내도 괜찮을까요?</summary>
-        <div class="ans">민감한 값은 가린 샘플로 주시면 됩니다. 전달받은 파일은 작업 목적으로만 쓰고, 납품 확인 후 삭제합니다. 주민등록번호·카드번호가 그대로 들어 있는 자료는 받지 않습니다.</div>
+        <div class="ans">민감한 값은 가린 샘플로 주시면 됩니다. 전달받은 파일은 작업 목적으로만 쓰고, 납품 확인 후 삭제합니다. 주민등록번호·카드번호가 섞인 자료는 필요한 부분만 가려서 받습니다.</div>
       </details>
       <details>
-        <summary>전화나 화상 미팅 없이도 진행되나요?</summary>
-        <div class="ans">네, 모든 프로젝트를 채팅과 메일로만 진행합니다. 요구사항은 문서로 정리해 확인을 받고, 시안은 링크로 열어 보시며 수정 요청을 주시면 됩니다. 회의를 잡지 않아도 범위와 일정이 글로 남기 때문에, 오히려 말이 달라지는 일이 적습니다.</div>
+        <summary>진행 상황은 어떻게 확인할 수 있나요?</summary>
+        <div class="ans">작업 중인 화면은 링크로 공유드려 언제든 열어 보실 수 있습니다. 단계마다 무엇이 끝났고 다음에 무엇을 하는지 정리해 함께 보내드리므로, 진행이 멈춘 느낌 없이 확인하실 수 있습니다.</div>
       </details>
       <details>
         <summary>데모를 우리 업종으로 바꿔 볼 수 있나요?</summary>
@@ -953,12 +909,12 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   <div class="contact-bg"><img src="assets/ai-workflow.jpg" alt="유리 패널과 푸른 빛 선으로 표현한 업무 자동화 흐름 이미지" width="1536" height="1024" loading="lazy"></div>
   <div class="wrap contact-grid">
     <div class="contact-side rv">
-      <p class="eyebrow light">Contact us — 08</p>
+      <p class="eyebrow light">Contact us — 07</p>
       <h2 class="dsp">Contact<br>Us</h2>
       <p class="lede">중간 플랫폼을 거치지 않고 Plabs로 바로 접수됩니다. 지금 하시는 일과 원하는 결과만 적어 주시면, 영업일 기준 24시간 안에 범위·금액·일정을 정리해 답변드립니다.</p>
       <div class="ch-list">
-        <a href="mailto:gyuminh418@gmail.com">
-          <span class="ch-k">이메일</span><span class="ch-v">gyuminh418@gmail.com</span>
+        <a href="mailto:plabs_official@naver.com">
+          <span class="ch-k">이메일</span><span class="ch-v">plabs_official@naver.com</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg>
         </a>
         <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">
@@ -980,7 +936,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </div>
       <div class="contact-tags">
         <span>영업일 24시간 안에 회신</span>
-        <span>전화·미팅 없음</span>
+        <span>상담·견적 무료</span>
         <span>광고성 정보 발송 없음</span>
       </div>
     </div>
@@ -1013,7 +969,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </button>
         <p class="form-err" id="iqError" role="alert"></p>
-        <p class="inq-foot">보통 영업일 기준 24시간 안에 회신 · 광고성 정보 발송 없음<br>자동 접수가 안 될 때는 <a href="mailto:gyuminh418@gmail.com">gyuminh418@gmail.com</a> 으로 직접 보내 주세요.</p>
+        <p class="inq-foot">보통 영업일 기준 24시간 안에 회신 · 광고성 정보 발송 없음<br>자동 접수가 안 될 때는 <a href="mailto:plabs_official@naver.com">plabs_official@naver.com</a> 으로 직접 보내 주세요.</p>
       </form>
     </div>
   </div>
@@ -1043,18 +999,17 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     <div class="foot-top">
       <div>
         <div class="foot-word">PLABS</div>
-        <p>업무 자동화 · 매출·재고·정산 대시보드 · 반응형 랜딩페이지 · 데이터 수집 · 웹 견적기 · 사내 어드민.<br>기획부터 제작·검수·납품까지 한 사람이 끝까지 맡습니다. 미팅 없이, 글로만 진행합니다.</p>
+        <p>업무 자동화 · 매출·재고·정산 대시보드 · 반응형 랜딩페이지 · 데이터 수집 · 웹 견적기 · 사내 어드민.<br>기획부터 제작·검수·납품까지 한 사람이 끝까지 맡습니다.</p>
       </div>
       <div class="foot-cols">
         <div>
           <h4>PAGES</h4>
           <div class="foot-links">
-            <a href="#business">서비스</a>
-            <a href="#work">데모 6종</a>
-            <a href="#how">진행 방식</a>
-            <a href="#price">값</a>
-            <a href="#scope">되는 일·안 되는 일</a>
-            <a href="#faq">자주 묻는 것</a>
+            <a href="#business">사업영역</a>
+            <a href="#work">포트폴리오</a>
+            <a href="#how">진행 절차</a>
+            <a href="#price">비용 안내</a>
+            <a href="#faq">FAQ</a>
             <a href="#direct-inquiry">견적 문의</a>
           </div>
         </div>
@@ -1074,7 +1029,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </div>
     </div>
     <div class="legal">
-      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 업종 정보통신업 · 응용 소프트웨어 개발 및 공급업<br>사업장 경기도 파주시 고봉로 755-27, 2층 201-A150호(상지석동, 갤러리하우스상가) · 세금계산서 발행 가능<br>문의는 채팅·이메일로만 받습니다. 본 페이지의 데모 화면과 수치는 샘플 데이터이며 실제 매출이 아닙니다. 표시 금액은 크몽 패키지 기준 시작가로, 작업 범위에 따라 조정될 수 있습니다.</p>
+      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 업종 정보통신업 · 응용 소프트웨어 개발 및 공급업<br>사업장 경기도 파주시 고봉로 755-27, 2층 · 세금계산서 발행 가능<br>문의는 이메일과 온라인 접수 폼으로 받습니다. 본 페이지의 데모 화면과 수치는 샘플 데이터이며 실제 매출이 아닙니다. 표시 금액은 크몽 패키지 기준 시작가로, 작업 범위에 따라 조정될 수 있습니다.</p>
       <p>© 2026 Plabs. All rights reserved.</p>
     </div>
   </div>
@@ -1172,14 +1127,38 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 </script>
 <script>
 (function(){
+  var v=document.querySelector('.hero-video');
+  if(!v) return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function on(){v.classList.add('is-on');}
+  function off(){v.classList.remove('is-on');}
+  if(reduce){v.removeAttribute('autoplay');try{v.pause();}catch(e){}return;}
+  v.addEventListener('playing',on);
+  v.addEventListener('error',off);
+  function kick(){
+    if(v.error||v.readyState<2) return;
+    var p=v.play();
+    if(p&&p.catch){p.catch(function(){off();});}
+  }
+  if(v.readyState>=2){kick();}else{v.addEventListener('loadeddata',kick,{once:true});}
+  v.addEventListener('canplay',kick,{once:true});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden){try{v.pause();}catch(e){}}
+    else{kick();}
+  });
+  window.setTimeout(function(){ if(v.paused||v.readyState<2) off(); },6000);
+})();
+</script>
+<script>
+(function(){
   var form=document.getElementById('directForm');
   if(!form) return;
   var btn=document.getElementById('iqSubmit');
   var err=document.getElementById('iqError');
   var modal=document.getElementById('iqModal');
   var summary=document.getElementById('iqSummary');
-  var ENDPOINT='https://formsubmit.co/ajax/gyuminh418@gmail.com';
-  var MAIL='gyuminh418@gmail.com';
+  var ENDPOINT='https://formsubmit.co/ajax/plabs_official@naver.com';
+  var MAIL='plabs_official@naver.com';
   var sendLabel=btn.innerHTML;
   var msgEl=document.getElementById('iqMessage');
   var cntEl=document.getElementById('iqCount');
