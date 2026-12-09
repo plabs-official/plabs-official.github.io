@@ -263,6 +263,9 @@
 </style>
 </head>
 <body>
+<!-- 시연용 샘플 안내 -->
+<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+
 
 <header class="hdr">
   <div class="wrap hdr-in">
@@ -366,7 +369,7 @@
             </div>
             <div class="fi" id="fiPhone">
               <label for="fPhone">연락처 <span class="req">필수</span></label>
-              <input type="tel" id="fPhone" placeholder="010-1234-5678" autocomplete="tel" inputmode="tel">
+              <input type="tel" id="fPhone" placeholder="연락 가능한 번호" autocomplete="tel" inputmode="tel">
               <span class="err">휴대폰 번호 형식으로 입력해 주세요.</span>
             </div>
             <div class="fi">
@@ -554,7 +557,7 @@ const IND = {
     trust:[{v:'연 3,200건',l:'상담 예약 처리'},{v:'4.9/5.0',l:'재방문 만족도'},{v:'평균 8분',l:'예약→확정'}],
     channels:['내원 상담','전화 상담','온라인 상담'],
     incl:['진료 항목·횟수별 예상 비용 자동 계산','원하는 날짜·시간 선택 예약','예약 접수 시 담당자 메일 알림','상담 전 견적서(PDF) 발송','비급여 항목 고지 문구 포함'],
-    supplier:'온유의원 피부과 (가상)', bizNo:'123-45-67890', contact:'02-000-0000 · sample@plabs-demo.kr',
+    supplier:'온유의원 피부과 (가상)', bizNo:'123-45-67890', contact:'온라인 접수 · sample@plabs-demo.kr',
     schedule:{start:10*60, end:19*60, step:30, label:'진료·상담 예약'},
     fields:[
       {id:'program', type:'chips', label:'상담 프로그램', hint:'대표 비급여 항목',
@@ -598,7 +601,7 @@ const IND = {
     trust:[{v:'수강생 480명',l:'누적 등록'},{v:'92%',l:'6개월 지속률'},{v:'6인',l:'한 반 정원'}],
     channels:['방문 레벨테스트','전화 상담','온라인 상담'],
     incl:['과정·기간·주당 수업별 수강료 자동 계산','레벨테스트·상담 시간 온라인 예약','접수 시 원장 메일 알림','교재비·대여료 등 부가 항목 명시','형제 할인 자동 적용'],
-    supplier:'코드온 코딩학원 (가상)', bizNo:'234-56-78901', contact:'031-000-0000 · sample@plabs-demo.kr',
+    supplier:'코드온 코딩학원 (가상)', bizNo:'234-56-78901', contact:'온라인 접수 · sample@plabs-demo.kr',
     schedule:{start:14*60, end:20*60, step:40, label:'레벨테스트·상담'},
     fields:[
       {id:'course', type:'chips', label:'과정 선택', hint:'4주 기준 수강료',
@@ -652,7 +655,7 @@ const IND = {
     trust:[{v:'시공 320건',l:'아파트·상가'},{v:'평균 3.8주',l:'공사 기간'},{v:'2년',l:'하자 A/S'}],
     channels:['현장 실측 방문','전화 상담','온라인 상담'],
     incl:['평수·등급별 공사비 자동 계산','주방·욕실 등 공정 옵션 합산','예상 공사 기간 표시','실측 방문 예약 접수','계약금 30% 조건 명시'],
-    supplier:'모아 인테리어 (가상)', bizNo:'345-67-89012', contact:'032-000-0000 · sample@plabs-demo.kr',
+    supplier:'모아 인테리어 (가상)', bizNo:'345-67-89012', contact:'온라인 접수 · sample@plabs-demo.kr',
     schedule:{start:10*60, end:18*60, step:60, label:'현장 실측 방문'},
     fields:[
       {id:'grade', type:'chips', label:'시공 등급', hint:'평당 단가',
@@ -692,7 +695,7 @@ const IND = {
     trust:[{v:'거래사 42곳',l:'중소 제조사'},{v:'±0.01mm',l:'정밀 가공'},{v:'3주',l:'표준 납기'}],
     channels:['기술 상담 (방문)','기술 상담 (화상)','이메일 견적'],
     incl:['품목·수량 구간별 단가 자동 계산','표면처리·정밀도 옵션 합산','긴급 납기 할증 반영','샘플·금형비 별도 항목 처리','사업자용 견적서(PDF) 발급'],
-    supplier:'한성정밀 (가상)', bizNo:'456-78-90123', contact:'031-000-0000 · sample@plabs-demo.kr',
+    supplier:'한성정밀 (가상)', bizNo:'456-78-90123', contact:'온라인 접수 · sample@plabs-demo.kr',
     schedule:{start:9*60, end:17*60+30, step:30, label:'기술 상담'},
     fields:[
       {id:'item', type:'select', label:'품목', hint:'기본 단가',
@@ -1066,8 +1069,8 @@ function sampleSubs(){
   const d1 = new Date(t.getFullYear(), t.getMonth(), t.getDate()+2);
   const d2 = new Date(t.getFullYear(), t.getMonth(), t.getDate()+3);
   return [
-    {created:'2026-12-08 09:42', name:'김서연', phone:'010-2841-7730', when: ymd(d1)+' 14:00', optText:'색소·잡티 토닝 5회 + 진정 관리', amount:415000},
-    {created:'2026-12-08 10:15', name:'박준호', phone:'010-3392-1184', when: ymd(d2)+' 11:30', optText:'여드름 집중 케어 3회', amount:324000}
+    {created:'2026-12-08 09:42', name:'김서연', phone:'010-****-7730', when: ymd(d1)+' 14:00', optText:'색소·잡티 토닝 5회 + 진정 관리', amount:415000},
+    {created:'2026-12-08 10:15', name:'박준호', phone:'010-****-1184', when: ymd(d2)+' 11:30', optText:'여드름 집중 케어 3회', amount:324000}
   ];
 }
 function maskPhone(p){

@@ -251,8 +251,14 @@
   }
   @media (max-width:900px){
     .app{grid-template-columns:minmax(0,1fr)}
-    .side{display:none}
-    .main{padding:14px 14px 40px}
+    .side{display:flex;flex-direction:row;align-items:stretch;position:fixed;left:0;right:0;bottom:0;top:auto;
+      height:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:60;
+      border-top:1px solid var(--line);border-right:0;background:var(--bg2);gap:0}
+    .brand,.side-foot{display:none}
+    .nav{display:flex;flex-direction:row;width:100%;justify-content:space-around;gap:2px}
+    .nav a{padding:8px 2px;justify-content:center;flex:1}
+    .nav a svg{width:21px;height:21px}
+    .main{padding:14px 14px 92px}
     .store h1{font-size:16px}
     .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 10px;margin-bottom:14px}
     .top .grow{display:none}
@@ -298,9 +304,71 @@
   .chname{display:flex;align-items:center;gap:7px;min-width:0}
   .chname .nm{white-space:nowrap}
   .cyc{color:var(--dim2);font-size:10.5px;font-weight:600;white-space:nowrap}
+
+  /* ---------- extra views ---------- */
+  [hidden]{display:none!important}
+  .view{padding:2px 0 10px}
+  .view-h{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 14px;margin:2px 0 16px}
+  .view-h h2{font-size:17px;letter-spacing:-.02em;margin:0}
+  .view-h p{font-size:12px;color:var(--dim2);margin:0}
+  .vsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+  .vsum .card{padding:15px 17px}
+  .vsum .lb{font-size:11.5px;color:var(--dim2);font-weight:700}
+  .vsum .v{font-size:19px;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+  .vsum .s{font-size:11px;color:var(--dim2);margin-top:3px}
+  .filter-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+  .fchip{font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--dim)}
+  .fchip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .search-in{padding:9px 12px;border:1px solid var(--line);border-radius:10px;font-size:13px;min-width:170px;background:var(--panel2);color:var(--text);outline:none}
+  .search-in:focus{border-color:var(--brand)}
+  .vtable{width:100%;border-collapse:collapse}
+  .vtable th{font-size:11px;color:var(--dim2);font-weight:700;text-align:left;padding:10px 10px 8px;border-bottom:1px solid var(--line)}
+  .vtable td{padding:11px 10px;font-size:12.8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  .vtable tr:last-child td{border-bottom:0}
+  .vtable .r{text-align:right}
+  .vtable tfoot td{font-weight:800;border-top:1px solid var(--line2);font-size:13px}
+  .st{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;white-space:nowrap}
+  .st.ready{background:rgba(59,123,255,.14);color:#6fa2ff}
+  .st.ship{background:rgba(46,212,139,.14);color:#2ED48B}
+  .st.done{background:rgba(158,174,201,.16);color:var(--dim)}
+  .st.cancel{background:rgba(255,93,108,.14);color:#FF8090}
+  .st.warn{background:rgba(255,180,59,.14);color:#FFB43B}
+  .st.ok{background:rgba(46,212,139,.14);color:#2ED48B}
+  .more-btn{margin:12px;width:calc(100% - 24px);padding:11px;border:1px dashed var(--line2);border-radius:10px;background:transparent;font-weight:700;font-size:13px;color:var(--dim)}
+  .two-col{display:grid;gap:14px}
+  @media(min-width:900px){.two-col{grid-template-columns:1.3fr .7fr}}
+  .rep-box{white-space:pre-wrap;font-size:12.6px;line-height:1.9;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px 20px;color:var(--text);margin:0;font-family:inherit;min-height:300px}
+  .set-list{padding:2px 18px 10px}
+  .set-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .set-row:last-child{border-bottom:0}
+  .set-row b{display:block;font-size:13.2px}
+  .set-row small{display:block;font-size:11.4px;color:var(--dim2);margin-top:2px}
+  .sw{width:42px;height:24px;border-radius:999px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+  .sw.on{background:var(--brand)}
+  .sw.on::after{left:21px}
+  .set-sel{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-size:12.5px;font-weight:600}
+  .link-row{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12.8px}
+  .link-row:last-child{border-bottom:0}
+  .link-row .dot2{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
+  .link-row .nm{font-weight:700}
+  .link-row .ms{margin-left:auto;color:var(--dim2);font-size:11.5px}
+  @media(max-width:720px){
+    .vtable thead{display:none}
+    .vtable tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;padding:12px 10px;border-bottom:1px solid var(--line)}
+    .vtable td{display:block;padding:0;border:0;text-align:left!important}
+    .vtable td::before{content:attr(data-l);display:block;font-size:10px;color:var(--dim2);font-weight:700;margin-bottom:1px}
+    .vtable td:first-child{grid-column:1/-1;font-weight:800;font-size:13.5px}
+    .vtable td:first-child::before{display:none}
+    .vtable tfoot td{grid-column:1/-1}
+    .vtable tfoot td::before{display:none}
+  }
 </style>
 </head>
 <body>
+<!-- 시연용 샘플 안내 -->
+<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+
 <div class="app">
   <aside class="side">
     <div class="brand">
@@ -310,12 +378,12 @@
       <span><b>PLABS</b><span>운영 자동화</span></span>
     </div>
     <nav class="nav">
-      <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>대시보드</span></a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>주문 관리</span><em class="tag">12</em></a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg><span>상품·재고</span><em class="tag">3</em></a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><span>정산</span></a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>리포트</span></a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 15H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.3 8.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.6V4a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 16.1 4.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.2z"/></svg><span>설정</span></a>
+      <a class="on" href="#" data-view="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg><span>대시보드</span></a>
+      <a href="#" data-view="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>주문 관리</span><em class="tag">12</em></a>
+      <a href="#" data-view="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/></svg><span>상품·재고</span><em class="tag">3</em></a>
+      <a href="#" data-view="settle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/></svg><span>정산</span></a>
+      <a href="#" data-view="report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>리포트</span></a>
+      <a href="#" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.9 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.6 1.6 0 0 0 3 15H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.3 8.7l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.6 1.6 0 0 0 9.7 4.6V4a2 2 0 1 1 4 0v.1A1.6 1.6 0 0 0 16.1 4.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1.2z"/></svg><span>설정</span></a>
     </nav>
     <div class="side-foot">
       <div class="t">자동 집계</div>
@@ -440,6 +508,133 @@
         </div>
         <div class="settle-foot"><span>수수료·취소 반영 후 실수령 합계</span><b id="settleTotal">—</b></div>
         <div class="snext" id="settleNext"></div>
+      </div>
+    </section>
+
+    <!-- ================= 주문 관리 ================= -->
+    <section class="view" id="view-orders" hidden>
+      <div class="view-h">
+        <h2>주문 관리</h2>
+        <p>채널 4곳의 주문을 한 목록으로 모았습니다. 최근 10일 · 데모 데이터</p>
+      </div>
+      <div class="vsum" id="ordSum"></div>
+      <div class="card">
+        <div class="card-h"><h2>주문 목록</h2><div class="grow"></div><span class="sub" id="ordCount">—</span></div>
+        <div class="filter-row" id="ordFilter" style="padding:12px 14px 0">
+          <button class="fchip on" data-st="전체">전체</button>
+          <button class="fchip" data-st="배송준비">배송준비</button>
+          <button class="fchip" data-st="배송중">배송중</button>
+          <button class="fchip" data-st="구매확정">구매확정</button>
+          <button class="fchip" data-st="취소">취소</button>
+          <div class="grow"></div>
+          <input class="search-in" id="ordSearch" type="search" placeholder="주문번호·상품명 검색" aria-label="주문 검색">
+        </div>
+        <div class="tbl-wrap">
+          <table class="vtable">
+            <thead><tr><th>주문번호</th><th>채널</th><th>주문일시</th><th>상품</th><th class="r">수량</th><th class="r">결제금액</th><th>상태</th></tr></thead>
+            <tbody id="ordBody"></tbody>
+          </table>
+          <button class="more-btn" id="ordMore">더 보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 상품·재고 ================= -->
+    <section class="view" id="view-stock" hidden>
+      <div class="view-h">
+        <h2>상품·재고</h2>
+        <p>판매 속도로 소진 예상일을 계산합니다. 안전재고 기준은 오른쪽 위에서 바꿀 수 있습니다.</p>
+      </div>
+      <div class="vsum" id="stkSum"></div>
+      <div class="card">
+        <div class="card-h"><h2>재고 목록</h2><div class="grow"></div>
+          <div class="seg" id="stkSeg"><button data-f="전체" class="on">전체</button><button data-f="부족">부족</button><button data-f="주의">주의</button></div>
+        </div>
+        <div class="tbl-wrap">
+          <table class="vtable">
+            <thead><tr><th>SKU / 상품</th><th class="r">재고</th><th class="r">일평균</th><th class="r">소진 예상</th><th class="r">단가</th><th class="r">재고 금액</th><th>상태</th><th></th></tr></thead>
+            <tbody id="stkBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 정산 ================= -->
+    <section class="view" id="view-settle" hidden>
+      <div class="view-h">
+        <h2>정산</h2>
+        <p>채널별 정산 주기로 계산한 예정 금액입니다. 수수료·취소·반품이 반영된 실수령 기준입니다.</p>
+      </div>
+      <div class="vsum" id="setSum"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h"><h2>정산 예정 내역</h2><div class="grow"></div><span class="sub" id="setSub">—</span></div>
+          <div class="tbl-wrap">
+            <table class="vtable">
+              <thead><tr><th>정산일</th><th>채널</th><th class="r">판매액</th><th class="r">수수료</th><th class="r">취소·반품</th><th class="r">실수령</th><th>상태</th></tr></thead>
+              <tbody id="setBody"></tbody>
+              <tfoot><tr><td colspan="3">합계</td><td class="r" id="setFee">—</td><td class="r" id="setCancel">—</td><td class="r" id="setNet">—</td><td></td></tr></tfoot>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>채널별 정산 주기</h2></div>
+          <div class="set-list" id="setCycle"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 리포트 ================= -->
+    <section class="view" id="view-report" hidden>
+      <div class="view-h">
+        <h2>리포트</h2>
+        <p>지금 숫자로 주간 보고서 초안을 만듭니다. 매주 금요일 08:00 자동 발송으로도 설정할 수 있습니다.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h"><h2>보고서 미리보기</h2><div class="grow"></div>
+            <button class="btn" id="repCopy">복사</button>
+            <button class="btn primary" id="repMake">보고서 생성</button>
+          </div>
+          <div style="padding:14px"><pre class="rep-box" id="repBox"></pre></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>포함할 항목</h2></div>
+          <div class="set-list">
+            <div class="set-row"><div><b>매출·주문 요약</b><small>기간 매출, 주문 수, 객단가, 증감</small></div><span class="sw on" data-opt="sum" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>채널 비중</b><small>채널별 매출과 비중</small></div><span class="sw on" data-opt="ch" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>발주 필요 상품</b><small>안전재고 아래로 내려온 SKU</small></div><span class="sw on" data-opt="alert" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>정산 예정</b><small>채널별 다음 정산 금액</small></div><span class="sw on" data-opt="settle" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>발송 시각</b><small>보고서를 만들 시점</small></div><select class="set-sel" id="repWhen"><option>금요일 08:00</option><option>월요일 07:00</option><option>매일 08:00</option></select></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 설정 ================= -->
+    <section class="view" id="view-settings" hidden>
+      <div class="view-h">
+        <h2>설정</h2>
+        <p>집계 기준과 알림 방식을 정합니다. 바꾼 값은 이 브라우저에만 저장되는 데모입니다.</p>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div class="card-h"><h2>자동화 설정</h2></div>
+          <div class="set-list">
+            <div class="set-row"><div><b>안전재고 기준</b><small>소진 예상일이 이 값보다 짧으면 부족으로 표시</small></div>
+              <div class="seg" id="setThr"><button data-thr="5">5일</button><button data-thr="7" class="on">7일</button><button data-thr="10">10일</button></div></div>
+            <div class="set-row"><div><b>발주 메일 자동 발송</b><small>매일 08:00, 부족 SKU 목록을 메일로</small></div><span class="sw on" data-sw="orderMail" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>재고 부족 알림</b><small>소진 3일 이내 SKU 발생 시 즉시 알림</small></div><span class="sw on" data-sw="lowAlert" role="switch" aria-checked="true" tabindex="0"></span></div>
+            <div class="set-row"><div><b>주간 보고서 발송</b><small>설정한 요일·시각에 자동 발송</small></div><span class="sw" data-sw="weekly" role="switch" aria-checked="false" tabindex="0"></span></div>
+            <div class="set-row"><div><b>CSV 인코딩</b><small>엑셀에서 바로 열리도록 저장 형식 선택</small></div>
+              <select class="set-sel" id="csvEnc"><option>UTF-8 (BOM)</option><option>CP949 (엑셀 한글)</option></select></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>채널 연동</h2><div class="grow"></div><span class="sub">매일 08:00 동기화</span></div>
+          <div class="set-list" id="linkList"></div>
+          <div style="padding:0 18px 18px;display:flex;gap:8px"><button class="btn primary" id="setSave" style="width:100%">설정 저장</button></div>
+        </div>
       </div>
     </section>
 
@@ -1054,8 +1249,6 @@
       }
       return;
     }
-    const nav = e.target.closest('.nav a');
-    if (nav){ e.preventDefault(); toast('데모에서는 대시보드 화면만 제공됩니다'); }
     const opt = e.target.closest('[data-csv]');
     if (opt){
       const k = opt.dataset.csv;
@@ -1084,6 +1277,264 @@
   $$('#periodSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.days) === state.days));
   $$('#metricSeg button').forEach(b => b.classList.toggle('on', b.dataset.metric === state.metric));
   $$('#thrSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.thr) === state.thr));
+
+  /* ------------------------------------------------------------------ *
+   *  12. 사이드바 뷰 (주문·재고·정산·리포트·설정)
+   * ------------------------------------------------------------------ */
+  const VIEW_KEYS = ['dash','orders','stock','settle','report','settings'];
+  function setView(v){
+    if (VIEW_KEYS.indexOf(v) < 0) v = 'dash';
+    SS.set('view', v);
+    $$('.nav a').forEach(a => a.classList.toggle('on', a.dataset.view === v));
+    $$('.main > .kpis, .main > .mid, .main > .bot').forEach(el => { el.hidden = v !== 'dash'; });
+    VIEW_KEYS.slice(1).forEach(k => { const el = $('#view-' + k); if (el) el.hidden = (k !== v); });
+    if (v === 'dash') { renderAll(); }
+    if (v === 'orders') renderOrders();
+    if (v === 'stock') renderStockView();
+    if (v === 'settle') renderSettleView();
+    if (v === 'report') renderReport();
+    if (v === 'settings') renderSettings();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0,0); }
+  }
+
+  /* ---- orders ---- */
+  const ORD = { status:'전체', q:'', limit:18, rows:[] };
+  function buildOrders(){
+    const out = [];
+    for (let i = 9; i >= 0; i--){
+      const d = new Date(REF.getTime() - i * DAY);
+      const ord = Math.floor(d.getTime() / DAY);
+      CH.forEach((ch, ci) => {
+        const r = mulberry32(ord * 3571 + ci * 97 + 11);
+        const cnt = clamp(Math.round(ch.orders / 11), 2, 5);
+        for (let k = 0; k < cnt; k++){
+          const p = STOCK[Math.floor(r() * STOCK.length)];
+          const qty = 1 + Math.floor(r() * 2);
+          const amt = Math.round(p.price * qty * (0.92 + r() * 0.16) / 100) * 100;
+          const x = r();
+          const status = x < 0.09 ? '취소' : x < 0.3 ? '배송중' : x < 0.64 ? '배송준비' : '구매확정';
+          const hh = 9 + Math.floor(r() * 12), mm = Math.floor(r() * 60);
+          out.push({
+            no: 'DR' + String(d.getFullYear()).slice(2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0') + '-' + String(1000 + Math.floor(r()*8999)),
+            ch: ch.id, chName: ch.name, date: d, hh, mm, name: p.name, emoji: p.emoji, qty, amt, status
+          });
+        }
+      });
+    }
+    out.sort((a,b) => b.date - a.date || b.hh - a.hh || b.mm - a.mm);
+    return out;
+  }
+  const ST_CLS = { '배송준비':'ready', '배송중':'ship', '구매확정':'done', '취소':'cancel' };
+  function renderOrders(){
+    if (!ORD.rows.length) ORD.rows = buildOrders();
+    const all = ORD.rows;
+    const cnt = s => all.filter(o => o.status === s).length;
+    const amount = all.filter(o => o.status !== '취소').reduce((a,o) => a + o.amt, 0);
+    $('#ordSum').innerHTML =
+      '<div class="card"><div class="lb">최근 10일 주문</div><div class="v num">' + nf.format(all.length) + '<small>건</small></div><div class="s">취소 제외 ' + nf.format(all.length - cnt('취소')) + '건</div></div>' +
+      '<div class="card"><div class="lb">결제 금액 합계</div><div class="v num">' + shortWon(amount) + '</div><div class="s">취소·반품 제외</div></div>' +
+      '<div class="card"><div class="lb">배송준비</div><div class="v num">' + cnt('배송준비') + '<small>건</small></div><div class="s">오늘 출고 대상</div></div>' +
+      '<div class="card"><div class="lb">취소</div><div class="v num">' + cnt('취소') + '<small>건</small></div><div class="s">전체의 ' + (all.length ? (cnt('취소')/all.length*100).toFixed(1) : '0.0') + '%</div></div>';
+    const q = ORD.q.trim();
+    let list = all.filter(o => (ORD.status === '전체' || o.status === ORD.status) &&
+      (!q || o.no.indexOf(q) >= 0 || o.name.indexOf(q) >= 0));
+    $('#ordCount').textContent = nf.format(list.length) + '건';
+    const shown = list.slice(0, ORD.limit);
+    $('#ordBody').innerHTML = shown.map(o =>
+      '<tr>' +
+        '<td>' + o.no + '</td>' +
+        '<td data-l="채널"><span class="chname"><i style="width:7px;height:7px;border-radius:50%;background:var(--ch' + (CH.findIndex(c=>c.id===o.ch)+1) + ');display:inline-block;margin-right:6px"></i>' + o.chName + '</span></td>' +
+        '<td data-l="주문일시">' + md(o.date) + ' ' + String(o.hh).padStart(2,'0') + ':' + String(o.mm).padStart(2,'0') + '</td>' +
+        '<td data-l="상품">' + o.emoji + ' ' + o.name + '</td>' +
+        '<td data-l="수량" class="r num">' + o.qty + '</td>' +
+        '<td data-l="결제금액" class="r num">' + won(o.amt) + '</td>' +
+        '<td data-l="상태"><span class="st ' + (ST_CLS[o.status]||'done') + '">' + o.status + '</span></td>' +
+      '</tr>').join('');
+    const more = $('#ordMore');
+    more.style.display = list.length > ORD.limit ? 'block' : 'none';
+    more.textContent = '더 보기 (' + Math.max(0, list.length - ORD.limit) + '건)';
+  }
+
+  /* ---- stock view ---- */
+  let stkFilter = '전체';
+  function stockState(s){
+    const d = s.stock / s.daily;
+    if (d <= state.thr) return { k:'부족', cls:'cancel', txt:'D-' + Math.max(0, d).toFixed(0) };
+    if (d <= state.thr * 1.5) return { k:'주의', cls:'warn', txt:'D-' + d.toFixed(0) };
+    return { k:'충분', cls:'ok', txt:'D-' + d.toFixed(0) };
+  }
+  function renderStockView(){
+    const totalQty = STOCK.reduce((a,s) => a + s.stock, 0);
+    const totalVal = STOCK.reduce((a,s) => a + s.stock * s.price, 0);
+    const low = STOCK.filter(s => stockState(s).k === '부족');
+    $('#stkSum').innerHTML =
+      '<div class="card"><div class="lb">총 재고 수량</div><div class="v num">' + nf.format(totalQty) + '<small>개</small></div><div class="s">SKU ' + STOCK.length + '종</div></div>' +
+      '<div class="card"><div class="lb">재고 평가액</div><div class="v num">' + shortWon(totalVal) + '</div><div class="s">판매가 기준</div></div>' +
+      '<div class="card"><div class="lb">발주 필요</div><div class="v num">' + low.length + '<small>종</small></div><div class="s">안전재고 ' + state.thr + '일 기준</div></div>' +
+      '<div class="card"><div class="lb">이번 주 판매 예상</div><div class="v num">' + nf.format(Math.round(STOCK.reduce((a,s)=>a+s.daily,0)*7)) + '<small>개</small></div><div class="s">일평균 × 7일</div></div>';
+    const rows = STOCK.filter(s => stkFilter === '전체' || stockState(s).k === stkFilter);
+    $('#stkBody').innerHTML = rows.map(s => {
+      const st = stockState(s);
+      const done = requested(s.sku);
+      return '<tr>' +
+        '<td><b>' + s.emoji + ' ' + s.name + '</b><div style="font-size:10.5px;color:var(--dim2)">' + s.sku + '</div></td>' +
+        '<td data-l="재고" class="r num">' + nf.format(s.stock) + '</td>' +
+        '<td data-l="일평균" class="r num">' + s.daily.toFixed(1) + '</td>' +
+        '<td data-l="소진 예상" class="r num">' + st.txt + (s.lead ? '<div style="font-size:10px;color:var(--dim2)">' + s.lead + '</div>' : '') + '</td>' +
+        '<td data-l="단가" class="r num">' + won(s.price) + '</td>' +
+        '<td data-l="재고 금액" class="r num">' + shortWon(s.stock * s.price) + '</td>' +
+        '<td data-l="상태"><span class="st ' + st.cls + '">' + st.k + '</span></td>' +
+        '<td class="r">' + (st.k === '충분' ? '' : (done ? '<span class="st ok">요청됨</span>' : '<button class="btn" data-order="' + s.sku + '">발주</button>')) + '</td>' +
+      '</tr>';
+    }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--dim2);padding:26px">해당 조건의 상품이 없습니다.</td></tr>';
+  }
+
+  /* ---- settle view ---- */
+  function renderSettleView(){
+    const rows = activeRows(0);
+    const groups = new Map();
+    rows.forEach(r => {
+      if (state.off.has(r.ch)) return;
+      const key = r.ch + '|' + r.settle.getTime();
+      let g = groups.get(key);
+      if (!g) { g = { ch:r.ch, date:r.settle, sales:0, fee:0, cancel:0 }; groups.set(key, g); }
+      g.sales += r.sales; g.cancel += r.cAmount;
+      g.fee += r.sales * CHBY[r.ch].fee;
+    });
+    const list = Array.from(groups.values()).sort((a,b) => a.date - b.date);
+    let feeSum = 0, canSum = 0, netSum = 0;
+    $('#setBody').innerHTML = list.map(g => {
+      const net = g.sales - g.fee - g.cancel;
+      feeSum += g.fee; canSum += g.cancel; netSum += net;
+      const done = g.date <= TODAY;
+      return '<tr>' +
+        '<td><b>' + md(g.date) + ' (' + WK[g.date.getDay()] + ')</b></td>' +
+        '<td data-l="채널"><span class="chname"><i style="width:7px;height:7px;border-radius:50%;background:var(--ch' + (CH.findIndex(c=>c.id===g.ch)+1) + ');display:inline-block;margin-right:6px"></i>' + CHBY[g.ch].name + '</span></td>' +
+        '<td data-l="판매액" class="r num">' + won(g.sales) + '</td>' +
+        '<td data-l="수수료" class="r num" style="color:var(--bad)">−' + won(g.fee) + '</td>' +
+        '<td data-l="취소·반품" class="r num"' + (g.cancel ? ' style="color:var(--bad)"' : '') + '>' + (g.cancel ? '−' + won(g.cancel) : '0원') + '</td>' +
+        '<td data-l="실수령" class="r num"><b>' + won(net) + '</b></td>' +
+        '<td data-l="상태"><span class="st ' + (done ? 'done' : 'ready') + '">' + (done ? '정산 완료' : '정산 예정') + '</span></td>' +
+      '</tr>';
+    }).join('');
+    $('#setFee').textContent = '−' + won(feeSum);
+    $('#setCancel').textContent = canSum ? '−' + won(canSum) : '0원';
+    $('#setNet').textContent = won(netSum);
+    const next = list.filter(g => g.date > TODAY);
+    $('#setSub').textContent = next.length ? ('다음 정산 ' + md(next[0].date)) : '기간 내 예정 없음';
+    $('#setSum').innerHTML =
+      '<div class="card"><div class="lb">기간 정산 합계</div><div class="v num">' + shortWon(netSum) + '</div><div class="s">최근 ' + state.days + '일 판매분 · 실수령</div></div>' +
+      '<div class="card"><div class="lb">공제 합계</div><div class="v num" style="color:var(--bad)">−' + shortWon(feeSum + canSum) + '</div><div class="s">수수료 + 취소·반품</div></div>' +
+      '<div class="card"><div class="lb">다음 입금</div><div class="v num">' + (next.length ? md(next[0].date) : '—') + '</div><div class="s">' + (next.length ? CHBY[next[0].ch].name + ' 외' : '예정 없음') + '</div></div>';
+    $('#setCycle').innerHTML = CH.map((c,i) =>
+      '<div class="link-row"><span class="dot2" style="background:var(--ch' + (i+1) + ')"></span><span class="nm">' + c.name + '</span><span class="ms">' + c.cycle + ' · 수수료 ' + (c.fee*100).toFixed(1) + '%</span></div>').join('');
+  }
+
+  /* ---- report ---- */
+  const REP = { sum:true, ch:true, alert:true, settle:true };
+  function renderReport(){
+    const cur = totals(0), prev = totals(1);
+    const ds = prev.sales ? (cur.sales - prev.sales) / prev.sales * 100 : 0;
+    const end = new Date(REF.getTime());
+    const start = new Date(REF.getTime() - (state.days - 1) * DAY);
+    const chT = channelTotals(0);
+    const lines = [];
+    lines.push('[듀이룸 운영 보고] ' + md(start) + ' ~ ' + md(end) + ' (' + state.days + '일)');
+    lines.push('');
+    if (REP.sum){
+      lines.push('1. 요약');
+      lines.push('· 기간 매출 ' + won(cur.sales) + ' (전 기간 대비 ' + (ds>=0?'+':'−') + Math.abs(ds).toFixed(1) + '%)');
+      lines.push('· 주문 ' + nf.format(cur.orders) + '건 · 객단가 ' + won(cur.aov));
+      lines.push('· 취소·반품률 ' + cur.cRate.toFixed(1) + '%');
+      lines.push('');
+    }
+    if (REP.ch){
+      lines.push('2. 채널 비중');
+      CH.filter(c => !state.off.has(c.id)).sort((a,b) => chT[b.id].sales - chT[a.id].sales).forEach(c => {
+        const v = chT[c.id].sales;
+        lines.push('· ' + c.name + ' ' + shortWon(v) + ' (' + (cur.sales ? (v/cur.sales*100).toFixed(1) : '0.0') + '%, ' + nf.format(chT[c.id].orders) + '건)');
+      });
+      lines.push('');
+    }
+    if (REP.alert){
+      const low = STOCK.filter(s => s.stock / s.daily <= state.thr);
+      lines.push('3. 발주 필요 (' + low.length + '건)');
+      if (!low.length) lines.push('· 없음');
+      low.forEach(s => lines.push('· ' + s.name + ' — 재고 ' + s.stock + '개 · 일평균 ' + s.daily.toFixed(1) + ' · 소진 D-' + (s.stock/s.daily).toFixed(0) + (requested(s.sku) ? ' · 발주 요청 완료' : '')));
+      lines.push('');
+    }
+    if (REP.settle){
+      lines.push('4. 정산 예정');
+      const nexts = CH.filter(c => !state.off.has(c.id) && chT[c.id].firstSettle)
+        .sort((a,b) => chT[a.id].firstSettle - chT[b.id].firstSettle).slice(0,4);
+      if (!nexts.length) lines.push('· 없음');
+      nexts.forEach(c => lines.push('· ' + md(chT[c.id].firstSettle) + ' ' + c.name + ' ' + won(chT[c.id].unpaid)));
+      lines.push('');
+    }
+    lines.push('— 자동 생성 · PLABS 대시보드 데모');
+    $('#repBox').textContent = lines.join('\n');
+  }
+
+  /* ---- settings ---- */
+  const SET = { orderMail:true, lowAlert:true, weekly:false };
+  function renderSettings(){
+    $$('#setThr button').forEach(b => b.classList.toggle('on', Number(b.dataset.thr) === state.thr));
+    $$('[data-sw]').forEach(sw => {
+      const on = !!SET[sw.dataset.sw];
+      sw.classList.toggle('on', on);
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    const sync = md(REF) + ' 08:00';
+    $('#linkList').innerHTML = CH.map((c,i) =>
+      '<div class="link-row"><span class="dot2" style="background:var(--ch' + (i+1) + ')"></span><span class="nm">' + c.name + '</span>' +
+      '<span class="ms">수수료 ' + (c.fee*100).toFixed(1) + '% · ' + c.cycle + ' · 동기화 ' + sync + '</span></div>').join('') +
+      '<div class="link-row"><span class="dot2" style="background:var(--dim2)"></span><span class="nm">인스타그램 DM 주문</span><span class="ms">수동 입력 · 자동 수집 미지원</span></div>';
+  }
+
+  /* ---- events ---- */
+  document.addEventListener('click', e => {
+    const nav = e.target.closest('.nav a[data-view]');
+    if (nav){ e.preventDefault(); setView(nav.dataset.view); }
+  });
+  $('#ordFilter').addEventListener('click', e => {
+    const b = e.target.closest('.fchip'); if (!b) return;
+    ORD.status = b.dataset.st; ORD.limit = 18;
+    $$('#ordFilter .fchip').forEach(x => x.classList.toggle('on', x === b));
+    renderOrders();
+  });
+  $('#ordSearch').addEventListener('input', e => { ORD.q = e.target.value; ORD.limit = 18; renderOrders(); });
+  $('#ordMore').addEventListener('click', () => { ORD.limit += 18; renderOrders(); });
+  $('#stkSeg').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    stkFilter = b.dataset.f;
+    $$('#stkSeg button').forEach(x => x.classList.toggle('on', x === b));
+    renderStockView();
+  });
+  $('#setThr').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.thr = Number(b.dataset.thr); SS.set('thr', state.thr);
+    $$('#setThr button').forEach(x => x.classList.toggle('on', x === b));
+    $$('#thrSeg button').forEach(x => x.classList.toggle('on', Number(x.dataset.thr) === state.thr));
+    renderSettings();
+  });
+  document.addEventListener('click', e => {
+    const sw = e.target.closest('[data-sw]');
+    if (sw){ SET[sw.dataset.sw] = !SET[sw.dataset.sw]; renderSettings(); toast(sw.closest('.set-row').querySelector('b').textContent + (SET[sw.dataset.sw] ? ' 켬' : ' 끔')); }
+    const opt = e.target.closest('[data-opt]');
+    if (opt){ REP[opt.dataset.opt] = !REP[opt.dataset.opt]; opt.classList.toggle('on', REP[opt.dataset.opt]); opt.setAttribute('aria-checked', REP[opt.dataset.opt] ? 'true' : 'false'); renderReport(); }
+  });
+  $('#repMake').addEventListener('click', () => { renderReport(); toast('보고서를 새로 만들었습니다'); });
+  $('#repCopy').addEventListener('click', () => {
+    const t = $('#repBox').textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(() => toast('보고서를 복사했습니다')).catch(() => toast('복사가 막혀 있습니다. 직접 선택해 주세요')); }
+    else toast('이 브라우저에서는 복사가 지원되지 않습니다');
+  });
+  $('#setSave').addEventListener('click', () => { LS.set('dewy.settings', JSON.stringify(SET)); toast('설정을 저장했습니다'); });
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-sw],[data-opt]')){ e.preventDefault(); e.target.click(); }
+  });
+  setView(SS.get('view') || 'dash');
+
   renderAll();
 })();
 </script>
