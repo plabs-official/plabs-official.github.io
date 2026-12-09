@@ -92,6 +92,17 @@
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     }
   }
+  /* 데모 페이지에 고정 하단 바가 있으면 그 위로 올린다 */
+  function placeFab() {
+    if (G.fabOffset && window.matchMedia('(max-width:680px)').matches) {
+      fab.style.bottom = 'calc(' + G.fabOffset + 'px + env(safe-area-inset-bottom))';
+    } else {
+      fab.style.bottom = '';
+    }
+  }
+  placeFab();
+  window.addEventListener('resize', placeFab);
+
   fab.addEventListener('click', open);
   ov.addEventListener('click', close);
   document.getElementById('plgClose').addEventListener('click', close);
