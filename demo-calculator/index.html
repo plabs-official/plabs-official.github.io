@@ -276,18 +276,11 @@
     @page{size:A4;margin:16mm}
   }
 </style>
+<link rel="stylesheet" href="/assets/demo-guide.css">
 </head>
 <body>
 
-<div class="demo-bar">
-  <div class="wrap">
-    <b>PLABS DEMO</b>
-    <span>가상 인쇄 업체 ‘프린트랩’의 샘플 데이터로 만든 견적 계산기 데모입니다.</span>
-    <span class="tag">실제 주문·결제 없음</span>
-    <div class="grow"></div>
-    <a href="https://plabs-official.github.io/" target="_blank" rel="noopener">Plabs 공식 사이트</a>
-  </div>
-</div>
+<div role="note" class="plg-bar"><span class="plg-badge">자체 제작 샘플</span><span class="plg-btxt">플랩스가 직접 만든 시연용 샘플입니다 · 실제 고객 납품 사례가 아니며, 등장하는 회사·인물·수치는 모두 가상입니다. 이 화면에서 실제 접수·결제는 되지 않습니다.</span><span class="plg-blinks"><a href="#demo-guide">데모 안내</a><a href="https://plabs-official.github.io/" target="_blank" rel="noopener">공식 사이트</a><a href="https://plabs-official.github.io/#direct-inquiry" target="_blank" rel="noopener">견적 문의</a></span></div>
 
 <header class="site">
   <div class="wrap">
@@ -379,12 +372,12 @@
             <button class="preset" data-w="600" data-h="150">가로 6m × 1.5m</button>
             <button class="preset" data-w="90" data-h="60">90 × 60cm</button>
           </div>
-          <p class="form-note" id="minNote" style="margin-top:12px">최소 제작 금액이 있어 아주 작은 사이즈는 최소 금액으로 계산됩니다.</p>
+          <p class="form-note" id="minNote" style="margin-top:12px">작은 사이즈는 1장 기준 최소 금액이 적용됩니다.</p>
         </div>
       </section>
 
       <section class="panel">
-        <div class="p-head"><span class="no">4</span><h2>수량</h2><span class="hint">많을수록 장당 단가가 내려갑니다</span></div>
+        <div class="p-head"><span class="no">4</span><h2>수량</h2><span class="hint" id="qtyHint">많을수록 1장 단가가 내려갑니다</span></div>
         <div class="p-body" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
           <div class="qty">
             <button type="button" id="qMinus" aria-label="수량 줄이기">−</button>
@@ -646,11 +639,13 @@
     {id:'quick', name:'퀵 배송', desc:'서울·경기 당일', price:12000, days:0},
     {id:'install', name:'현장 설치', desc:'수도권 방문', price:60000, days:2}
   ];
-  const QTY_STEPS = [ {min:50, off:.15, label:'50장 이상 · 15% 할인'},
-                      {min:30, off:.10, label:'30장 이상 · 10% 할인'},
-                      {min:10, off:.07, label:'10장 이상 · 7% 할인'},
-                      {min:5,  off:.03, label:'5장 이상 · 3% 할인'},
-                      {min:1,  off:0,   label:'1~4장 · 할인 없음'} ];
+  const QTY_STEPS = [ {min:50, off:.15, band:'50{unit} 이상 · 15% 할인'},
+                      {min:30, off:.10, band:'30{unit} 이상 · 10% 할인'},
+                      {min:10, off:.07, band:'10{unit} 이상 · 7% 할인'},
+                      {min:5,  off:.03, band:'5{unit} 이상 · 3% 할인'},
+                      {min:1,  off:0,   band:'1~4{unit} · 할인 없음'} ];
+  const unitOf = p => p.unit === 'area' ? '장' : '개';
+  const stepLabel = (step, unit) => step.band.replace('{unit}', unit);
 
   const state = {
     prod:'banner', grade:'std', w:300, h:90, qty:1,
@@ -679,6 +674,9 @@
     $('#sizeHint').textContent = isArea ? '가로·세로를 cm로 입력하세요' : p.sizeLabel + ' 규격으로 제작됩니다';
     if(!isArea){
       $('#sizePanel').querySelector('.p-head h2').textContent = '규격';
+      $('#minNote').style.display = 'none';
+      $('#areaOut').textContent = '';
+      $('#unitOut').textContent = '';
     } else {
       $('#sizePanel').querySelector('.p-head h2').textContent = '사이즈';
     }
@@ -704,9 +702,14 @@
   }
 
   function renderQtyChips(){
-    $$('#qtyChips .chip').forEach(b => b.classList.toggle('on', Number(b.dataset.qty) === state.qty));
+    const unit = unitOf(PRODUCTS[state.prod]);
+    $$('#qtyChips .chip').forEach(b => {
+      b.classList.toggle('on', Number(b.dataset.qty) === state.qty);
+      b.textContent = b.dataset.qty + unit;
+    });
     const step = QTY_STEPS.find(s => state.qty >= s.min);
-    $('#qtyDisc').textContent = step.label;
+    $('#qtyDisc').textContent = stepLabel(step, unit);
+    $('#qtyHint').textContent = '많을수록 1' + unit + ' 단가가 내려갑니다';
   }
 
   /* ---------------- calculation ---------------- */
@@ -752,8 +755,8 @@
     const date = new Date(); date.setDate(date.getDate() + days);
     const dateText = date.getMonth()+1 + '월 ' + date.getDate() + '일';
 
-    return {p, g, qty, unitPrice, area, sizeText, goods, eokLines, eokTotal, design, ship, step,
-            discount, supply, vat, total, days, dateText};
+    return {p, g, qty, unitWord: unitOf(p), unitPrice, area, sizeText, goods, eokLines, eokTotal, design, ship, step,
+            stepText: stepLabel(step, unitOf(p)), discount, supply, vat, total, days, dateText};
   }
 
   function renderAll(){
@@ -766,7 +769,7 @@
 
     /* breakdown */
     const rows = [];
-    rows.push({k:`${r.p.name} ${r.sizeText} × ${r.qty}장`, v:wonW(r.goods)});
+    rows.push({k:`${r.p.name} ${r.sizeText} × ${r.qty}${r.unitWord}`, v:wonW(r.goods)});
     if(r.discount) rows.push({k:`수량 할인 (${Math.round(r.step.off*100)}%)`, v:'−'+wonW(r.discount), cls:'disc'});
     r.eokLines.forEach(l => rows.push({k:`${l.name} × ${l.qty}`, v:'+'+wonW(l.amt)}));
     if(r.design.price) rows.push({k:r.design.name, v:'+'+wonW(r.design.price)});
@@ -865,8 +868,8 @@
 
     const rows = [];
     rows.push(`<tr><td>${r.p.name} · ${r.g.name}<br><span style="color:#6B7280;font-size:11.5px">${r.sizeText} / ${r.p.unit==='area'?'면적 '+r.area.toFixed(2)+'㎡ · ':''}${r.g.name} 소재</span></td>
-      <td class="r">${r.qty}장</td><td class="r">${wonW(r.unitPrice)}</td><td class="r">${wonW(r.goods)}</td></tr>`);
-    r.eokLines.forEach(l => rows.push(`<tr><td>${l.name} <span style="color:#6B7280;font-size:11.5px">후가공</span></td><td class="r">${l.qty}</td><td class="r">${wonW(l.unit)}</td><td class="r">${wonW(l.amt)}</td></tr>`));
+      <td class="r">${r.qty}${r.unitWord}</td><td class="r">${wonW(r.unitPrice)}</td><td class="r">${wonW(r.goods)}</td></tr>`);
+    r.eokLines.forEach(l => rows.push(`<tr><td>${l.name} <span style="color:#6B7280;font-size:11.5px">후가공</span></td><td class="r">${l.qty}${r.unitWord}</td><td class="r">${wonW(l.unit)}</td><td class="r">${wonW(l.amt)}</td></tr>`));
     if(r.design.price) rows.push(`<tr><td>${r.design.name}</td><td class="r">1</td><td class="r">${wonW(r.design.price)}</td><td class="r">${wonW(r.design.price)}</td></tr>`);
     if(r.ship.price) rows.push(`<tr><td>${r.ship.name}</td><td class="r">1</td><td class="r">${wonW(r.ship.price)}</td><td class="r">${wonW(r.ship.price)}</td></tr>`);
     $('#docRows').innerHTML = rows.join('');
@@ -909,7 +912,7 @@
   function fillInquiry(){
     const r = calc();
     const lines = [
-      `[견적 계산기 문의] ${r.p.name} ${r.sizeText} × ${r.qty}장 / ${r.g.name}`,
+      `[견적 계산기 문의] ${r.p.name} ${r.sizeText} × ${r.qty}${r.unitWord} / ${r.g.name}`,
       `- 후가공: ${r.eokLines.length ? r.eokLines.map(l=>l.name).join(', ') : '없음'}`,
       `- 디자인: ${r.design.name}`,
       `- 수령: ${r.ship.name}`,
@@ -939,5 +942,41 @@
   renderGrades(); renderSizes(); renderExtras(); renderChips(); renderAll();
 })();
 </script>
+
+<!-- PLABS 자체 제작 샘플 · 데모 안내 (6요소) -->
+<script>window.PL_GUIDE = {
+ "title": "인쇄·제작 견적 계산기",
+ "sub": "프린트랩은 가상 인쇄 업체입니다. 소재·면적·수량·후가공에 따라 달라지는 단가 계산을 보여주는 플랩스 자체 제작 샘플입니다.",
+ "problem": "현수막·실사·배너 단가가 소재·면적·수량·후가공마다 달라 담당자만 계산할 수 있습니다. 담당자가 자리에 없으면 견적이 밀리고, 같은 조건에도 금액이 다르게 나옵니다.",
+ "features": [
+  "품목 4종·소재 등급별 단가표",
+  "면적(가로×세로) 자동 계산과 최소 제작 금액",
+  "수량 구간 할인, 후가공·디자인·배송 옵션 합산",
+  "부가세 포함·별도 전환",
+  "견적서 인쇄·PDF, 견적번호 복사, 이 견적으로 문의"
+ ],
+ "try": [
+  "현수막 300×90에서 최소 금액 25,000원이 적용되는지 보기",
+  "가로 500·세로 100으로 바꿔 면적과 금액이 다시 계산되는지 보기",
+  "X배너로 바꿔 수량 5개, 3% 할인이 붙는지 보기",
+  "견적서 미리보기를 열어 인쇄·PDF로 저장해 보기"
+ ],
+ "howto": [
+  "품목·소재·사이즈·수량 할인·후가공 단가표를 받아 규칙으로 옮김",
+  "최소 금액·반올림·부가세 기준을 확인",
+  "기존 견적서 양식에 맞춰 출력물 구성"
+ ],
+ "industries": [
+  "인쇄·현수막",
+  "간판·시공",
+  "가구·주문제작",
+  "금속·판금",
+  "장비 견적"
+ ],
+ "scope": "단가표를 구글시트에서 불러오게 하거나, 주문·결제·인쇄 파일 업로드까지 확장할 수 있습니다. 품목이 늘어도 같은 규칙으로 계산됩니다.",
+ "price": "<b>웹 견적기·계산기 39,000원~</b>(단일 품목) · 옵션 조합 180,000원 · 견적서 발급 포함 350,000원",
+ "note": "이 데모는 실제 주문·결제로 이어지지 않으며, 표시 금액은 샘플 단가로 계산한 예시입니다."
+};</script>
+<script src="/assets/demo-guide.js"></script>
 </body>
 </html>

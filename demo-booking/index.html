@@ -261,10 +261,10 @@
   #quote .q-foot{margin-top:6mm;font-size:8.4pt;color:#555;line-height:1.7;border-top:0.6pt dashed #aaa;padding-top:3mm}
   #quote .q-sign{display:flex;justify-content:space-between;margin-top:8mm;font-size:9pt;color:#333}
 </style>
+<link rel="stylesheet" href="/assets/demo-guide.css">
 </head>
 <body>
-<!-- 시연용 샘플 안내 -->
-<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+<div role="note" class="plg-bar"><span class="plg-badge">자체 제작 샘플</span><span class="plg-btxt">플랩스가 직접 만든 시연용 샘플입니다 · 실제 고객 납품 사례가 아니며, 등장하는 회사·인물·수치는 모두 가상입니다. 이 화면에서 실제 접수·결제는 되지 않습니다.</span><span class="plg-blinks"><a href="#demo-guide">데모 안내</a><a href="https://plabs-official.github.io/" target="_blank" rel="noopener">공식 사이트</a><a href="https://plabs-official.github.io/#direct-inquiry" target="_blank" rel="noopener">견적 문의</a></span></div>
 
 
 <header class="hdr">
@@ -779,6 +779,7 @@ function hash(str){ let h=2166136261; for (let i=0;i<str.length;i++){ h^=str.cha
 
 /* ---------------- 렌더: 업종 ---------------- */
 function renderIndustry(key){
+  if (cur !== key){ booking.time = ''; }   /* 업종이 바뀌면 이전 업종의 시간은 유효하지 않음 */
   cur = key;
   const I = IND[key];
   document.documentElement.style.setProperty('--accent', key==='clinic'?'#2ED48B':key==='academy'?'#41D8F0':key==='interior'?'#FFB43B':'#7f9cff');
@@ -964,9 +965,9 @@ $('#bookForm').addEventListener('submit', e => {
   if (booking.name.trim().length < 2){ $('#fiName').classList.add('bad'); ok = false; }
   if (booking.phone.replace(/[^0-9]/g,'').length < 10){ $('#fiPhone').classList.add('bad'); ok = false; }
   if (!booking.date){ $('#dateErr').style.display='block'; $('#fDate').closest('.fi').classList.add('bad'); ok = false; }
-  if (!booking.time){ $('#fiSlot').classList.add('bad'); ok = false; }
+  if (!booking.time || !booking.date || !slotsFor(booking.date).some(s => s.t === booking.time)){ $('#fiSlot').classList.add('bad'); ok = false; }
   if (!$('#fConsent').checked){ $('#consentErr').style.display='block'; ok = false; }
-  if (!ok){ toast('입력하지 않은 항목이 있습니다'); const bad = document.querySelector('.fi.bad'); if (bad) bad.scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if (!ok){ toast(booking.time && booking.date && !slotsFor(booking.date).some(s => s.t === booking.time) ? '선택한 시간이 마감되었습니다. 시간을 다시 선택해 주세요' : '입력하지 않은 항목이 있습니다'); const bad = document.querySelector('.fi.bad'); if (bad) bad.scrollIntoView({block:'center',behavior:'smooth'}); return; }
 
   const q = lastQuote || IND[cur].calc(vals[cur]);
   const no = IND[cur].code + '-' + ymd(new Date()).replace(/-/g,'').slice(2) + '-' + String(subs.length + 1).padStart(3,'0');
@@ -1125,7 +1126,11 @@ $('#btnQuote').addEventListener('click', () => {
   $('#qCustomer').textContent = s.name;
   $('#qPhone').textContent = s.phone;
   $('#qWhen').textContent = fmtDateKR(s.date) + ' ' + s.time;
-  $('#qItems').innerHTML = (s.items||[]).map(it => `<tr><td>${esc(it.l)}</td><td>${(it.l.includes('×')||it.a<0)?'-':'1'}</td><td>${money(it.a)}</td></tr>`).join('');
+  $('#qItems').innerHTML = (s.items||[]).map(it => {
+    const m = String(it.l).match(/×\s*(\d+)\s*회/);
+    const qty = it.a < 0 ? '−' : (m ? m[1] + '회' : '1');
+    return `<tr><td>${esc(it.l)}</td><td>${qty}</td><td>${money(it.a)}</td></tr>`;
+  }).join('');
   const vat = s.vat || 0;
   $('#qSupply').textContent = WON(s.amount - vat);
   $('#qVat').textContent = vat ? WON(vat) + ' (10%)' : '면제';
@@ -1145,5 +1150,41 @@ renderSheetPreview();
 renderAdmin();
 buildMailPreview();
 </script>
+
+<!-- PLABS 자체 제작 샘플 · 데모 안내 (6요소) -->
+<script>window.PL_GUIDE = {
+ "title": "업종별 상담·예약 + 예상 견적 랜딩",
+ "sub": "온유의원·코드온·모아인테리어는 모두 가상 업체입니다. 예약과 견적 계산 흐름을 보여주기 위한 플랩스 자체 제작 샘플입니다.",
+ "problem": "전화로만 받는 예약은 업무 시간에 묶이고, “가격이 얼마인지” 문의가 상담의 절반을 차지합니다. 상담 전에 비용을 알 수 없으면 예약까지 이어지지 않습니다.",
+ "features": [
+  "업종 4종 전환(병원·학원·인테리어·B2B 제조)",
+  "옵션 선택 즉시 예상 금액 계산",
+  "날짜·시간 슬롯 예약 접수와 접수번호 발급",
+  "접수 내용 메일·시트 미리보기, CSV 내려받기",
+  "견적서 인쇄·PDF 저장"
+ ],
+ "try": [
+  "횟수를 3회로 바꿔 금액과 할인 표시가 바뀌는지 보기",
+  "업종을 ‘학원·교습소’로 바꿔 옵션·금액이 함께 바뀌는지 보기",
+  "날짜를 고르고 시간을 선택한 뒤 예약을 접수해 보기",
+  "접수관리에서 CSV를 내려받고, 전체 삭제로 저장 내역 지우기"
+ ],
+ "howto": [
+  "업종과 항목·금액표를 받아 그대로 계산식으로 옮김",
+  "예약 가능 시간·인원·마감 규칙 확정",
+  "접수 내용을 메일·구글시트로 자동 기록, 필요하면 예약금 결제 연결"
+ ],
+ "industries": [
+  "병원·의원",
+  "학원·교습소",
+  "인테리어·시공",
+  "B2B 제조 견적",
+  "상담실·스튜디오"
+ ],
+ "scope": "접수를 구글 캘린더·스프레드시트에 자동 등록하고 알림톡·문자 발송, 예약금 결제(포트원·토스), 취소·변경 링크까지 붙일 수 있습니다.",
+ "price": "<b>랜딩 1페이지 29,000원~</b> · 예약·견적 연동 포함 150,000원 · 기획·카피 포함 290,000원<br><small>결제·캘린더 연동은 범위 확인 후 견적</small>",
+ "note": "이 데모의 예약은 이 브라우저에만 저장되며 실제 문자·메일이 발송되지 않습니다."
+};</script>
+<script src="/assets/demo-guide.js"></script>
 </body>
 </html>

@@ -435,10 +435,10 @@
     html{scroll-behavior:auto}
   }
 </style>
+<link rel="stylesheet" href="/assets/demo-guide.css">
 </head>
 <body>
-<!-- 시연용 샘플 안내 -->
-<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+<div role="note" class="plg-bar"><span class="plg-badge">자체 제작 샘플</span><span class="plg-btxt">플랩스가 직접 만든 시연용 샘플입니다 · 실제 고객 납품 사례가 아니며, 등장하는 회사·인물·수치는 모두 가상입니다. 이 화면에서 실제 접수·결제는 되지 않습니다.</span><span class="plg-blinks"><a href="#demo-guide">데모 안내</a><a href="https://plabs-official.github.io/" target="_blank" rel="noopener">공식 사이트</a><a href="https://plabs-official.github.io/#direct-inquiry" target="_blank" rel="noopener">견적 문의</a></span></div>
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
@@ -1074,6 +1074,7 @@
 
   var CMP_ROWS = [
     ['분류', function(p){ return p.specs['분류']; }],
+    ['핵심 사양', function(p){ return (p.short || []).join(' · '); }],
     ['반복 정밀도', function(p){ return p.specs['반복 정밀도'] || p.specs['정밀도']; }],
     ['설치 면적', function(p){ return p.specs['설치 면적']; }],
     ['소비 전력', function(p){ return p.specs['소비 전력']; }],
@@ -1325,5 +1326,40 @@
   renderProducts('all');
 })();
 </script>
+
+<!-- PLABS 자체 제작 샘플 · 데모 안내 (6요소) -->
+<script>window.PL_GUIDE = {
+ "title": "B2B 제조 카탈로그 · 견적 사이트",
+ "sub": "한빛정밀산업은 실제 회사가 아닙니다. 제품 300종을 다루는 정밀 제조사를 가정해 만든 플랩스 자체 제작 샘플입니다.",
+ "problem": "제품 스펙이 PDF·카톡·엑셀에 흩어져 있으면 영업담당자가 문의마다 사양과 납기를 다시 확인해야 하고, 회신이 늦어집니다. 카탈로그를 보내도 고객은 어느 장비가 자기 공정에 맞는지 비교하기 어렵습니다.",
+ "features": [
+  "카테고리 필터와 제품 상세(스펙·특징·적용 분야)",
+  "두 제품을 나란히 놓는 스펙 비교표",
+  "견적·카탈로그 요청 폼(문의 유형, 필수값 검증, 접수번호 발급)",
+  "모바일 대응, 서버 없이 운영되는 정적 페이지"
+ ],
+ "try": [
+  "제품 분류에서 ‘자동화시스템’을 눌러 2개만 남는지 보기",
+  "카드의 ‘상세 보기’로 스펙 창을 열고 닫아 보기",
+  "‘비교’를 두 개 눌러 비교표가 바뀌는지 보기",
+  "문의 폼을 빈 값으로 보내 오류 표시가 뜨는지 보기"
+ ],
+ "howto": [
+  "기존 카탈로그 PDF·엑셀을 제품 표로 정리해 등록",
+  "단가·납기 규칙을 확인하고 견적 폼 항목 확정",
+  "시안 링크 확인 후 실제 도메인에 연결, 문의는 메일로 수신"
+ ],
+ "industries": [
+  "산업기계·부품",
+  "측정·검사장비",
+  "건자재",
+  "의료기기",
+  "OEM·ODM"
+ ],
+ "scope": "제품 데이터를 구글시트·엑셀에서 읽어오게 하거나 관리자 화면에서 직접 수정, 카탈로그 PDF 자동 생성, 영문 페이지 추가까지 확장할 수 있습니다.",
+ "price": "<b>랜딩 1페이지 29,000원~</b> · 섹션 확장+SEO 150,000원 · 기획·카피 포함 290,000원<br><small>제품 DB·관리자 포함 B2B 웹은 상담 후 견적(3,000,000원~)</small>",
+ "note": "이 데모의 문의 폼은 실제로 전송되지 않습니다. 접수번호도 화면 시연용으로 만들어집니다."
+};</script>
+<script src="/assets/demo-guide.js"></script>
 </body>
 </html>

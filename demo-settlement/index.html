@@ -234,10 +234,10 @@
     .chart-b svg text{fill:#222!important}
   }
 </style>
+<link rel="stylesheet" href="/assets/demo-guide.css">
 </head>
 <body>
-<!-- 시연용 샘플 안내 -->
-<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+<div role="note" class="plg-bar"><span class="plg-badge">자체 제작 샘플</span><span class="plg-btxt">플랩스가 직접 만든 시연용 샘플입니다 · 실제 고객 납품 사례가 아니며, 등장하는 회사·인물·수치는 모두 가상입니다. 이 화면에서 실제 접수·결제는 되지 않습니다.</span><span class="plg-blinks"><a href="#demo-guide">데모 안내</a><a href="https://plabs-official.github.io/" target="_blank" rel="noopener">공식 사이트</a><a href="https://plabs-official.github.io/#direct-inquiry" target="_blank" rel="noopener">견적 문의</a></span></div>
 
 
 <header class="top">
@@ -1087,5 +1087,41 @@ renderProducts();
 syncSwitches();
 renderAll();
 </script>
+
+<!-- PLABS 자체 제작 샘플 · 데모 안내 (6요소) -->
+<script>window.PL_GUIDE = {
+ "title": "다채널 마진·정산 시뮬레이터",
+ "sub": "가상 셀러의 상품·수수료 데이터로 만든 플랩스 자체 제작 샘플입니다. 숫자를 바꾸면 결과가 즉시 다시 계산됩니다.",
+ "problem": "판매가·수수료·원가·반품·광고비가 채널마다 달라, 매출은 늘어도 남는 돈이 얼마인지 손으로 계산해야 합니다. 어디서 새는지 모르면 광고를 더 돌리게 됩니다.",
+ "features": [
+  "채널별 매출·결제 수수료(부가세·매입세액 반영)",
+  "상품 추가·삭제와 판매가·원가·반품률 즉시 재계산",
+  "순이익·마진율·BEP ROAS·목표 역산",
+  "광고비 시나리오와 민감도 표",
+  "CSV(전체·채널·엑셀), 브라우저 저장·복원, 인쇄"
+ ],
+ "try": [
+  "판매가를 10% 올려 순이익과 마진율이 바뀌는지 보기",
+  "채널 하나를 꺼서 합계와 차트가 바뀌는지 보기",
+  "상품을 추가·삭제하고 품목별 표에 반영되는지 보기",
+  "저장 후 새로고침해도 남아 있는지, 예시 복원으로 되돌아가는지 보기"
+ ],
+ "howto": [
+  "실제 판매가·원가·수수료·반품률·광고비를 받아 기본값 교체",
+  "정산 주기와 반품 처리 기준 확인",
+  "매월 같은 화면으로 반복 점검, 필요하면 보고서 출력"
+ ],
+ "industries": [
+  "온라인 셀러",
+  "스마트스토어·쿠팡",
+  "자사몰",
+  "도매·유통",
+  "광고 운영 대행"
+ ],
+ "scope": "실제 주문 데이터 연동, 목표 매출·광고비 역산 자동 제안, 재고·발주 연계까지 확장합니다.",
+ "price": "<b>정산·재고 대시보드 19,000원~</b> · 채널 통합+KPI 130,000원 · 자동 갱신+발주 알림 249,000원",
+ "note": "가상 셀러·샘플 데이터입니다. 저장은 이 브라우저(localStorage)에만 남고 서버로 전송되지 않습니다."
+};</script>
+<script src="/assets/demo-guide.js"></script>
 </body>
 </html>

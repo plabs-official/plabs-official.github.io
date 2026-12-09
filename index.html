@@ -39,15 +39,15 @@
   "url":"https://plabs-official.github.io/",
   "image":"https://plabs-official.github.io/plabs-og-cover.jpg",
   "areaServed":"KR",
-  "priceRange":"39,000원 ~ 8,000,000원",
+  "priceRange":"19,000원 ~ 8,000,000원",
   "address":{"@type":"PostalAddress","streetAddress":"경기도 파주시 고봉로 755-27, 2층","addressLocality":"파주시","addressRegion":"경기도","addressCountry":"KR"},
   "sameAs":["https://kmong.com/@Plabs","https://www.jaenung.net/profile/pla459","https://www.wishket.com/partners/p/plabs_official/","https://www.freemoa.net/m7/freelance_detail?fno=55924"],
   "makesOffer":[
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"구글시트·엑셀 반복업무 자동화"},"price":"49000","priceCurrency":"KRW"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"스마트스토어 정산·재고 대시보드"},"price":"39000","priceCurrency":"KRW"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"반응형 랜딩페이지 제작"},"price":"59000","priceCurrency":"KRW"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"데이터 수집 자동화"},"price":"59000","priceCurrency":"KRW"},
-    {"@type":"Offer","itemOffered":{"@type":"Service","name":"맞춤형 웹 견적기·계산기"},"price":"79000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"구글시트·엑셀 반복업무 자동화"},"price":"19000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"스마트스토어 정산·재고 대시보드"},"price":"19000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"반응형 랜딩페이지 제작"},"price":"29000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"데이터 수집 자동화"},"price":"29000","priceCurrency":"KRW"},
+    {"@type":"Offer","itemOffered":{"@type":"Service","name":"맞춤형 웹 견적기·계산기"},"price":"39000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"문의·보고 자동화(문의 분류·답변 초안·보고서 작성)"},"price":"800000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"쇼핑몰 주문·발주·정산 운영 시스템"},"price":"1200000","priceCurrency":"KRW"},
     {"@type":"Offer","itemOffered":{"@type":"Service","name":"엑셀 업무 → 사내 웹 어드민"},"price":"2000000","priceCurrency":"KRW"},
@@ -169,6 +169,10 @@ figure{margin:0}
 .hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.1em;height:3px;background:var(--blue-2);opacity:.9}
 .hero-sub{margin-top:24px;max-width:37em;font-size:16.5px;line-height:1.8;color:rgba(255,255,255,.74);text-shadow:0 1px 20px rgba(3,6,11,.55)}
 .hero-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:34px}
+.hero-tags{display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin-top:18px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.78)}
+.hero-tags span{display:inline-flex;align-items:center;gap:8px;text-shadow:0 1px 14px rgba(3,6,11,.7)}
+.hero-tags span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.5);margin:0 13px}
+.hero-tags b{color:#fff;font-weight:800;background:rgba(46,132,255,.22);border:1px solid rgba(46,132,255,.5);border-radius:4px;padding:1px 6px;text-shadow:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 30px;border:1px solid transparent;border-radius:999px;font-size:15px;font-weight:700;letter-spacing:-.02em;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .25s}
 .btn svg{width:15px;height:15px;flex:0 0 auto}
 .btn:active{transform:translateY(1px)}
@@ -230,7 +234,8 @@ figure{margin:0}
 .rail::-webkit-scrollbar{display:none}
 .wcard{flex:0 0 clamp(262px,26vw,354px);scroll-snap-align:start;background:#0B0F15;border:1px solid rgba(255,255,255,.13);display:flex;flex-direction:column;transition:border-color .3s,background .3s,transform .3s}
 .wcard:hover{border-color:rgba(46,132,255,.7);background:#0D131B;transform:translateY(-4px)}
-.wcard-shot{aspect-ratio:16/10;overflow:hidden;background:#161B22;border-bottom:1px solid rgba(255,255,255,.1)}
+.wcard-shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#161B22;border-bottom:1px solid rgba(255,255,255,.1)}
+.wcard-sample{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.01em;color:#DCEBFF;background:rgba(6,12,22,.78);border:1px solid rgba(120,175,255,.55);border-radius:999px;padding:4px 9px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .wcard-shot img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .7s cubic-bezier(.2,.7,.3,1)}
 .wcard:hover .wcard-shot img{transform:scale(1.04)}
 .wcard-body{padding:20px 20px 24px;display:flex;flex-direction:column;flex:1}
@@ -782,7 +787,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#business">사업영역</a>
-      <a href="#work">포트폴리오</a>
+      <a href="#work">샘플 데모</a>
       <a href="#how">진행 절차</a>
       <a href="#price">비용 안내</a>
       <a href="#faq">FAQ</a>
@@ -796,7 +801,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 
 <div class="mmenu" id="mMenu" aria-hidden="true">
   <a class="mlink" href="#business">사업영역 <span>BUSINESS</span></a>
-  <a class="mlink" href="#work">포트폴리오 <span>PORTFOLIO</span></a>
+  <a class="mlink" href="#work">샘플 데모 <span>DEMO</span></a>
   <a class="mlink" href="#how">진행 절차 <span>PROCESS</span></a>
   <a class="mlink" href="#price">비용 안내 <span>PRICING</span></a>
   <a class="mlink" href="#faq">FAQ <span>Q&amp;A</span></a>
@@ -833,6 +838,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </a>
       <a class="btn btn-g" href="#direct-inquiry">견적 문의</a>
     </div>
+    <p class="hero-tags"><span>크몽 기준 <b>19,000원~</b></span><span>100% 비대면 · 채팅·메일로만</span><span>소스코드 + 한글 안내서 + 14일 무상 수정</span></p>
     <span class="hero-cue" aria-hidden="true"><i></i>Scroll</span>
   </div>
   <div class="hero-foot">
@@ -842,7 +848,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     </div>
     <div class="hero-facts">
       <div><b>D+1</b><span>문의 후 1영업일 이내<br>첫 화면</span></div>
-      <div><b data-count="6" data-pad="2">06</b><span>지금 눌러 볼 수 있는<br>실제 데모</span></div>
+      <div><b data-count="6" data-pad="2">06</b><span>직접 만든 샘플 데모<br>전부 조작 가능</span></div>
       <div><b data-count="14" data-suffix="D">14D</b><span>납품 후 오류·사용 문의<br>무상 대응</span></div>
       <div><b>0원</b><span>상담·견적 비용<br>무료</span></div>
     </div>
@@ -919,7 +925,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     </ul>
     <a class="biz-label" href="#work">
       <span class="bk">BUSINESS</span>
-      <span class="bv">실제로 만든 화면 6종
+      <span class="bv">직접 만든 샘플 화면 6종
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </span>
     </a>
@@ -934,7 +940,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <h2 class="dsp" style="margin-top:18px">Work</h2>
     </div>
     <div class="rv" style="--d:.08s">
-      <p class="work-intro">아래 여섯 개는 그림이 아니라 실제로 조작되는 화면입니다. 필터를 바꾸고, 수량을 넣고, 견적서를 인쇄해 보시면 납품 후가 어떤 느낌인지 바로 아실 겁니다. 가상의 회사와 샘플 데이터로 만들었고, 새 탭에서 열립니다.</p>
+      <p class="work-intro">아래 여섯 개는 그림이 아니라 실제로 조작되는 화면입니다. 필터를 바꾸고, 수량을 넣고, 견적서를 인쇄해 보시면 납품 후가 어떤 느낌인지 바로 아실 겁니다. <b>모두 플랩스가 직접 제작한 샘플</b>이고 실제 고객 납품 사례가 아닙니다. 회사·이름·수치는 가상이며 새 탭에서 열립니다.</p>
       <div class="work-ctl">
         <span class="rail-count" id="railCount"><b>01</b> / 06</span>
         <div class="rail-dots" id="railDots" role="tablist" aria-label="데모 목록"></div>
@@ -954,7 +960,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-b2b/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-b2b.jpg" alt="B2B 제조 기업 공식 홈페이지 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">B2B 제조 · 01</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">B2B 제조 · 01</span>
           <h3>한빛정밀산업 — 제품 300종 카탈로그를 페이지로</h3>
           <p>카테고리 필터 · 스펙 비교 · 견적 폼</p>
           <span class="wcard-open">데모 열기
@@ -966,7 +972,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-dealer/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-dealer.jpg" alt="자동차 딜러사 시승 상담 홈페이지 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">자동차 딜러 · 02</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">자동차 딜러 · 02</span>
           <h3>프라임모터스 — 전화로 받던 시승을 달력 하나로</h3>
           <p>차종·트림 선택 · 월납입 계산 · 시승 접수</p>
           <span class="wcard-open">데모 열기
@@ -978,7 +984,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-dashboard/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-dashboard.jpg" alt="멀티채널 매출·정산·재고 대시보드 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">멀티채널 셀러 · 03</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">멀티채널 셀러 · 03</span>
           <h3>듀이룸 — 네 채널 매출을 한 장에 모으면</h3>
           <p>채널 통합 · 실수령액 · 발주 알림</p>
           <span class="wcard-open">데모 열기
@@ -990,7 +996,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-calculator/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-calculator.jpg" alt="맞춤형 웹 견적 계산기와 견적서 발급 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">인쇄·제작 · 04</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">인쇄·제작 · 04</span>
           <h3>견적 계산기 — 단가표를 규칙으로 옮긴 화면</h3>
           <p>옵션 계산 · 수량 할인 · 견적서 발급</p>
           <span class="wcard-open">데모 열기
@@ -1002,7 +1008,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-settlement/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-settlement.jpg" alt="다채널 마진·정산 시뮬레이터 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">온라인 셀러 · 05</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">온라인 셀러 · 05</span>
           <h3>마진 시뮬레이터 — 어디서 새는지 보이는 화면</h3>
           <p>순이익 · 마진율 · BEP ROAS</p>
           <span class="wcard-open">데모 열기
@@ -1014,7 +1020,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       <a class="wcard" href="https://plabs-official.github.io/demo-booking/" target="_blank" rel="noopener">
         <div class="wcard-shot"><img src="assets/demo-booking.jpg" alt="업종별 상담·예약 접수와 견적 자동화 랜딩 데모 화면" width="960" height="600" loading="lazy"></div>
         <div class="wcard-body">
-          <span class="wcard-cat">병원·학원·인테리어 · 06</span>
+          <span class="wcard-sample">자체 제작 샘플</span><span class="wcard-cat">병원·학원·인테리어 · 06</span>
           <h3>예약 랜딩 — 업종을 바꿔도 되는 페이지</h3>
           <p>업종 4종 · 예약 접수 · 견적서 PDF</p>
           <span class="wcard-open">데모 열기
@@ -1026,7 +1032,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   </div>
 
   <div class="wrap">
-    <p class="work-note rv">화면에 나오는 회사·이름·수치는 모두 가상의 샘플입니다. 실제 매출 데이터가 아닙니다. 여섯 개 중 가장 가까운 화면을 골라 주시면, 그 자리에 고객사 업종·품목·단가표를 넣어 다시 보여드립니다.</p>
+    <p class="work-note rv">화면에 나오는 회사·이름·수치는 모두 가상의 샘플이고 실제 매출 데이터가 아닙니다. 실제 고객사에 납품한 화면이 아니라 플랩스가 직접 만든 샘플이며, 각 데모의 ‘데모 안내’에서 해결하려는 문제·기능·사용법·적용 업종·맞춤 범위를 확인하실 수 있습니다. 가장 가까운 화면을 골라 주시면 그 자리에 고객사 업종·품목·단가표를 넣어 다시 보여드립니다.</p>
   </div>
 </section>
 
@@ -1078,8 +1084,8 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
         </div>
         <p class="b-kw ko">원본<small>그대로</small></p>
         <h3>가져가서 고칠 수 있는 파일</h3>
-        <p>완성 화면만 던져주고 끝내지 않습니다. 시트는 편집 권한 그대로, 스크립트는 줄마다 주석을 달아서, 엑셀이 필요하면 .xlsx로 바꿔 함께 드립니다.</p>
-        <div class="b-tags"><span>시트 원본</span><span>스크립트 주석</span><span>.xlsx 변환</span></div>
+        <p>완성 화면만 던져주고 끝내지 않습니다. 웹은 HTML·CSS·JS 소스코드를 그대로, 시트는 편집 권한 그대로, 스크립트는 줄마다 주석을 달아서, 엑셀이 필요하면 .xlsx로 바꿔 함께 드립니다.</p>
+        <div class="b-tags"><span>소스코드 원본</span><span>시트 원본</span><span>스크립트 주석</span><span>.xlsx 변환</span></div>
         <div class="b-vis">
           <div class="mock-files" aria-hidden="true">
             <div class="mock-file"><span class="mock-ft"></span><b>매출정산_대시보드</b><small>시트 원본</small></div>
@@ -1248,30 +1254,30 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
         <p class="eyebrow light">Price — 05</p>
         <h2>필요한 만큼만,<br>확정된 비용으로</h2>
       </div>
-      <p class="lede">스몰 서비스는 아래 시작가로, 규모가 있는 구축은 범위를 확인한 뒤 견적으로 안내합니다. 상담과 견적은 무료이고, 진행 여부는 견적서를 보고 결정하시면 됩니다.</p>
+      <p class="lede">스몰 서비스는 <b>크몽 기준 19,000원부터</b> 시작하고, 규모가 있는 구축은 범위를 확인한 뒤 견적으로 안내합니다. 상담과 견적은 무료이고, 진행 여부는 견적서를 보고 결정하시면 됩니다. 모든 작업은 100% 비대면으로 채팅·메일로만 진행합니다.</p>
     </div>
     <table class="ptable">
       <thead><tr><th scope="col">작업</th><th scope="col">시작가</th><th scope="col">기간</th></tr></thead>
       <tbody>
         <tr>
-          <td>업무 자동화<small>단일 자동화 49,000 · 집계+요약 대시보드 130,000 · 버튼 자동화+알림 289,000</small></td>
-          <td>49,000원~</td><td>1~5일</td>
+          <td>업무 자동화<small>단일 자동화 19,000 · 집계+요약 대시보드 130,000 · 버튼 자동화+알림 289,000</small></td>
+          <td>19,000원~</td><td>1~5일</td>
         </tr>
         <tr>
-          <td>정산·재고 대시보드<small>1개 채널 39,000 · 채널 통합+KPI 130,000 · 자동 갱신+발주 알림 249,000</small></td>
-          <td>39,000원~</td><td>1~5일</td>
+          <td>정산·재고 대시보드<small>1개 채널 19,000 · 채널 통합+KPI 130,000 · 자동 갱신+발주 알림 249,000</small></td>
+          <td>19,000원~</td><td>1~5일</td>
         </tr>
         <tr>
-          <td>랜딩페이지<small>1페이지 59,000 · 섹션 확장+SEO+배포 150,000 · 기획·카피 포함 290,000</small></td>
-          <td>59,000원~</td><td>1~5일</td>
+          <td>랜딩페이지<small>1페이지 29,000 · 섹션 확장+SEO+배포 150,000 · 기획·카피 포함 290,000</small></td>
+          <td>29,000원~</td><td>1~5일</td>
         </tr>
         <tr>
-          <td>데이터 수집<small>1개 사이트 기준. 수집 항목·주기·알림에 따라 조정</small></td>
-          <td>59,000원~</td><td>1~4일</td>
+          <td>데이터 수집<small>1개 사이트 29,000 · 다중 사이트+정기 수집 150,000 · 알림·자동화 290,000</small></td>
+          <td>29,000원~</td><td>1~4일</td>
         </tr>
         <tr>
-          <td>웹 견적기·계산기<small>단일 품목 기준. 옵션 조합·견적서 양식에 따라 조정</small></td>
-          <td>79,000원~</td><td>2~7일</td>
+          <td>웹 견적기·계산기<small>단일 품목 39,000 · 옵션 조합·계산 로직 180,000 · 견적서 발급 포함 350,000</small></td>
+          <td>39,000원~</td><td>2~7일</td>
         </tr>
         <tr>
           <td>문의·보고 자동화<small>문의 분류 · 답변 초안 · 주간 보고서 자동 작성</small></td>
@@ -1291,7 +1297,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
         </tr>
       </tbody>
     </table>
-    <p class="pnote"><b>표시 금액은 시작가입니다.</b> 시트 수, 연동 채널, 페이지 구성이 크게 다르면 상담 후 조정해 안내드립니다. 정확한 옵션과 금액은 <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">크몽 상품 페이지</a>에서도 확인하실 수 있습니다.<br>수식·스크립트 오류는 수정 횟수와 관계없이 책임지고 고쳐 드리고, 납품 후 14일 동안은 사용 문의도 무상으로 받습니다. 착수금은 보통 50%, 납품 확인 후 50%입니다. 규모가 큰 구축은 30·40·30처럼 나눠 진행합니다.</p>
+    <p class="pnote"><b>표시 금액은 시작가입니다.</b> 시트 수, 연동 채널, 페이지 구성이 크게 다르면 상담 후 조정해 안내드립니다. 정확한 옵션과 금액은 <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">크몽 상품 페이지</a>에서도 확인하실 수 있습니다.<br>가격은 크몽 <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">@Plabs</a>에서 판매 중인 3단 패키지와 같은 기준입니다. 소스코드와 한글 사용설명서를 함께 드리고, 수식·스크립트 오류는 수정 횟수와 관계없이 책임지고 고쳐 드리며, 납품 후 14일 동안은 사용 문의도 무상으로 받습니다. 대면·화상·전화 미팅 없이 채팅과 메일로만 진행합니다. 착수금은 보통 50%, 납품 확인 후 50%입니다. 규모가 큰 구축은 30·40·30처럼 나눠 진행합니다.</p>
     <div class="pcta">
       <a class="btn btn-b" href="#direct-inquiry">내 업무로 견적 받기
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
@@ -1307,7 +1313,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     <div class="fq-side rv">
       <p class="eyebrow">FAQ — 06</p>
       <h2>물어보기 전에<br>궁금할 것들</h2>
-      <p>실제로 상담하면서 가장 많이 나온 질문만 남겼습니다. 답은 돌려 말하지 않고 그대로 적었습니다.</p>
+      <p>처음 문의하실 때 자주 나오는 질문만 남겼습니다. 답은 돌려 말하지 않고 그대로 적었습니다.</p>
       <div class="fq-ask">
         <b>여기 없는 질문</b>
         <a class="mail" href="mailto:plabs_official@naver.com">plabs_official@naver.com</a>
@@ -1481,7 +1487,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
           <h4>PAGES</h4>
           <div class="foot-links">
             <a href="#business">사업영역</a>
-            <a href="#work">포트폴리오</a>
+            <a href="#work">샘플 데모</a>
             <a href="#how">진행 절차</a>
             <a href="#price">비용 안내</a>
             <a href="#faq">FAQ</a>
@@ -1504,7 +1510,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
       </div>
     </div>
     <div class="legal">
-      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 업종 정보통신업 · 응용 소프트웨어 개발 및 공급업<br>사업장 경기도 파주시 고봉로 755-27, 2층 · 세금계산서 발행 가능<br>문의는 이메일과 온라인 접수 폼으로 받습니다. 본 페이지의 데모 화면과 수치는 샘플 데이터이며 실제 매출이 아닙니다. 표시 금액은 크몽 패키지 기준 시작가로, 작업 범위에 따라 조정될 수 있습니다.</p>
+      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 업종 정보통신업 · 응용 소프트웨어 개발 및 공급업<br>사업장 경기도 파주시 고봉로 755-27, 2층 · 세금계산서 발행 가능<br>문의는 이메일과 온라인 접수 폼으로 받고, 모든 작업은 100% 비대면으로 채팅·메일로만 진행합니다. 본 페이지의 데모 화면과 수치는 플랩스가 직접 만든 샘플이며 실제 매출·납품 실적이 아닙니다. 표시 금액은 크몽 패키지 기준 시작가로, 작업 범위에 따라 조정될 수 있습니다.</p>
       <p>© 2026 Plabs. All rights reserved.</p>
     </div>
   </div>

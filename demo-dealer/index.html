@@ -420,10 +420,10 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation-duration:.001ms !important; transition-duration:.001ms !important} html{scroll-behavior:auto}}
 </style>
+<link rel="stylesheet" href="/assets/demo-guide.css">
 </head>
 <body>
-<!-- 시연용 샘플 안내 -->
-<div role="note" style="background:#0B1220;color:#DDE6F2;font-family:inherit;font-size:12.5px;line-height:1.5;letter-spacing:-.01em;padding:8px 14px;text-align:center;position:relative;z-index:60"><span style="display:inline-block;background:rgba(46,132,255,.18);border:1px solid rgba(46,132,255,.45);color:#9CC4FF;border-radius:999px;padding:2px 9px;margin-right:8px;font-weight:700;font-size:12px;letter-spacing:.06em">DEMO</span>시연용 샘플 화면 · 실제 구축 시 귀사 데이터로 연동됩니다</div>
+<div role="note" class="plg-bar"><span class="plg-badge">자체 제작 샘플</span><span class="plg-btxt">플랩스가 직접 만든 시연용 샘플입니다 · 실제 고객 납품 사례가 아니며, 등장하는 회사·인물·수치는 모두 가상입니다. 이 화면에서 실제 접수·결제는 되지 않습니다.</span><span class="plg-blinks"><a href="#demo-guide">데모 안내</a><a href="https://plabs-official.github.io/" target="_blank" rel="noopener">공식 사이트</a><a href="https://plabs-official.github.io/#direct-inquiry" target="_blank" rel="noopener">견적 문의</a></span></div>
 
 <a class="skip" href="#main">본문으로 바로가기</a>
 
@@ -1278,5 +1278,40 @@
   renderSlots();
 })();
 </script>
+
+<!-- PLABS 자체 제작 샘플 · 데모 안내 (6요소) -->
+<script>window.PL_GUIDE = {
+ "title": "자동차 딜러 시승·트림·월납입 페이지",
+ "sub": "프라임모터스와 세 차종은 모두 가상입니다. 시승 예약과 트림·월납입 계산 흐름을 보여주는 플랩스 자체 제작 샘플입니다.",
+ "problem": "시승 문의가 전화로 몰리면 상담원이 차종·지점·시간을 반복 확인해야 하고, 고객은 트림별 가격과 월 납입금을 직접 비교하기 어렵습니다.",
+ "features": [
+  "차종 3종 히어로·라인업 전환",
+  "트림 비교표와 월 납입 계산(선수금·기간)",
+  "지점·날짜·시간 시승 예약과 접수번호",
+  "프로모션·전시장 지역 필터",
+  "모바일 대응"
+ ],
+ "try": [
+  "상단 차종 탭을 바꿔 히어로 정보가 바뀌는지 보기",
+  "‘트림·가격 비교’에서 월 납입 계산 탭을 열어 선수금 30%·36개월로 바꿔 보기",
+  "시승 신청에서 지점·날짜·시간을 고르고 접수해 보기"
+ ],
+ "howto": [
+  "차종·트림·가격·프로모션 자료를 정리",
+  "지점·시승 가능 시간·인원 규칙 확정",
+  "예약을 메일·시트·CRM으로 연결"
+ ],
+ "industries": [
+  "자동차 딜러",
+  "수입차·중고차",
+  "전시장·서비스센터",
+  "장비·기계 판매",
+  "고가 상담형 상품"
+ ],
+ "scope": "재고·출고 가능일 연동, 견적서 PDF, 카카오 알림톡, 상담원 배정과 리드 관리(CRM) 연동까지 확장합니다.",
+ "price": "<b>랜딩 1페이지 29,000원~</b> · 섹션 확장+SEO 150,000원 · 기획·카피 포함 290,000원<br><small>재고·CRM 연동은 범위 확인 후 견적</small>",
+ "note": "월 납입금은 연 5.9% 원리금균등 가정의 참고값이고, 시승 예약은 실제로 접수되지 않습니다."
+};</script>
+<script src="/assets/demo-guide.js"></script>
 </body>
 </html>
