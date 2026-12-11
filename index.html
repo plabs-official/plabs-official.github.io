@@ -554,17 +554,20 @@ form{margin-top:24px}
 
 /* ---------- footer ---------- */
 footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
-.foot-top{display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.foot-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px 40px;flex-wrap:wrap}
 .foot-word{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;letter-spacing:.06em;line-height:1}
-.foot-top p{margin-top:16px;max-width:30em;font-size:13.2px;line-height:1.9;color:rgba(255,255,255,.6)}
-.foot-cols{display:grid;grid-template-columns:auto auto;gap:clamp(40px,7vw,110px)}
-.foot h4{font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(255,255,255,.62);margin-bottom:16px}
-.foot-links{display:flex;flex-direction:column;gap:10px;font-size:13.5px}
-.foot-links a{color:rgba(255,255,255,.72);transition:color .2s}
-.foot-links a:hover{color:#fff}
+.foot-top p{margin-top:13px;font-size:13.2px;line-height:1.6;color:rgba(255,255,255,.6)}
+.foot-ch{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:13.5px}
+.foot-ch a{color:rgba(255,255,255,.74);padding-bottom:3px;border-bottom:1px solid rgba(255,255,255,.22);transition:color .2s,border-color .2s}
+.foot-ch a:hover{color:#fff;border-color:rgba(255,255,255,.62)}
 .legal{margin-top:clamp(40px,6vw,64px);padding-top:24px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:12.5px;line-height:1.95;color:rgba(255,255,255,.55)}
 .legal b{color:rgba(255,255,255,.66);font-weight:600}
 .legal p{max-width:64em}
+/* 플로팅 버튼(카카오·문의·맨위로)과 겹치지 않도록 우측 여백 확보 */
+@media (min-width:681px){
+  .foot-top{padding-right:64px}
+  .legal{padding-right:64px}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){
@@ -586,7 +589,7 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
 }
 @media (max-width:900px){
   :root{--pad:24px;--hdr:68px}
-  .foot-cols{grid-template-columns:1fr 1fr;gap:34px}
+  .foot-ch{font-size:13px;gap:8px 18px}
 }
 @media (max-width:680px){
   body{font-size:16px}
@@ -663,7 +666,6 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   .pcta .btn{width:100%}
   .pcta .tlink{justify-content:center;border-bottom:0;padding-bottom:0}
   .floaties{display:none}
-  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
   .mcta{position:fixed;left:0;right:0;bottom:0;z-index:105;display:block;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(5,7,10,0) 0%,rgba(5,7,10,.88) 40%,rgba(5,7,10,.99) 100%);transition:transform .32s var(--ease),opacity .32s}
   .mcta.off{transform:translateY(112%);opacity:0;pointer-events:none}
   .mcta-btn{display:flex;align-items:center;justify-content:center;gap:8px;height:54px;min-height:54px;background:var(--blue);color:#fff;font-size:15.5px;font-weight:700;letter-spacing:-.02em;border-radius:999px;box-shadow:0 12px 28px -12px rgba(10,102,240,.9)}
@@ -675,14 +677,13 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
   .mcta-btn:active{transform:translateY(1px)}
   .biz-grid li{align-items:flex-start;text-align:left}
   .biz-ico{align-self:flex-start}
-  footer{padding-bottom:44px}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
   .contact{scroll-margin-top:70px}
   .field input,.field select{padding:14px;font-size:16px;min-height:52px}
   .field textarea{min-height:132px;font-size:16px}
   .field>span{margin-bottom:7px;font-size:12.5px}
-  .legal{flex-direction:column;gap:14px}
-  .foot-links{gap:2px;font-size:14px}
-  .foot-links a{padding:8px 0}
+  .legal{flex-direction:column;gap:10px}
+  .foot-ch{gap:10px 20px;font-size:13.5px}
   .fq-ask a.mail{padding:8px 0 6px}
   .fq-ask .fq-ask-link{padding:8px 0;font-size:13px}
   .check{grid-template-columns:20px 1fr;gap:10px;font-size:13px;margin:8px 0 18px}
@@ -1517,35 +1518,16 @@ footer{background:#050607;color:#fff;padding:clamp(56px,7vw,88px) 0 40px}
     <div class="foot-top">
       <div>
         <div class="foot-word">PLABS</div>
-        <p>업무 자동화 · 매출·재고·정산 대시보드 · 반응형 랜딩페이지 · 데이터 수집 · 웹 견적기 · 사내 어드민.<br>기획부터 제작·검수·납품까지 하청 없이 전담 팀이 끝까지 책임집니다.</p>
+        <p>맞춤 웹·업무 자동화 제작 스튜디오</p>
       </div>
-      <div class="foot-cols">
-        <div>
-          <h4>PAGES</h4>
-          <div class="foot-links">
-            <a href="#business">사업영역</a>
-            <a href="#work">샘플 데모</a>
-            <a href="#how">진행 절차</a>
-            <a href="#price">비용 안내</a>
-            <a href="#faq">FAQ</a>
-            <a href="#direct-inquiry">견적 문의</a>
-          </div>
-        </div>
-        <div>
-          <h4>ELSEWHERE</h4>
-          <div class="foot-links">
-            <a href="https://pf.kakao.com/_PINxmX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
-            <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">크몽</a>
-            <a href="https://map.naver.com/p/entry/place/3217654756" target="_blank" rel="noopener">네이버 플레이스</a>
-            <a href="https://blog.naver.com/plabs_official" target="_blank" rel="noopener">네이버 블로그</a>
-            <a href="https://plabs-official.blogspot.com/" target="_blank" rel="noopener">구글 블로그</a>
-            <a href="https://velog.io/@plabs-blog" target="_blank" rel="noopener">벨로그</a>
-          </div>
-        </div>
-      </div>
+      <nav class="foot-ch" aria-label="상담 채널">
+        <a href="https://pf.kakao.com/_PINxmX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
+        <a href="https://kmong.com/@Plabs" target="_blank" rel="noopener">크몽</a>
+        <a href="mailto:plabs_official@naver.com">이메일</a>
+      </nav>
     </div>
     <div class="legal">
-      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 업종 정보통신업 · 응용 소프트웨어 개발 및 공급업<br>사업장 경기도 파주시 고봉로 755-27, 2층 · 세금계산서 발행 가능<br>문의는 이메일·접수 폼으로 받습니다. 데모 화면과 수치는 자체 제작 샘플이며 실제 실적이 아닙니다. 표시 금액은 크몽 패키지 기준 시작가입니다.</p>
+      <p><b>플랩스 (Plabs)</b> · 대표 한규민 · 사업자등록번호 546-05-04114 · 경기도 파주시 고봉로 755-27, 2층 · plabs_official@naver.com</p>
       <p>© 2026 Plabs. All rights reserved.</p>
     </div>
   </div>
