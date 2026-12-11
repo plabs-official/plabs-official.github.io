@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>고객·정산 CRM | 웨이브마케팅</title>
+<meta name="description" content="마케팅 대행사 사내 고객 DB·영업 파이프라인·직원 정산 관리 화면 데모">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233182F6'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EW%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#F2F4F6; --surface:#FFFFFF; --surface2:#F9FAFB;
+    --ink:#191F28; --ink2:#4E5968; --sub:#8B95A1; --line:#E7EBF0; --line2:#F0F2F5;
+    --brand:#3182F6; --brand2:#1B64DA; --brand-soft:#E8F2FE;
+    --good:#0E9F6E; --good-soft:#E6F7EF; --warn:#B26A00; --warn-soft:#FFF4E0;
+    --bad:#E5484D; --bad-soft:#FDECEE; --purple:#6B46E5; --purple-soft:#EFEBFF;
+    --r:16px; --shadow:0 1px 2px rgba(16,24,40,.04), 0 12px 28px -16px rgba(16,24,40,.16);
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  svg{width:18px;height:18px;flex:0 0 auto;display:block}
+  [hidden]{display:none!important}
+  html,body{margin:0;padding:0}
+  html{color-scheme:light}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--font);
+    font-size:14px; line-height:1.5; -webkit-font-smoothing:antialiased;
+    overflow-x:hidden; min-height:100vh;
+  }
+  body.locked{overflow:hidden}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+  a{color:inherit;text-decoration:none}
+  input,select,textarea{
+    font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);
+    border-radius:10px;height:38px;padding:0 11px;font-size:13.5px;outline:none;width:100%;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input::placeholder,textarea::placeholder{color:#AEB7C2}
+  input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(49,130,246,.14)}
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+  textarea{height:auto;min-height:84px;padding:10px 11px;line-height:1.6;resize:vertical}
+  select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B95A1' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 11px center;padding-right:30px}
+  .num{font-variant-numeric:tabular-nums}
+
+  /* ---------- shell ---------- */
+  .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+  .side{
+    background:var(--surface);border-right:1px solid var(--line);
+    padding:18px 14px 14px;display:flex;flex-direction:column;gap:18px;
+    position:sticky;top:0;height:100vh;z-index:30;
+  }
+  .brand{display:flex;align-items:center;gap:10px;padding:2px 6px 6px}
+  .mark{
+    width:36px;height:36px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;
+    background:linear-gradient(140deg,#3182F6 4%,#4B9BFF 58%,#6EC2F5 100%);
+    color:#fff;font-weight:800;font-size:17px;letter-spacing:.02em;
+    box-shadow:0 6px 14px rgba(49,130,246,.28), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand b{display:block;font-size:14.5px;letter-spacing:-.01em}
+  .brand span{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+  .nav{display:flex;flex-direction:column;gap:4px}
+  .nav-i{
+    display:flex;align-items:center;gap:10px;padding:10px 11px;border-radius:10px;
+    color:var(--ink2);font-size:13px;font-weight:600;text-align:left;line-height:1.35;width:100%;
+    transition:background .15s,color .15s;
+  }
+  .nav-i:hover{background:#F4F6F8}
+  .nav-i.on{background:var(--brand-soft);color:var(--brand2)}
+  .nav-i .ni{width:18px;height:18px;flex:0 0 auto;display:grid;place-items:center}
+  .nav-i .ni svg{width:18px;height:18px}
+  .nav-i .nb{
+    margin-left:auto;background:var(--brand);color:#fff;font-size:10.5px;font-weight:800;
+    min-width:18px;height:18px;border-radius:999px;display:grid;place-items:center;padding:0 5px;
+  }
+  .nav-i.on .nb{background:var(--brand2)}
+  .nav-i .lock{margin-left:auto;width:13px;height:13px;color:#AEB7C2}
+  .nav-i .lock svg{width:13px;height:13px}
+  .nav-i.locked{opacity:.62}
+  .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+  .demo-note{
+    font-size:11px;line-height:1.55;color:#8B95A1;background:var(--surface2);
+    border:1px solid var(--line);border-radius:10px;padding:9px 10px;
+  }
+  .side-me{display:flex;align-items:center;gap:9px;padding:8px 6px 2px;border-top:1px solid var(--line2);margin-top:2px}
+  .side-me b{display:block;font-size:12.5px}
+  .side-me span{display:block;font-size:10.5px;color:var(--sub);margin-top:1px}
+
+  .av{
+    width:30px;height:30px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+    font-size:12px;font-weight:800;color:var(--c,#3182F6);
+    background:color-mix(in srgb, var(--c,#3182F6) 13%, #fff);
+    border:1px solid color-mix(in srgb, var(--c,#3182F6) 22%, #fff);
+  }
+  .av.sm{width:22px;height:22px;font-size:10px}
+  .av.lg{width:38px;height:38px;font-size:14px}
+
+  .main{min-width:0;display:flex;flex-direction:column}
+  .top{
+    position:sticky;top:0;z-index:20;height:64px;flex:0 0 auto;
+    display:flex;align-items:center;gap:12px;padding:0 22px;
+    background:rgba(255,255,255,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .icon-btn{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--ink2);
+    border:1px solid transparent;transition:background .15s;
+  }
+  .icon-btn:hover{background:#F2F4F6}
+  .icon-btn svg{width:19px;height:19px}
+  .menu{display:none}
+  .crumb{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--sub);min-width:0}
+  .crumb i{font-style:normal;color:#C6CDD6}
+  .crumb b{color:var(--ink);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .top-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+  .sync{font-size:11.5px;color:var(--sub);white-space:nowrap;margin-right:2px}
+  .bell-wrap{position:relative}
+  .dot{
+    position:absolute;top:3px;right:2px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;
+    background:#F04452;color:#fff;font-size:9.5px;font-weight:800;display:grid;place-items:center;
+    border:2px solid #fff;
+  }
+  .pop{
+    position:absolute;right:0;top:44px;width:308px;background:#fff;border:1px solid var(--line);
+    border-radius:14px;box-shadow:0 18px 46px -12px rgba(16,24,40,.28);padding:6px;z-index:70;
+  }
+  .pop h4{margin:0;font-size:11px;color:var(--sub);letter-spacing:.02em;padding:10px 10px 6px;display:flex;align-items:center;gap:6px}
+  .pop h4 span{background:var(--brand-soft);color:var(--brand2);border-radius:999px;padding:1px 6px;font-size:10px}
+  .pop-item{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:9px}
+  .pop-item:hover{background:#F7F9FB}
+  .pop-item b{font-size:12.5px;display:block}
+  .pop-item p{margin:1px 0 0;font-size:11px;color:var(--sub)}
+  .pop-item .t{font-size:11px;font-weight:800;color:var(--brand2);width:38px;flex:0 0 auto}
+  .pop-foot{border-top:1px solid var(--line2);margin-top:4px;padding:8px 10px}
+  .pop-empty{font-size:11.5px;color:var(--sub);padding:6px 10px 10px}
+
+  .btn{
+    height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:#fff;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--ink2);white-space:nowrap;
+    transition:background .15s,border-color .15s,box-shadow .15s;
+  }
+  .btn:hover{background:#F9FAFB;border-color:#D9DEE5}
+  .btn svg{width:15px;height:15px}
+  .btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(49,130,246,.24)}
+  .btn.primary:hover{background:#2B74E0;border-color:#2B74E0}
+  .btn.sm{height:34px;padding:0 11px;font-size:12px}
+  .csv-short{display:none}
+  .switch{display:flex;background:#F2F4F6;border-radius:10px;padding:3px;gap:2px}
+  .switch button{border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;color:#6B7684;white-space:nowrap}
+  .switch button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.12)}
+  .me-mini{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:700;white-space:nowrap}
+  .me-mini span{color:var(--sub);font-weight:500;font-size:10.5px;display:block;margin-top:1px}
+
+  .content{padding:22px 24px 48px;max-width:1420px;width:100%;margin:0 auto}
+  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+  .page-head h1{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
+  .page-head .sub{margin:0;font-size:12.5px;color:var(--sub)}
+  .head-btns{display:flex;gap:8px;flex-wrap:wrap}
+
+  /* ---------- KPI ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:12px;margin-bottom:14px}
+  .kpi{
+    background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 17px;
+    box-shadow:var(--shadow);
+  }
+  .kpi-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .kpi-head>span{font-size:12px;color:var(--ink2);font-weight:600}
+  .kpi-ic{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;flex:0 0 auto}
+  .kpi-ic svg{width:15px;height:15px}
+  .kpi-ic.blue{background:var(--brand-soft);color:var(--brand2)}
+  .kpi-ic.green{background:var(--good-soft);color:var(--good)}
+  .kpi-ic.purple{background:var(--purple-soft);color:var(--purple)}
+  .kpi-ic.amber{background:var(--warn-soft);color:var(--warn)}
+  .kpi-val{font-size:25px;font-weight:800;letter-spacing:-.025em;margin-top:10px;font-variant-numeric:tabular-nums}
+  .kpi-val span{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
+  .kpi-sub{font-size:11.5px;color:var(--sub);margin-top:5px;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:center}
+  .kpi-sub b{font-weight:700;color:var(--ink2)}
+  .kpi-sub .neg{color:#C0343F;font-weight:700}
+  .mini-list{display:flex;gap:12px;margin-top:7px;flex-wrap:wrap}
+  .mini-list span{font-size:10.5px;color:var(--sub)}
+  .mini-list b{display:block;font-size:11.5px;color:#C0343F;font-weight:700;margin-top:1px}
+
+  /* ---------- cards ---------- */
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px 0}
+  .card-head h2{font-size:14.5px;margin:0;letter-spacing:-.01em;display:flex;align-items:center;gap:7px}
+  .card-head .hint{font-size:12px;color:var(--sub);display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .card-head .badge{background:var(--brand-soft);color:var(--brand2);font-size:11px;font-weight:800;border-radius:999px;padding:1px 7px}
+  .link{color:var(--brand2);font-size:12px;font-weight:700}
+  .link:hover{text-decoration:underline}
+  .grid-2{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;margin-bottom:12px;align-items:start}
+
+  .bars{display:flex;flex-direction:column;gap:17px;padding:20px 18px 18px}
+  .bar-row{display:grid;grid-template-columns:152px minmax(0,1fr) 118px;align-items:center;gap:12px}
+  .bar-name{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;min-width:0}
+  .bar-name em{font-style:normal;font-weight:500;color:var(--sub);font-size:11px}
+  .bar-track{height:10px;border-radius:999px;background:#F2F4F6;overflow:hidden}
+  .bar-track i{display:block;height:100%;border-radius:999px;transition:width .35s ease}
+  .bar-val{text-align:right;font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .bar-val small{display:block;font-size:10.5px;color:var(--sub);font-weight:500;margin-top:2px;letter-spacing:0}
+
+  .timeline{list-style:none;margin:0;padding:8px 18px 4px}
+  .timeline li{display:grid;grid-template-columns:48px minmax(0,1fr) 18px;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line2);align-items:start}
+  .timeline li:last-child{border-bottom:0}
+  .timeline .t{font-size:12px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums;padding-top:1px}
+  .timeline b{font-size:13px;display:block;letter-spacing:-.01em}
+  .timeline p{margin:3px 0 0;font-size:11.5px;color:var(--sub)}
+  .timeline .check{color:var(--good);font-weight:800;font-size:12px;text-align:right}
+  .timeline li.done{opacity:.52}
+  .notify-note{margin:8px 18px 18px;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--ink2);display:flex;align-items:center;gap:7px}
+  .notify-note svg{width:13px;height:13px;color:var(--brand)}
+  .notify-note.off{color:var(--sub)}
+
+  .pipe{display:flex;flex-direction:column;gap:14px;padding:16px 18px 18px}
+  .pipe-row{display:grid;grid-template-columns:88px minmax(0,1fr) 46px 156px;gap:12px;align-items:center;font-size:12px}
+  .pipe-nm{font-size:12px;font-weight:700;color:var(--ink2)}
+  .pipe-track{height:8px;border-radius:999px;background:#F2F4F6;overflow:hidden}
+  .pipe-track i{display:block;height:100%;border-radius:999px}
+  .pipe-cnt{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+  .pipe-amt{text-align:right;color:var(--sub);font-size:11.5px;font-variant-numeric:tabular-nums}
+  .pipe-foot{padding:0 18px 18px;font-size:11.5px;color:var(--sub)}
+  .st{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:800;white-space:nowrap;letter-spacing:-.01em}
+  .st.new{background:var(--brand-soft);color:#1B64DA}
+  .st.talk{background:var(--warn-soft);color:#A15C00}
+  .st.won{background:var(--good-soft);color:#087A4C}
+  .st.lost{background:var(--bad-soft);color:#B42318}
+
+  /* ---------- customers ---------- */
+  .toolbar{padding:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .search{position:relative;flex:1 1 240px;max-width:330px;min-width:180px}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--sub)}
+  .search input{padding-left:34px;height:38px}
+  .chips{display:flex;gap:2px;background:#F2F4F6;border-radius:10px;padding:3px;overflow-x:auto;max-width:100%}
+  .chip{font-size:12px;font-weight:700;color:#6B7684;padding:6px 10px;border-radius:8px;white-space:nowrap}
+  .chip.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+  .chip b{font-weight:700;color:var(--sub);margin-left:3px;font-size:11px}
+  .chip.on b{color:var(--brand2)}
+  .tool-select{width:132px;height:38px;flex:0 0 auto;font-size:12.5px}
+  .count-line{font-size:12px;color:var(--sub);margin:0 2px 8px}
+  .count-line b{color:var(--ink);font-weight:700}
+
+  .table-card{overflow:hidden}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:1010px}
+  thead th{
+    background:var(--surface2);font-size:11px;color:var(--sub);font-weight:700;text-align:left;
+    padding:11px 12px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.01em;
+  }
+  tbody td{padding:12px;border-bottom:1px solid var(--line2);font-size:12.5px;color:#333D4B;vertical-align:middle}
+  tbody tr{cursor:pointer}
+  tbody tr:hover{background:#FAFBFC}
+  tbody tr:last-child td{border-bottom:0}
+  th.r,td.r{text-align:right}
+  .co{font-weight:700;color:var(--ink);font-size:13px;letter-spacing:-.01em;white-space:nowrap}
+  .co-sub{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap}
+  .note{max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#6B7684;font-size:12px}
+  .who{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:12px;font-weight:600}
+  .pay{font-size:11.5px;color:var(--ink2);background:#F4F6F8;border-radius:6px;padding:3px 7px;white-space:nowrap}
+  .strong{font-weight:800;color:var(--ink)}
+  .muted{color:#AEB7C2}
+  .est{font-style:normal;font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:5px;padding:1px 4px;margin-left:4px;font-weight:600}
+  tr.flash{animation:flash 2.4s ease}
+  @keyframes flash{0%,55%{background:#FFF7E0}100%{background:transparent}}
+
+  .m-cards{display:none;gap:10px}
+  .m-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);cursor:pointer}
+  .m-card.flash{animation:flash 2.4s ease}
+  .m-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .m-top b{font-size:13.5px;display:block;letter-spacing:-.01em}
+  .m-top span{font-size:11.5px;color:var(--sub);display:block;margin-top:3px}
+  .m-note{margin:8px 0 0;font-size:12px;color:#6B7684;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .m-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:11px;padding-top:11px;border-top:1px solid var(--line2)}
+  .m-grid span{display:block;font-size:10.5px;color:var(--sub)}
+  .m-grid b{display:block;font-size:12px;margin-top:2px;font-weight:700;font-variant-numeric:tabular-nums}
+
+  .empty{padding:52px 20px;text-align:center;color:var(--sub);font-size:12.5px}
+  .empty .em{font-size:26px;margin-bottom:8px}
+  .empty .btn{margin-top:14px}
+
+  /* ---------- settlement ---------- */
+  .emp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:12px;margin-bottom:12px}
+  .emp-grid.one{grid-template-columns:minmax(0,380px)}
+  .emp-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow)}
+  .emp-top{display:flex;align-items:center;gap:10px}
+  .emp-top b{font-size:14px;display:block}
+  .emp-top span{display:block;font-size:11px;color:var(--sub);margin-top:1px}
+  .rate-chip{margin-left:auto;background:#F2F4F6;border-radius:8px;padding:4px 8px;font-size:11px;font-weight:800;color:var(--ink2)}
+  .emp-rows{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0 13px}
+  .emp-rows span{font-size:10.5px;color:var(--sub);display:block}
+  .emp-rows b{font-size:12.5px;display:block;margin-top:2px;font-variant-numeric:tabular-nums}
+  .emp-settle{border-top:1px solid var(--line2);padding-top:11px;display:flex;justify-content:space-between;align-items:baseline}
+  .emp-settle span{font-size:11px;color:var(--sub)}
+  .emp-settle b{font-size:16.5px;color:var(--brand2);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  .table-card .table-wrap{padding-bottom:2px}
+  .rate-in{position:relative;width:76px}
+  .rate-in input{height:32px;width:100%;padding:0 22px 0 9px;font-size:12.5px;font-weight:700;text-align:right}
+  .rate-in i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:11px;color:var(--sub)}
+  .foot-note{font-size:11.5px;color:var(--sub);margin:10px 2px 0;display:flex;gap:6px;align-items:center}
+  .foot-note svg{width:13px;height:13px;color:var(--brand)}
+  .locked-box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:40px 20px;text-align:center;box-shadow:var(--shadow)}
+  .locked-box .em{font-size:28px;margin-bottom:10px}
+  .locked-box h2{font-size:16px;margin:0 0 6px}
+  .locked-box p{font-size:12.5px;color:var(--sub);margin:0}
+
+  /* ---------- settings ---------- */
+  .settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .settings-grid .span2{grid-column:1/-1}
+  .card-pad{padding:16px 18px 18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .field{display:block;margin-bottom:12px}
+  .field>span{display:block;font-size:11.5px;color:#6B7684;margin-bottom:6px;font-weight:700}
+  .field:last-child{margin-bottom:0}
+  .suffix-in{position:relative}
+  .suffix-in input{padding-right:30px}
+  .suffix-in i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--sub)}
+  .help{font-size:11.5px;color:var(--sub);margin:10px 0 0;line-height:1.6}
+  .sec-title{font-size:13.5px;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+  .sec-title svg{width:17px;height:17px;color:var(--ink2)}
+  .sec-sub{font-size:11.5px;color:var(--sub);margin:0 0 14px;line-height:1.55}
+  .codebox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:10px}
+  .code-head{display:flex;align-items:center;gap:9px;background:var(--surface2);padding:8px 10px;border-bottom:1px solid var(--line)}
+  .code-head .tag{background:var(--brand-soft);color:var(--brand2);font-size:10px;font-weight:800;padding:3px 6px;border-radius:5px;letter-spacing:.03em}
+  .code-head code{font-size:11.5px;color:var(--ink2);overflow:auto;white-space:nowrap;font-family:"SFMono-Regular",Consolas,"Noto Sans Mono",monospace}
+  .copy{margin-left:auto;font-size:11px;font-weight:700;color:var(--ink2);border:1px solid var(--line);background:#fff;height:27px;padding:0 9px;border-radius:7px;flex:0 0 auto}
+  .copy:hover{background:#fff;border-color:#C6CDD6}
+  pre{margin:0;padding:13px 14px;background:#0F172A;color:#E2E8F0;font-size:11.5px;line-height:1.65;overflow:auto;font-family:"SFMono-Regular",Consolas,"Noto Sans Mono",monospace}
+  .row-line{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line2)}
+  .row-line:last-of-type{border-bottom:0}
+  .row-line b{font-size:13px;display:block}
+  .row-line p{margin:3px 0 0;font-size:11.5px;color:var(--sub);line-height:1.5}
+  .toggle{width:44px;height:26px;border-radius:999px;background:#D9DEE5;position:relative;transition:background .18s;flex:0 0 auto}
+  .toggle i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.22);transition:left .18s}
+  .toggle.on{background:var(--brand)}
+  .toggle.on i{left:21px}
+  .settings-emp-table input{width:76px}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed;inset:0;z-index:60;display:flex;justify-content:flex-end}
+  .backdrop{position:absolute;inset:0;background:rgba(17,24,39,.44);backdrop-filter:blur(2px);animation:fade .18s ease}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .modal-card{
+    position:relative;background:#fff;width:min(540px,100%);height:100%;display:flex;flex-direction:column;
+    box-shadow:-18px 0 50px rgba(16,24,40,.16);animation:slideIn .22s ease;
+  }
+  @keyframes slideIn{from{transform:translateX(28px);opacity:.6}to{transform:none;opacity:1}}
+  .modal.center{align-items:center;justify-content:center;padding:18px}
+  .modal.center .modal-card{width:min(580px,100%);height:auto;max-height:min(92vh,880px);border-radius:20px;box-shadow:0 24px 64px rgba(16,24,40,.3);animation:pop .18s ease}
+  @keyframes pop{from{transform:translateY(10px) scale(.99);opacity:.6}to{transform:none;opacity:1}}
+  .drawer-head{display:flex;justify-content:space-between;gap:12px;padding:20px 22px 15px;border-bottom:1px solid var(--line);flex:0 0 auto}
+  .drawer-head h2{font-size:19px;letter-spacing:-.02em;margin:0 0 3px}
+  .drawer-head p{margin:0;font-size:12px;color:var(--sub)}
+  .drawer-body{padding:2px 22px 20px;overflow:auto;flex:1 1 auto}
+  .drawer-foot{padding:13px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:#fff;flex:0 0 auto}
+  .sec{padding:15px 0;border-bottom:1px solid var(--line2)}
+  .sec:last-child{border-bottom:0}
+  .sec h3{font-size:11.5px;color:var(--sub);letter-spacing:.02em;margin:0 0 10px;font-weight:800}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:11px 16px;margin:0}
+  .kv span{font-size:11px;color:var(--sub);display:block}
+  .kv b{font-size:12.5px;display:block;margin-top:2px;font-weight:600;font-variant-numeric:tabular-nums}
+  .kv .wide{grid-column:1/-1}
+  .note-full{font-size:12.5px;line-height:1.7;color:var(--ink2);margin:0}
+  .dup{display:flex;gap:8px;background:var(--bad-soft);border:1px solid #F8C9CD;color:#B42318;border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.55;margin:-2px 0 12px}
+  .dup svg{width:15px;height:15px;flex:0 0 auto;margin-top:1px}
+  .dup b{font-weight:800}
+  input.invalid{border-color:var(--bad);box-shadow:0 0 0 3px rgba(229,72,77,.12)}
+  .m-cards-empty{display:none}
+
+  /* ---------- toast / scrim ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:90;
+    background:#191F28;color:#fff;font-size:12.5px;font-weight:600;padding:12px 18px;border-radius:12px;
+    box-shadow:0 16px 40px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:.22s;
+    max-width:calc(100vw - 28px);text-align:center;line-height:1.45;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .scrim{position:fixed;inset:0;background:rgba(17,24,39,.42);z-index:55;opacity:0;pointer-events:none;transition:.2s}
+  .scrim.on{opacity:1;pointer-events:auto}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1240px){
+    .sync{display:none}
+    .csv-full{display:none}
+    .csv-short{display:inline}
+  }
+  @media (max-width:1080px){
+    .grid-2{grid-template-columns:1fr}
+    .settings-grid{grid-template-columns:1fr}
+    .settings-grid .span2{grid-column:auto}
+    .kpi-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:1000px){
+    .app{display:block}
+    .side{
+      position:fixed;top:0;left:0;bottom:0;width:266px;height:100%;
+      transform:translateX(-102%);transition:transform .22s ease;z-index:60;border-right:1px solid var(--line);
+      box-shadow:24px 0 60px rgba(16,24,40,.14);
+    }
+    .side.on{transform:none}
+    .menu{display:grid}
+    .content{padding:16px 16px 44px}
+    .top{padding:0 14px;gap:8px}
+  }
+  @media (max-width:900px){
+    .table-card.cust-table{display:none}
+    .m-cards{display:grid}
+    .bar-row{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}
+    .bar-track{grid-column:1/-1;order:3}
+  }
+  @media (max-width:760px){
+    .me-mini .who-txt{display:none}
+    .switch button .mode-word{display:none}
+    .pipe-row{grid-template-columns:74px minmax(0,1fr) 38px 104px;gap:8px;font-size:11.5px}
+    .pipe-amt{font-size:10.5px}
+    .kpi-val{font-size:23px}
+  }
+  @media (max-width:640px){
+    .page-head{align-items:stretch}
+    .head-btns{width:100%}
+    .head-btns .btn{flex:1}
+    .kpi-grid{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .kv{grid-template-columns:1fr 1fr}
+    .toolbar{padding:12px}
+    .search{max-width:none;flex:1 1 100%}
+    .tool-select{width:100%}
+    .chips{width:100%;flex-wrap:wrap;background:transparent;padding:0;gap:6px;overflow:visible}
+    .chip{background:#fff;border:1px solid var(--line);padding:6px 9px}
+    .chip.on{border-color:#BBD6FE;background:var(--brand-soft);color:var(--brand2);box-shadow:none}
+    .chip b{color:#AEB7C2}
+    .chip.on b{color:var(--brand2)}
+    .crumb{display:none}
+    .drawer-head{padding:16px 16px 12px}
+    .drawer-body{padding:2px 16px 16px}
+    .drawer-foot{padding:12px 16px}
+    .emp-settle b{font-size:15px}
+    .page-head h1{font-size:19px}
+    .content{padding:14px 12px 40px}
+    .copy{height:26px}
+  }
+  @media print{
+    .side,.top,.head-btns,.toolbar{display:none}
+    .app{display:block}
+  }
+</style>
+</head>
+<body>
+<div class="scrim" id="scrim" data-act="close-nav"></div>
+<div class="app">
+  <aside class="side" id="side" aria-label="주 메뉴">
+    <div class="brand">
+      <div class="mark">W</div>
+      <div><b>웨이브마케팅</b><span>고객·정산 관리</span></div>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="side-foot">
+      <div class="demo-note">샘플 데이터로 동작하는 데모 화면입니다. 실제 고객 정보가 아닙니다.</div>
+      <div class="side-me" id="sideMe"></div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn menu" data-act="open-nav" aria-label="메뉴 열기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="crumb"><span>웨이브마케팅</span><i>/</i><b id="crumb">대시보드</b></div>
+      <div class="top-right">
+        <span class="sync" id="syncTime">오늘 기준</span>
+        <div class="bell-wrap">
+          <button class="icon-btn" data-act="toggle-bell" aria-label="알림" aria-haspopup="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg>
+            <span class="dot" id="bellDot" hidden>0</span>
+          </button>
+          <div class="pop" id="pop" hidden></div>
+        </div>
+        <button class="btn sm" data-act="csv" title="엑셀(CSV) 다운로드">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
+          <span class="csv-full">엑셀(CSV) 다운로드</span><span class="csv-short">CSV</span>
+        </button>
+        <div class="switch" role="group" aria-label="권한 모드 전환">
+          <button data-act="mode" data-mode="admin" aria-pressed="true">관리자<span class="mode-word"> 모드</span></button>
+          <button data-act="mode" data-mode="staff" aria-pressed="false">직원<span class="mode-word"> 모드</span></button>
+        </div>
+        <div class="me-mini" id="meMini"></div>
+      </div>
+    </header>
+    <main class="content" id="view"></main>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">이 화면을 보려면 브라우저의 자바스크립트를 켜 주세요.</p></noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------------- helpers ---------------- */
+  var $ = function(s){ return document.querySelector(s); };
+  var fmt = function(n){ return (Math.round(Number(n)||0)).toLocaleString('ko-KR'); };
+  var won = function(n){ return fmt(n) + '원'; };
+  var esc = function(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(m){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m];
+    });
+  };
+  var digits = function(s){ return String(s == null ? '' : s).replace(/\D/g,''); };
+  var normCo = function(s){ return String(s == null ? '' : s).replace(/\s|\(주\)|㈜|주식회사/g,'').toLowerCase(); };
+  var numVal = function(v){ var d = digits(v); return d ? parseInt(d,10) : 0; };
+  var rateTxt = function(r){ return String(Math.round((Number(r)||0)*10)/10); };
+
+  var SVG = {
+    grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"/></svg>',
+    users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.6 19.4c.5-3.1 2.8-4.9 5.4-4.9s4.9 1.8 5.4 4.9"/><circle cx="17" cy="9.3" r="2.3"/><path d="M16.4 14.6c2.3.2 3.8 1.7 4.2 4.3"/></svg>',
+    wallet:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18"/><circle cx="16.6" cy="14.8" r="1.2" fill="currentColor" stroke="none"/></svg>',
+    gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg>',
+    search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.4"/><path d="m16 16 4.2 4.2"/></svg>',
+    plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>',
+    check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.4 4.3L19 7"/></svg>',
+    bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10.2 20a2 2 0 0 0 3.6 0"/></svg>',
+    warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 4 2.9 20h18.2L12 4Z"/><path d="M12 10v4.4"/><circle cx="12" cy="17.4" r=".9" fill="currentColor" stroke="none"/></svg>',
+    info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".9" fill="currentColor" stroke="none"/></svg>',
+    won:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3.5 6 7 18l5-8.5L17 18l3.5-12"/><path d="M5 13h14"/></svg>',
+    chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+    cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>'
+  };
+
+  /* ---------------- state ---------------- */
+  var STAFF_ID = 'e2';
+
+  var state = {
+    role: 'admin',
+    view: 'dashboard',
+    q: '',
+    status: 'all',
+    owner: 'all',
+    seq: 100,
+    inqIdx: 0,
+    settings: { cardFee: 3.3, vat: 10, notify: true, notifyTime: '09:00', showBadge: true },
+    employees: [
+      { id:'e1', name:'이도현', role:'팀장', rate:15, color:'#3182F6' },
+      { id:'e2', name:'김서연', role:'AE', rate:12, color:'#12B76A' },
+      { id:'e3', name:'박준호', role:'AE', rate:10, color:'#7A5AF8' },
+      { id:'e4', name:'최유진', role:'AE', rate:12, color:'#F79009' }
+    ],
+    customers: [
+      { id:'c1', company:'(주)밀도에프앤비', contact:'010-1234-5678', manager:'박지훈', owner:'e2',
+        note:'브랜드 리뉴얼과 인스타그램 운영 대행. 월 8회 콘텐츠 제작, 4주차부터 릴스 3편 추가 요청.',
+        date:'2026-11-12', amount:8800000, pay:'card', status:'won', refund:0 },
+      { id:'c2', company:'라온피부과의원', contact:'02-541-2088', manager:'정하늘', owner:'e1',
+        note:'신규 지점 오픈 프로모션. 지역 커뮤니티 3곳 배너와 블로그 체험단 12명 운영.',
+        date:'2026-11-20', amount:12000000, pay:'bank', status:'won', refund:0 },
+      { id:'c3', company:'모아키즈가구', contact:'010-2277-4410', manager:'한지민', owner:'e3',
+        note:'온라인 스토어 상세페이지 20종 리뉴얼. 촬영 소스 제공, 납품은 3주 단위 분할 진행.',
+        date:'2026-11-25', amount:5500000, pay:'tax', status:'won', refund:0 },
+      { id:'c4', company:'멍고펫푸드', contact:'010-8830-1172', manager:'서지원', owner:'e2',
+        note:'신제품 간식 출시 패키지. 12월 중순 런칭 희망, 예산 400만 원선에서 항목 조정 중.',
+        date:'', amount:4000000, pay:'card', status:'talk', refund:0 },
+      { id:'c5', company:'온율세무법인', contact:'02-6959-3311', manager:'김태윤', owner:'e1',
+        note:'법인 블로그 월 8건과 뉴스레터 운영. 견적 2안 중 2안으로 진행 확정, 첫 달만 운영 후 연장 검토.',
+        date:'2026-12-01', amount:6600000, pay:'tax', status:'won', refund:0 },
+      { id:'c6', company:'셀라뷰티', contact:'010-4455-9090', manager:'오세린', owner:'e4',
+        note:'브랜드 첫 시즌 캠페인. 인플루언서 15명 섭외와 광고 소재 6종 제작 포함.',
+        date:'2026-12-02', amount:9900000, pay:'card', status:'won', refund:0 },
+      { id:'c7', company:'한그릇프랜차이즈', contact:'031-712-8890', manager:'배준영', owner:'e3',
+        note:'가맹 모집 랜딩페이지 제작. 1차 시안 피드백 이후 본사 일정 변경으로 계약 해지 요청, 절반 환불 처리.',
+        date:'2026-11-08', amount:2400000, pay:'card', status:'lost', refund:1200000 },
+      { id:'c8', company:'짐싸이사플랫폼', contact:'010-9080-3321', manager:'윤가람', owner:'e2',
+        note:'앱 출시 홍보 영상과 블로그 배포. 예산 확정 전, 대표 보고 후 이번 주 회신 예정.',
+        date:'', amount:0, pay:'bank', status:'new', refund:0 },
+      { id:'c9', company:'리틀포레스트교육', contact:'010-3312-7788', manager:'천서아', owner:'e4',
+        note:'겨울학기 모집 캠페인 제안. 학부모 커뮤니티 체험단과 유튜브 쇼츠 8편 구성, 금액 조정 중.',
+        date:'', amount:7700000, pay:'card', status:'talk', refund:0 },
+      { id:'c10', company:'더파크호텔', contact:'02-310-7700', manager:'강민석', owner:'e1',
+        note:'연말 패키지 프로모션. 예약 전환 광고와 리뷰 관리 위탁, 3개월 단위 계약으로 진행.',
+        date:'2026-12-05', amount:15000000, pay:'tax', status:'won', refund:0 }
+    ],
+    schedule: [
+      { time:'10:30', company:'라온피부과의원', type:'2호점 2차 캠페인 상담', owner:'e1', done:true },
+      { time:'14:00', company:'멍고펫푸드', type:'견적 조정 상담', owner:'e2', done:false },
+      { time:'16:30', company:'리틀포레스트교육', type:'겨울학기 제안 설명', owner:'e4', done:false }
+    ]
+  };
+
+  var ST = { new:'신규문의', talk:'상담중', won:'계약완료', lost:'해지·환불' };
+  var PAY = { card:'카드', bank:'계좌이체', tax:'세금계산서' };
+
+  var INQ_POOL = [
+    { company:'슬로우커피', contact:'010-5566-2043', manager:'문재영', pay:'card',
+      note:'홈페이지 상담 폼 문의 · 신규 매장 3곳 오픈 홍보, 예산 300만~400만 원, 1월 시작 희망.' },
+    { company:'바른치과의원', contact:'02-3472-5180', manager:'이수현', pay:'card',
+      note:'홈페이지 상담 폼 문의 · 임플란트 시즌 캠페인, 예산 500만 원 내외, 12월 착수 희망.' },
+    { company:'플로리스트하우스', contact:'010-7742-6619', manager:'장하린', pay:'bank',
+      note:'홈페이지 상담 폼 문의 · 클래스 예약 유입 광고 문의, 월 예산 150만 원, 2주 내 시작 희망.' },
+    { company:'대성물류', contact:'032-889-4412', manager:'권도현', pay:'tax',
+      note:'홈페이지 상담 폼 문의 · B2B 화주 모집 랜딩페이지 제작, 예산 800만 원, 일정 협의 가능.' },
+    { company:'오프화이트스튜디오', contact:'010-2214-8830', manager:'문소희', pay:'card',
+      note:'홈페이지 상담 폼 문의 · 포트폴리오 사이트 리뉴얼과 검색 노출 개선, 예산 200만~300만 원.' }
+  ];
+
+  var VIEW_META = {
+    dashboard: { title:'대시보드' },
+    customers: { title:'고객 DB & 영업 파이프라인' },
+    settlement:{ title:'직원별 실적 & 정산' },
+    settings:  { title:'관리자 설정 & 연동' }
+  };
+
+  /* ---------------- calc ---------------- */
+  function E(id){
+    return state.employees.filter(function(e){ return e.id === id; })[0] || { name:'-', role:'', rate:0, color:'#8B95A1' };
+  }
+  function isContracted(c){ return c.status === 'won' || c.status === 'lost'; }
+
+  function calcRow(c){
+    var e = E(c.owner);
+    var rate = Number(e.rate) || 0;
+    var contracted = isContracted(c);
+    var refund = 0;
+    if (contracted && c.status === 'lost') {
+      refund = Math.min(Number(c.amount)||0, Number(c.refund == null ? c.amount : c.refund)||0);
+    }
+    var realized = contracted ? (Number(c.amount)||0) - refund : 0;
+    var cardFee = (contracted && c.pay === 'card') ? Math.round(realized * state.settings.cardFee / 100) : 0;
+    var vat = contracted ? Math.round(realized * state.settings.vat / 100) : 0;
+    var net = contracted ? realized - cardFee - vat : 0;
+    var settle = contracted ? Math.round(realized * rate / 100 / 10) * 10 : 0;
+    var refundCut = refund > 0 ? Math.round(refund * rate / 100 / 10) * 10 : 0;
+    return { contracted:contracted, realized:realized, refund:refund, cardFee:cardFee, vat:vat, net:net, settle:settle, rate:rate, refundCut:refundCut };
+  }
+
+  function rowsScoped(){
+    if (state.role === 'staff') return state.customers.filter(function(c){ return c.owner === STAFF_ID; });
+    return state.customers.slice();
+  }
+
+  function rowsVisible(){
+    var rows = rowsScoped();
+    return rows.filter(function(c){
+      if (state.status !== 'all' && c.status !== state.status) return false;
+      if (state.role === 'admin' && state.owner !== 'all' && c.owner !== state.owner) return false;
+      if (state.q) {
+        var q = state.q.toLowerCase();
+        var hay = (c.company + ' ' + c.manager + ' ' + c.contact + ' ' + c.note + ' ' + E(c.owner).name).toLowerCase();
+        if (hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+  }
+
+  function totals(rows){
+    var t = { gross:0, cardFee:0, vat:0, refund:0, net:0, settle:0, contracted:0, wonCnt:0, lostCnt:0, talk:0, news:0 };
+    rows.forEach(function(c){
+      if (c.status === 'new') t.news++;
+      if (c.status === 'talk') t.talk++;
+      if (!isContracted(c)) return;
+      var r = calcRow(c);
+      t.contracted++;
+      if (c.status === 'won') t.wonCnt++; else t.lostCnt++;
+      t.gross += Number(c.amount)||0;
+      t.cardFee += r.cardFee;
+      t.vat += r.vat;
+      t.refund += r.refund;
+      t.net += r.net;
+      t.settle += r.settle;
+    });
+    return t;
+  }
+
+  function empStats(id, rows){
+    var mine = rows.filter(function(c){ return c.owner === id && isContracted(c); });
+    var out = { cnt:mine.length, wonCnt:0, lostCnt:0, revenue:0, refund:0, settle:0, net:0 };
+    mine.forEach(function(c){
+      var r = calcRow(c);
+      out.revenue += Number(c.amount)||0;
+      out.refund += r.refund;
+      out.settle += r.settle;
+      out.net += r.net;
+      if (c.status === 'won') out.wonCnt++; else out.lostCnt++;
+    });
+    return out;
+  }
+
+  function empsShown(){
+    return state.role === 'staff'
+      ? state.employees.filter(function(e){ return e.id === STAFF_ID; })
+      : state.employees;
+  }
+
+  function scheduleFor(){
+    return state.role === 'staff'
+      ? state.schedule.filter(function(s){ return s.owner === STAFF_ID; })
+      : state.schedule;
+  }
+
+  function todayLabel(){
+    var d = new Date();
+    var w = ['일','월','화','수','목','금','토'];
+    return d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일 ' + w[d.getDay()] + '요일';
+  }
+  function clockText(){
+    var d = new Date();
+    return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }
+
+  /* ---------------- chrome ---------------- */
+  var toastTimer = null;
+  function toast(msg){
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('on'); }, 3000);
+  }
+
+  function navHTML(){
+    var sch = scheduleFor().length;
+    var items;
+    if (state.role === 'admin') {
+      items = [
+        { id:'dashboard', label:'대시보드', icon:'grid', badge:(state.settings.notify && state.settings.showBadge) ? sch : 0 },
+        { id:'customers', label:'고객 DB & 영업 파이프라인', icon:'users' },
+        { id:'settlement', label:'직원별 실적 & 정산', icon:'wallet' },
+        { id:'settings', label:'관리자 설정 & 연동', icon:'gear' }
+      ];
+    } else {
+      items = [
+        { id:'dashboard', label:'대시보드', icon:'grid', badge:(state.settings.notify && state.settings.showBadge) ? sch : 0 },
+        { id:'customers', label:'내 고객', icon:'users' },
+        { id:'settlement', label:'내 실적', icon:'wallet' },
+        { id:'settings', label:'관리자 설정 & 연동', icon:'gear', locked:true }
+      ];
+    }
+    return items.map(function(it){
+      var cls = 'nav-i' + (state.view === it.id ? ' on' : '') + (it.locked ? ' locked' : '');
+      return '<button class="' + cls + '" data-act="nav" data-view="' + it.id + '" title="' + esc(it.label) + '">' +
+        '<i class="ni">' + SVG[it.icon] + '</i><span>' + esc(it.label) + '</span>' +
+        (it.badge ? '<b class="nb">' + it.badge + '</b>' : '') +
+        (it.locked ? '<i class="lock">' + SVG.lock + '</i>' : '') +
+      '</button>';
+    }).join('');
+  }
+
+  function person(){
+    if (state.role === 'staff') {
+      var e = E(STAFF_ID);
+      return { name:e.name, role:'담당 직원 · 수수료율 ' + rateTxt(e.rate) + '%', initial:e.name.charAt(0), color:e.color };
+    }
+    return { name:'한지원', role:'관리자 · 전체 열람', initial:'한', color:'#3182F6' };
+  }
+
+  function renderChrome(){
+    $('#nav').innerHTML = navHTML();
+
+    var p = person();
+    $('#sideMe').innerHTML = '<i class="av" style="--c:' + p.color + '">' + esc(p.initial) + '</i>' +
+      '<div><b>' + esc(p.name) + '</b><span>' + esc(p.role) + '</span></div>';
+    $('#meMini').innerHTML = '<i class="av sm" style="--c:' + p.color + '">' + esc(p.initial) + '</i>' +
+      '<div class="who-txt"><b>' + esc(p.name) + '</b><span>' + esc(state.role === 'staff' ? '직원 모드' : '관리자 모드') + '</span></div>';
+
+    $('#crumb').textContent = VIEW_META[state.view] ? VIEW_META[state.view].title : '대시보드';
+    $('#syncTime').textContent = '최근 동기화 ' + clockText();
+
+    var sw = document.querySelectorAll('.switch button');
+    for (var i=0;i<sw.length;i++){
+      sw[i].setAttribute('aria-pressed', String(sw[i].dataset.mode === state.role));
+    }
+
+    var news = rowsScoped().filter(function(c){ return c.status === 'new'; }).length;
+    var dot = $('#bellDot');
+    if (news > 0) { dot.hidden = false; dot.textContent = String(news); }
+    else { dot.hidden = true; }
+  }
+
+  function render(){
+    closePopover();
+    if (state.view === 'settings' && state.role === 'staff') state.view = 'dashboard';
+    renderChrome();
+    if (state.view === 'dashboard') renderDashboard();
+    else if (state.view === 'customers') renderCustomers();
+    else if (state.view === 'settlement') renderSettlement();
+    else renderSettings();
+  }
+
+  /* ---------------- dashboard ---------------- */
+  function renderDashboard(){
+    var rows = rowsScoped();
+    var t = totals(rows);
+    var sch = scheduleFor();
+    var meta = state.role === 'staff' ? (E(STAFF_ID).name + ' 님 담당 기준') : '전체 4명 · 계약과 정산을 한 화면에서';
+    var neg = function(n){ return n ? '-' + fmt(n) : '0'; };
+
+    var bars = empsShown().map(function(e){
+      var s = empStats(e.id, rows);
+      return { e:e, s:s };
+    });
+    var maxRev = 1;
+    bars.forEach(function(b){ if (b.s.revenue > maxRev) maxRev = b.s.revenue; });
+
+    var barsHTML = bars.map(function(b){
+      var w = b.s.revenue ? Math.max(4, Math.round(b.s.revenue / maxRev * 100)) : 1;
+      var revenueLabel = b.s.revenue ? won(b.s.revenue) : '계약 전';
+      return '<div class="bar-row">' +
+        '<div class="bar-name"><i class="av sm" style="--c:' + b.e.color + '">' + esc(b.e.name.charAt(0)) + '</i>' +
+          esc(b.e.name) + ' <em>' + esc(b.e.role) + '</em></div>' +
+        '<div class="bar-track"><i style="width:' + w + '%;background:' + b.e.color + '"></i></div>' +
+        '<div class="bar-val">' + revenueLabel + '<small>정산 ' + (b.s.settle ? fmt(b.s.settle) + '원' : '—') + '</small></div>' +
+      '</div>';
+    }).join('');
+
+    var timeline = sch.map(function(s){
+      return '<li class="' + (s.done ? 'done' : '') + '">' +
+        '<span class="t">' + esc(s.time) + '</span>' +
+        '<div><b>' + esc(s.company) + '</b><p>' + esc(s.type) + ' · ' + esc(E(s.owner).name) + '</p></div>' +
+        '<span class="check">' + (s.done ? '✓' : '') + '</span>' +
+      '</li>';
+    }).join('') || '<li><div><p style="margin:4px 0">오늘 예정된 상담이 없습니다.</p></div></li>';
+
+    var stages = [
+      { key:'new', label:'신규문의', color:'#3182F6' },
+      { key:'talk', label:'상담중', color:'#F79009' },
+      { key:'won', label:'계약완료', color:'#12B76A' },
+      { key:'lost', label:'해지·환불', color:'#F04452' }
+    ];
+    var stageData = stages.map(function(st){
+      var list = rows.filter(function(c){ return c.status === st.key; });
+      var sum = list.reduce(function(a,c){ return a + (Number(c.amount)||0); }, 0);
+      return { st:st, cnt:list.length, sum:sum };
+    });
+    var totalRows = rows.length || 1;
+
+    var pipeHTML = stageData.map(function(sd){
+      var w = sd.cnt ? Math.max(4, Math.round(sd.cnt / totalRows * 100)) : 0;
+      var amount = sd.cnt === 0 ? '—' : (sd.st.key === 'new' ? '예산 미정' : won(sd.sum) + (sd.st.key === 'talk' ? ' 예상' : ''));
+      return '<div class="pipe-row">' +
+        '<span class="pipe-nm">' + sd.st.label + '</span>' +
+        '<div class="pipe-track"><i style="width:' + w + '%;background:' + sd.st.color + '"></i></div>' +
+        '<span class="pipe-cnt">' + sd.cnt + '건</span>' +
+        '<span class="pipe-amt">' + amount + '</span>' +
+      '</div>';
+    }).join('');
+
+    var avgRate = state.employees.reduce(function(a,e){ return a + Number(e.rate); }, 0) / state.employees.length;
+
+    $('#view').innerHTML =
+      '<div class="page">' +
+      '<div class="page-head">' +
+        '<div><h1>대시보드</h1><p class="sub">' + todayLabel() + ' · ' + esc(meta) + '</p></div>' +
+        '<div class="head-btns">' +
+          '<button class="btn" data-act="test-inflow">' + SVG.bell + ' 홈페이지 문의 테스트 유입</button>' +
+          '<button class="btn primary" data-act="new-cust">' + SVG.plus + ' 신규 고객 등록</button>' +
+        '</div>' +
+      '</div>' +
+
+      '<div class="kpi-grid">' +
+        '<div class="kpi"><div class="kpi-head"><span>총 계약금액</span><i class="kpi-ic blue">' + SVG.won + '</i></div>' +
+          '<div class="kpi-val">' + fmt(t.gross) + '<span>원</span></div>' +
+          '<div class="kpi-sub">계약 <b>' + t.contracted + '건</b> · 리드 <b>' + (t.news + t.talk) + '건</b></div></div>' +
+        '<div class="kpi"><div class="kpi-head"><span>실수익</span><i class="kpi-ic green">' + SVG.chart + '</i></div>' +
+          '<div class="kpi-val">' + fmt(t.net) + '<span>원</span></div>' +
+          '<div class="mini-list">' +
+            '<span>카드 수수료<b>' + neg(t.cardFee) + '</b></span>' +
+            '<span>부가세<b>' + neg(t.vat) + '</b></span>' +
+            '<span>환불<b>' + neg(t.refund) + '</b></span>' +
+          '</div></div>' +
+        '<div class="kpi"><div class="kpi-head"><span>정산 예정</span><i class="kpi-ic purple">' + SVG.wallet + '</i></div>' +
+          '<div class="kpi-val">' + fmt(t.settle) + '<span>원</span></div>' +
+          '<div class="kpi-sub">' + (state.role === 'staff'
+            ? '내 수수료율 <b>' + rateTxt(E(STAFF_ID).rate) + '%</b>'
+            : '직원 <b>4명</b> · 평균 수수료 <b>' + Math.round(avgRate*10)/10 + '%</b>') + '</div></div>' +
+        '<div class="kpi"><div class="kpi-head"><span>오늘의 상담</span><i class="kpi-ic amber">' + SVG.cal + '</i></div>' +
+          '<div class="kpi-val">' + (state.settings.notify ? sch.length : 0) + '<span>건</span></div>' +
+          '<div class="kpi-sub">' + (state.settings.notify ? (sch.length ? '알림 ' + esc(state.settings.notifyTime) + ' · 완료 ' + sch.filter(function(s){return s.done;}).length + '건' : '오늘 예정된 상담 없음') : '알림이 꺼져 있습니다') + '</div></div>' +
+      '</div>' +
+
+      '<div class="grid-2">' +
+        '<section class="card">' +
+          '<div class="card-head"><h2>' + (state.role === 'staff' ? '내 실적' : '직원별 실적') + '</h2><span class="hint">계약 매출 기준 · <b>' + empsShown().length + '명</b></span></div>' +
+          '<div class="bars">' + barsHTML + '</div>' +
+        '</section>' +
+        '<section class="card">' +
+          '<div class="card-head"><h2>오늘의 상담 일정' + (state.settings.notify ? '<span class="badge">' + sch.length + '</span>' : '') + '</h2>' +
+            (state.role === 'admin' ? '<button class="link" data-act="nav" data-view="settings">알림 설정</button>' : '') + '</div>' +
+          '<ul class="timeline">' + timeline + '</ul>' +
+          '<div class="notify-note' + (state.settings.notify ? '' : ' off') + '">' + SVG.bell +
+            (state.settings.notify ? '상담 알림 ' + esc(state.settings.notifyTime) + ' · 대시보드 배지 표시 중' : '상담 알림이 꺼져 있어 배지가 표시되지 않습니다') +
+          '</div>' +
+        '</section>' +
+      '</div>' +
+
+      '<section class="card">' +
+        '<div class="card-head"><h2>영업 파이프라인</h2><span class="hint">상태별 건수와 금액</span></div>' +
+        '<div class="pipe">' + pipeHTML + '</div>' +
+        '<p class="pipe-foot">해지·환불로 전환된 계약은 환불액을 뺀 금액으로 실수익과 정산금액이 자동으로 다시 계산됩니다.</p>' +
+      '</section>' +
+      '</div>';
+  }
+
+  /* ---------------- customers ---------------- */
+  function statusChipCounts(){
+    var rows = rowsScoped();
+    var out = { all: rows.length, 'new':0, talk:0, won:0, lost:0 };
+    rows.forEach(function(c){ if (out[c.status] != null) out[c.status]++; });
+    return out;
+  }
+
+  function renderCustomers(){
+    var cnt = statusChipCounts();
+    var chips = [
+      ['all','전체'], ['new','신규문의'], ['talk','상담중'], ['won','계약완료'], ['lost','해지·환불']
+    ].map(function(pair){
+      return '<button class="chip' + (state.status === pair[0] ? ' on' : '') + '" data-act="status" data-status="' + pair[0] + '">' +
+        pair[1] + '<b>' + cnt[pair[0]] + '</b></button>';
+    }).join('');
+
+    var ownerSel = '';
+    if (state.role === 'admin') {
+      ownerSel = '<select class="tool-select" id="f-owner" aria-label="담당 직원 필터">' +
+        '<option value="all">담당 직원 전체</option>' +
+        state.employees.map(function(e){ return '<option value="' + e.id + '"' + (state.owner === e.id ? ' selected' : '') + '>' + esc(e.name) + '</option>'; }).join('') +
+      '</select>';
+    }
+
+    $('#view').innerHTML =
+      '<div class="page">' +
+      '<div class="page-head">' +
+        '<div><h1>고객 DB & 영업 파이프라인</h1><p class="sub">' +
+          (state.role === 'staff' ? E(STAFF_ID).name + ' 님 담당 고객만 표시됩니다.' : '상담부터 계약·정산까지 한 줄로 관리합니다.') +
+        '</p></div>' +
+        '<div class="head-btns">' +
+          '<button class="btn" data-act="csv">' + SVG.chart + ' 엑셀(CSV) 다운로드</button>' +
+          '<button class="btn" data-act="test-inflow">' + SVG.bell + ' 홈페이지 문의 테스트 유입</button>' +
+          '<button class="btn primary" data-act="new-cust">' + SVG.plus + ' 신규 고객 등록</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card toolbar">' +
+        '<div class="search">' + SVG.search + '<input id="q" type="search" placeholder="업체명, 담당자, 연락처, 상담 내용 검색" value="' + esc(state.q) + '" autocomplete="off"></div>' +
+        '<div class="chips">' + chips + '</div>' +
+        ownerSel +
+      '</div>' +
+      '<p class="count-line" id="countLine"></p>' +
+      '<div id="custList"></div>' +
+      '</div>';
+
+    renderCustList();
+  }
+
+  function renderCustList(){
+    var host = $('#custList');
+    if (!host) return;
+    var rows = rowsVisible();
+    var all = rowsScoped();
+    var line = '<b>' + rows.length + '건</b> 표시 중 · 전체 ' + all.length + '건';
+
+    var body = rows.map(function(c){
+      var r = calcRow(c);
+      var amountCell = c.amount ? fmt(c.amount) + '원' + (isContracted(c) ? '' : '<span class="est">예상</span>') : '<span class="muted">미정</span>';
+      var settleCell = r.contracted ? '<span class="strong">' + fmt(r.settle) + '원</span>' : '<span class="muted">—</span>';
+      return '<tr data-act="detail" data-id="' + c.id + '"' + (state.highlightId === c.id ? ' class="flash"' : '') + '>' +
+        '<td><div class="co">' + esc(c.company) + '</div><div class="co-sub">' + esc(c.manager) + '</div></td>' +
+        '<td class="num">' + esc(c.contact) + '</td>' +
+        '<td class="note">' + esc(c.note) + '</td>' +
+        '<td><span class="who"><i class="av sm" style="--c:' + E(c.owner).color + '">' + esc(E(c.owner).name.charAt(0)) + '</i>' + esc(E(c.owner).name) + '</span></td>' +
+        '<td><span class="pay">' + PAY[c.pay] + '</span></td>' +
+        '<td class="num">' + (c.date || '<span class="muted">미정</span>') + '</td>' +
+        '<td class="num">' + amountCell + '</td>' +
+        '<td><span class="st ' + c.status + '">' + ST[c.status] + '</span></td>' +
+        '<td class="num">' + settleCell + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var cards = rows.map(function(c){
+      var r = calcRow(c);
+      var amount = c.amount ? won(c.amount) : '미정';
+      var settle = r.contracted ? won(r.settle) : '—';
+      return '<div class="m-card' + (state.highlightId === c.id ? ' flash' : '') + '" data-act="detail" data-id="' + c.id + '">' +
+        '<div class="m-top"><div><b>' + esc(c.company) + '</b><span>' + esc(c.manager) + ' · ' + esc(c.contact) + '</span></div>' +
+          '<span class="st ' + c.status + '">' + ST[c.status] + '</span></div>' +
+        '<p class="m-note">' + esc(c.note) + '</p>' +
+        '<div class="m-grid">' +
+          '<div><span>담당 직원</span><b>' + esc(E(c.owner).name) + '</b></div>' +
+          '<div><span>결제 방식</span><b>' + PAY[c.pay] + '</b></div>' +
+          '<div><span>계약일</span><b>' + (c.date || '미정') + '</b></div>' +
+          '<div><span>계약금액</span><b>' + amount + '</b></div>' +
+          '<div><span>정산금액</span><b>' + settle + '</b></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+
+    var empty = '<div class="empty"><div class="em">🔍</div>조건에 맞는 고객이 없습니다.<br>검색어나 상태 필터를 바꿔 보세요.' +
+      '<div><button class="btn" data-act="reset-filter">필터 초기화</button></div></div>';
+
+    host.innerHTML =
+      '<p class="count-line">' + line + '</p>' +
+      '<div class="card table-card cust-table"><div class="table-wrap"><table>' +
+        '<thead><tr>' +
+          '<th>업체명 · 담당자</th><th>연락처</th><th>상담 내용</th><th>담당 직원</th><th>결제</th><th>계약일</th>' +
+          '<th class="r">계약금액</th><th>영업 상태</th><th class="r">정산금액</th>' +
+        '</tr></thead>' +
+        '<tbody>' + (rows.length ? body : '<tr><td colspan="9">' + empty + '</td></tr>') + '</tbody>' +
+      '</table></div></div>' +
+      '<div class="m-cards">' + (rows.length ? cards : empty) + '</div>';
+
+    if (state.highlightId) {
+      var id = state.highlightId;
+      state.highlightId = null;
+      setTimeout(function(){
+        var els = document.querySelectorAll('[data-id="' + id + '"]');
+        for (var i=0;i<els.length;i++) els[i].classList.remove('flash');
+      }, 2600);
+    }
+  }
+
+  /* ---------------- settlement ---------------- */
+  function renderSettlement(){
+    var rows = rowsScoped();
+    var t = totals(rows);
+    var margin = t.net - t.settle;
+    var list = empsShown();
+    var admin = state.role === 'admin';
+
+    var cards = list.map(function(e){
+      var s = empStats(e.id, rows);
+      var rateControl = admin
+        ? '<span class="rate-chip">수수료율 ' + rateTxt(e.rate) + '%</span>'
+        : '<span class="rate-chip">내 수수료율 ' + rateTxt(e.rate) + '%</span>';
+      return '<div class="emp-card">' +
+        '<div class="emp-top"><i class="av" style="--c:' + e.color + '">' + esc(e.name.charAt(0)) + '</i>' +
+          '<div><b>' + esc(e.name) + '</b><span>' + esc(e.role) + '</span></div>' + rateControl + '</div>' +
+        '<div class="emp-rows">' +
+          '<div><span>계약 건수</span><b>' + s.cnt + '건' + (s.lostCnt ? ' (해지 ' + s.lostCnt + ')' : '') + '</b></div>' +
+          '<div><span>총 매출</span><b>' + (s.revenue ? won(s.revenue) : '—') + '</b></div>' +
+          '<div><span>환불 차감</span><b>' + (s.refund ? '-' + won(s.refund) : '—') + '</b></div>' +
+          '<div><span>실수익 기여</span><b>' + (s.net ? won(s.net) : '—') + '</b></div>' +
+        '</div>' +
+        '<div class="emp-settle"><span>정산금액</span><b>' + (s.settle ? won(s.settle) : '0원') + '</b></div>' +
+      '</div>';
+    }).join('');
+
+    var body = list.map(function(e){
+      var s = empStats(e.id, rows);
+      var rateCell = admin
+        ? '<div class="rate-in"><input id="rate-' + e.id + '" data-act="rate" data-emp="' + e.id + '" type="number" min="0" max="50" step="0.5" value="' + rateTxt(e.rate) + '" aria-label="' + esc(e.name) + ' 수수료율"><i>%</i></div>'
+        : '<span>' + rateTxt(e.rate) + '%</span>';
+      return '<tr>' +
+        '<td><span class="who"><i class="av sm" style="--c:' + e.color + '">' + esc(e.name.charAt(0)) + '</i>' + esc(e.name) + '</span></td>' +
+        '<td>' + esc(e.role) + '</td>' +
+        '<td class="num">' + s.cnt + '건</td>' +
+        '<td class="num">' + (s.revenue ? won(s.revenue) : '—') + '</td>' +
+        '<td class="num">' + (s.refund ? '-' + won(s.refund) : '—') + '</td>' +
+        '<td>' + rateCell + '</td>' +
+        '<td class="num strong">' + won(s.settle) + '</td>' +
+        '<td class="num">' + (s.net ? won(s.net) : '—') + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var foot = admin ? (
+      '<tfoot><tr style="background:#F9FAFB">' +
+        '<td colspan="2"><b>합계</b></td>' +
+        '<td class="num"><b>' + t.contracted + '건</b></td>' +
+        '<td class="num"><b>' + won(t.gross) + '</b></td>' +
+        '<td class="num"><b>' + (t.refund ? '-' + won(t.refund) : '—') + '</b></td>' +
+        '<td></td>' +
+        '<td class="num"><b>' + won(t.settle) + '</b></td>' +
+        '<td class="num"><b>' + won(t.net) + '</b></td>' +
+      '</tr></tfoot>'
+    ) : '';
+
+    $('#view').innerHTML =
+      '<div class="page">' +
+      '<div class="page-head">' +
+        '<div><h1>직원별 실적 & 정산</h1><p class="sub">' + todayLabel().replace(/요일$/, '') + ' 기준 · ' +
+          (admin ? '수수료율을 바꾸면 정산금액이 바로 다시 계산됩니다.' : '수수료율은 관리자만 변경할 수 있습니다.') + '</p></div>' +
+        '<div class="head-btns">' +
+          '<button class="btn" data-act="csv">' + SVG.chart + ' 엑셀(CSV) 다운로드</button>' +
+          (admin ? '<button class="btn" data-act="nav" data-view="settings">' + SVG.gear + ' 수수료율 설정</button>' : '') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="kpi-grid">' +
+        '<div class="kpi"><div class="kpi-head"><span>정산 총액</span><i class="kpi-ic purple">' + SVG.wallet + '</i></div>' +
+          '<div class="kpi-val">' + fmt(t.settle) + '<span>원</span></div><div class="kpi-sub">' + t.contracted + '건 기준 · 환불 반영 완료</div></div>' +
+        '<div class="kpi"><div class="kpi-head"><span>회사 귀속</span><i class="kpi-ic green">' + SVG.chart + '</i></div>' +
+          '<div class="kpi-val">' + fmt(margin) + '<span>원</span></div><div class="kpi-sub">실수익에서 정산금액을 뺀 금액</div></div>' +
+        '<div class="kpi"><div class="kpi-head"><span>환불 차감</span><i class="kpi-ic amber">' + SVG.won + '</i></div>' +
+          '<div class="kpi-val">' + fmt(t.refund) + '<span>원</span></div><div class="kpi-sub">해지·환불 ' + t.lostCnt + '건 · 정산도 함께 차감</div></div>' +
+      '</div>' +
+
+      '<div class="emp-grid' + (list.length === 1 ? ' one' : '') + '">' + cards + '</div>' +
+
+      '<div class="card table-card"><div class="table-wrap"><table>' +
+        '<thead><tr><th>직원</th><th>직급</th><th class="r">계약 건수</th><th class="r">총 매출</th><th class="r">환불 차감</th><th>수수료율</th><th class="r">정산금액</th><th class="r">실수익 기여</th></tr></thead>' +
+        '<tbody>' + body + '</tbody>' + foot +
+      '</table></div></div>' +
+      '<p class="foot-note">' + SVG.info + (admin
+        ? '수수료율 칸을 수정하면 정산금액과 회사 귀속 금액이 실시간으로 다시 계산됩니다.'
+        : '직원 모드에서는 본인 정산 내역만 확인할 수 있습니다.') + '</p>' +
+      '</div>';
+  }
+
+  /* ---------------- settings ---------------- */
+  function renderSettings(){
+    var empRows = state.employees.map(function(e){
+      var s = empStats(e.id, state.customers);
+      return '<tr>' +
+        '<td><span class="who"><i class="av sm" style="--c:' + e.color + '">' + esc(e.name.charAt(0)) + '</i>' + esc(e.name) + '</span></td>' +
+        '<td>' + esc(e.role) + '</td>' +
+        '<td><div class="rate-in"><input id="s-rate-' + e.id + '" data-act="rate" data-emp="' + e.id + '" type="number" min="0" max="50" step="0.5" value="' + rateTxt(e.rate) + '" aria-label="' + esc(e.name) + ' 수수료율"><i>%</i></div></td>' +
+        '<td class="num">' + won(s.settle) + '</td>' +
+      '</tr>';
+    }).join('');
+
+    var notifyOn = state.settings.notify;
+    var badgeOn = state.settings.showBadge;
+
+    $('#view').innerHTML =
+      '<div class="page">' +
+      '<div class="page-head">' +
+        '<div><h1>관리자 설정 & 연동</h1><p class="sub">수수료율, 결제 기준, 홈페이지 문의 연동, 상담 알림을 관리합니다.</p></div>' +
+        '<div class="head-btns"><button class="btn" data-act="test-inflow">' + SVG.bell + ' 연동 테스트 (문의 1건 유입)</button></div>' +
+      '</div>' +
+
+      '<div class="settings-grid">' +
+        '<section class="card card-pad">' +
+          '<h2 class="sec-title">' + SVG.wallet + ' 정산·결제 기준</h2>' +
+          '<p class="sec-sub">변경한 값은 저장 즉시 전체 계약의 실수익과 정산금액에 반영됩니다.</p>' +
+          '<div class="form-grid">' +
+            '<label class="field"><span>카드 수수료율</span><div class="suffix-in"><input id="cardFee" data-act="setting-rate" type="number" min="0" max="10" step="0.1" value="' + state.settings.cardFee + '"><i>%</i></div></label>' +
+            '<label class="field"><span>부가세율</span><div class="suffix-in"><input id="vat" data-act="setting-rate" type="number" min="0" max="30" step="1" value="' + state.settings.vat + '"><i>%</i></div></label>' +
+          '</div>' +
+          '<p class="help">카드 결제 건은 카드 수수료율만큼 차감되고, 모든 계약 건에 부가세율이 적용됩니다. 해지·환불 건은 환불액을 뺀 금액을 기준으로 다시 계산됩니다.</p>' +
+        '</section>' +
+
+        '<section class="card card-pad">' +
+          '<h2 class="sec-title">' + SVG.bell + ' 상담 일정 알림</h2>' +
+          '<p class="sec-sub">오늘 상담이 있으면 대시보드와 사이드바에 배지로 알려 줍니다.</p>' +
+          '<div class="row-line"><div><b>상담 알림 받기</b><p>오늘 일정이 있을 때 배지와 알림 패널을 표시합니다.</p></div>' +
+            '<button class="toggle' + (notifyOn ? ' on' : '') + '" data-act="toggle" data-key="notify" aria-pressed="' + notifyOn + '" aria-label="상담 알림 받기"><i></i></button></div>' +
+          '<div class="row-line"><div><b>사이드바 배지 표시</b><p>대시보드 메뉴 옆에 오늘 상담 건수를 표시합니다.</p></div>' +
+            '<button class="toggle' + (badgeOn ? ' on' : '') + '" data-act="toggle" data-key="showBadge" aria-pressed="' + badgeOn + '" aria-label="사이드바 배지 표시"><i></i></button></div>' +
+          '<label class="field" style="margin-top:14px"><span>알림 시각</span>' +
+            '<select id="notifyTime" data-act="notify-time">' +
+              ['08:00','09:00','10:00','13:00','17:00'].map(function(tm){ return '<option value="' + tm + '"' + (state.settings.notifyTime === tm ? ' selected' : '') + '>' + tm + '</option>'; }).join('') +
+            '</select></label>' +
+        '</section>' +
+
+        '<section class="card card-pad span2">' +
+          '<h2 class="sec-title">' + SVG.users + ' 직원별 수수료율 설정</h2>' +
+          '<p class="sec-sub">직원마다 다른 수수료율을 적용합니다. 입력한 비율로 정산금액이 바로 다시 계산됩니다.</p>' +
+          '<div class="table-wrap settings-emp-table"><table style="min-width:560px">' +
+            '<thead><tr><th>직원</th><th>직급</th><th>수수료율</th><th class="r">이번 달 정산금액</th></tr></thead>' +
+            '<tbody>' + empRows + '</tbody>' +
+          '</table></div>' +
+        '</section>' +
+
+        '<section class="card card-pad span2">' +
+          '<h2 class="sec-title">' + SVG.gear + ' 홈페이지 문의 연동 (Webhook API)</h2>' +
+          '<p class="sec-sub">홈페이지 상담 폼에서 접수된 문의를 고객 DB에 신규문의로 바로 등록합니다. 아래 주소로 POST 요청을 보내면 됩니다.</p>' +
+          '<div class="codebox"><div class="code-head"><span class="tag">POST</span><code>https://crm.wavemarketing.kr/api/webhooks/inquiry</code>' +
+            '<button class="copy" data-act="copy" data-key="endpoint">복사</button></div></div>' +
+          '<div class="codebox"><div class="code-head"><span class="tag">HEADER</span><code>Content-Type: application/json · X-Webhook-Key: wh_live_YOUR_KEY</code>' +
+            '<button class="copy" data-act="copy" data-key="headers">복사</button></div></div>' +
+          '<div class="codebox">' +
+            '<div class="code-head"><span class="tag">JSON</span><code>요청 본문 예시</code><button class="copy" data-act="copy" data-key="payload">복사</button></div>' +
+            '<pre>' + esc(COPY.payload) + '</pre>' +
+          '</div>' +
+          '<p class="help">· 문의가 들어오면 연락처·업체명을 기존 고객과 대조해 중복이면 표시합니다.<br>· 기존 엑셀 고객 데이터도 업체명·연락처 기준으로 중복을 걸러 일괄 등록할 수 있습니다.<br>· 연동 테스트는 위쪽의 <b>연동 테스트</b> 버튼으로 바로 확인할 수 있습니다.</p>' +
+        '</section>' +
+      '</div>' +
+      '</div>';
+
+    window.__crmCopy = COPY;
+  }
+
+  /* ---------------- copy texts ---------------- */
+  var WEBHOOK_BASE = 'https://crm.wavemarketing.kr/api/webhooks/inquiry';
+  var PAYLOAD_OBJ = {
+    company: '슬로우커피',
+    contact: '010-5566-2043',
+    manager: '문재영',
+    message: '신규 매장 3곳 오픈 홍보 문의',
+    budget: 3500000,
+    source: 'homepage',
+    received_at: '2026-12-11T14:22:10+09:00'
+  };
+  var COPY = {
+    endpoint: WEBHOOK_BASE,
+    headers: 'Content-Type: application/json\nX-Webhook-Key: wh_live_YOUR_KEY',
+    payload: JSON.stringify(PAYLOAD_OBJ, null, 2)
+  };
+
+  /* ---------------- modal ---------------- */
+  function mountModal(html){
+    $('#modalRoot').innerHTML = html;
+    document.body.classList.add('locked');
+  }
+  function closeModal(){
+    $('#modalRoot').innerHTML = '';
+    document.body.classList.remove('locked');
+  }
+
+  function openNew(){
+    var ownerField = '';
+    if (state.role === 'admin') {
+      ownerField = '<label class="field"><span>담당 직원</span><select id="n-owner">' +
+        state.employees.map(function(e){ return '<option value="' + e.id + '"' + (e.id === STAFF_ID ? ' selected' : '') + '>' + esc(e.name) + ' (' + esc(e.role) + ')</option>'; }).join('') +
+        '</select></label>';
+    } else {
+      ownerField = '<label class="field"><span>담당 직원</span><input value="' + esc(E(STAFF_ID).name) + '" disabled></label>';
+    }
+
+    mountModal(
+      '<div class="modal center" role="dialog" aria-modal="true" aria-label="신규 고객 등록">' +
+        '<div class="backdrop" data-act="close-modal"></div>' +
+        '<div class="modal-card">' +
+          '<div class="drawer-head">' +
+            '<div><h2 style="margin-top:0">신규 고객 등록</h2><p>연락처와 업체명은 입력하는 즉시 중복을 확인합니다.</p></div>' +
+            '<button class="icon-btn" data-act="close-modal" aria-label="닫기">' + SVG.close + '</button>' +
+          '</div>' +
+          '<div class="drawer-body">' +
+            '<div class="form-grid">' +
+              '<label class="field"><span>업체명 *</span><input id="n-company" autocomplete="off" placeholder="예: 슬로우커피"></label>' +
+              '<label class="field"><span>연락처 *</span><input id="n-contact" autocomplete="off" inputmode="tel" placeholder="010-1234-5678"></label>' +
+            '</div>' +
+            '<div class="dup" id="dupBox" hidden></div>' +
+            '<div class="form-grid">' +
+              '<label class="field"><span>담당자 *</span><input id="n-manager" autocomplete="off" placeholder="고객사 담당자 이름"></label>' +
+              ownerField +
+            '</div>' +
+            '<label class="field"><span>상담 내용</span><textarea id="n-note" placeholder="상담 배경, 요청 사항, 예산 등을 적어 주세요."></textarea></label>' +
+            '<div class="form-grid">' +
+              '<label class="field"><span>계약일</span><input id="n-date" type="date"></label>' +
+              '<label class="field"><span>계약금액 (원)</span><input id="n-amount" type="number" min="0" step="10000" placeholder="계약 전이면 비워 두세요"></label>' +
+            '</div>' +
+            '<div class="form-grid">' +
+              '<label class="field"><span>결제 방식</span><select id="n-pay"><option value="card">카드</option><option value="bank">계좌이체</option><option value="tax">세금계산서</option></select></label>' +
+              '<label class="field"><span>영업 상태</span><select id="n-status"><option value="new">신규문의</option><option value="talk">상담중</option><option value="won">계약완료</option></select></label>' +
+            '</div>' +
+          '</div>' +
+          '<div class="drawer-foot">' +
+            '<button class="btn" data-act="close-modal">취소</button>' +
+            '<button class="btn primary" id="newSubmit" data-act="submit-new">등록하기</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+    setTimeout(function(){ var f = $('#n-company'); if (f) f.focus(); }, 60);
+  }
+
+  function findDup(company, contact, exceptId){
+    var nc = normCo(company), dc = digits(contact);
+    for (var i=0;i<state.customers.length;i++) {
+      var c = state.customers[i];
+      if (exceptId && c.id === exceptId) continue;
+      if (nc && normCo(c.company) === nc) return c;
+      if (dc && dc.length >= 7 && digits(c.contact) === dc) return c;
+    }
+    return null;
+  }
+
+  function checkDup(){
+    var co = $('#n-company'), ct = $('#n-contact'), box = $('#dupBox'), submit = $('#newSubmit');
+    if (!co || !ct || !box || !submit) return;
+    var hit = findDup(co.value, ct.value, null);
+    if (hit) {
+      box.hidden = false;
+      box.innerHTML = SVG.warn + '<div><b>이미 등록된 고객입니다.</b><br>' + esc(hit.company) + ' · ' + esc(hit.contact) + ' · 담당 ' + esc(E(hit.owner).name) + ' (' + ST[hit.status] + ')' +
+        '<br>연락처나 업체명을 확인한 뒤 다시 입력해 주세요.</div>';
+      co.classList.add('invalid');
+      ct.classList.add('invalid');
+      submit.disabled = true;
+      submit.style.opacity = '.5';
+    } else {
+      box.hidden = true;
+      co.classList.remove('invalid');
+      ct.classList.remove('invalid');
+      submit.disabled = false;
+      submit.style.opacity = '';
+    }
+  }
+
+  function submitNew(){
+    var company = $('#n-company').value.trim();
+    var contact = $('#n-contact').value.trim();
+    var manager = $('#n-manager').value.trim();
+    var ownerEl = $('#n-owner');
+    var owner = ownerEl ? ownerEl.value : STAFF_ID;
+    var note = $('#n-note').value.trim();
+    var date = $('#n-date').value;
+    var amount = numVal($('#n-amount').value);
+    var pay = $('#n-pay').value;
+    var status = $('#n-status').value;
+
+    if (!company) { toast('업체명을 입력해 주세요.'); $('#n-company').focus(); return; }
+    if (digits(contact).length < 7) { toast('연락처를 정확히 입력해 주세요.'); $('#n-contact').focus(); return; }
+    if (!manager) { toast('담당자 이름을 입력해 주세요.'); $('#n-manager').focus(); return; }
+    if (findDup(company, contact, null)) {
+      checkDup();
+      toast('이미 등록된 고객입니다. 중복 확인 후 다시 시도해 주세요.');
+      return;
+    }
+
+    var c = {
+      id:'n' + (++state.seq), company:company, contact:contact, manager:manager, owner:owner,
+      note: note || '상담 내용이 아직 정리되지 않았습니다.',
+      date: date || '', amount: amount, pay: pay, status: status,
+      refund: status === 'lost' ? amount : 0
+    };
+    state.customers.unshift(c);
+    state.status = 'all'; state.q = ''; state.owner = 'all'; state.view = 'customers';
+    closeModal();
+    render();
+    toast(company + ' 고객을 등록했습니다.');
+  }
+
+  function openDetail(id){
+    var c = state.customers.filter(function(x){ return x.id === id; })[0];
+    if (!c) return;
+    var r = calcRow(c);
+    var e = E(c.owner);
+    var admin = state.role === 'admin';
+
+    var ownerField = '';
+    if (admin) {
+      ownerField = '<label class="field"><span>담당 직원</span><select id="d-owner">' +
+        state.employees.map(function(em){ return '<option value="' + em.id + '"' + (em.id === c.owner ? ' selected' : '') + '>' + esc(em.name) + ' (' + esc(em.role) + ')</option>'; }).join('') +
+        '</select></label>';
+    }
+
+    var moneyHTML = '';
+    if (r.contracted) {
+      moneyHTML =
+        '<dl class="kv">' +
+          '<div><span>계약금액</span><b>' + won(c.amount) + '</b></div>' +
+          '<div><span>환불액</span><b>' + (r.refund ? '-' + won(r.refund) : '없음') + '</b></div>' +
+          '<div><span>카드 수수료 (' + state.settings.cardFee + '%)</span><b>' + (r.cardFee ? '-' + won(r.cardFee) : '없음') + '</b></div>' +
+          '<div><span>부가세 (' + state.settings.vat + '%)</span><b>-' + won(r.vat) + '</b></div>' +
+          '<div><span>실수익</span><b style="color:#1B64DA">' + won(r.net) + '</b></div>' +
+          '<div><span>담당 수수료율</span><b>' + rateTxt(e.rate) + '%</b></div>' +
+          '<div class="wide"><span>정산금액</span><b style="font-size:15px;color:#1B64DA">' + won(r.settle) + '</b></div>' +
+        '</dl>';
+    } else {
+      moneyHTML = '<p class="help" style="margin-top:0">아직 계약 전입니다. 예상 금액 ' + (c.amount ? won(c.amount) : '미정') +
+        ' · 계약완료로 바꾸면 실수익과 정산금액이 자동으로 계산됩니다.</p>' +
+        '<dl class="kv"><div><span>예상 금액</span><b>' + (c.amount ? won(c.amount) : '미정') + '</b></div>' +
+        '<div><span>담당 수수료율</span><b>' + rateTxt(e.rate) + '%</b></div></dl>';
+    }
+
+    mountModal(
+      '<div class="modal" role="dialog" aria-modal="true" aria-label="고객 상세">' +
+        '<div class="backdrop" data-act="close-modal"></div>' +
+        '<div class="modal-card">' +
+          '<div class="drawer-head">' +
+            '<div><span class="st ' + c.status + '">' + ST[c.status] + '</span>' +
+              '<h2 style="margin-top:8px">' + esc(c.company) + '</h2>' +
+              '<p>' + esc(c.manager) + ' · ' + esc(c.contact) + '</p></div>' +
+            '<button class="icon-btn" data-act="close-modal" aria-label="닫기">' + SVG.close + '</button>' +
+          '</div>' +
+          '<div class="drawer-body">' +
+            '<div class="sec"><h3>기본 정보</h3><dl class="kv">' +
+              '<div><span>담당자</span><b>' + esc(c.manager) + '</b></div>' +
+              '<div><span>연락처</span><b>' + esc(c.contact) + '</b></div>' +
+              '<div><span>담당 직원</span><b>' + esc(e.name) + ' · ' + esc(e.role) + '</b></div>' +
+              '<div><span>결제 방식</span><b>' + PAY[c.pay] + '</b></div>' +
+              '<div><span>계약일</span><b>' + (c.date || '미정') + '</b></div>' +
+              '<div><span>등록 경로</span><b>' + (c.id.indexOf('n') === 0 ? '홈페이지 문의' : '직접 등록') + '</b></div>' +
+            '</dl></div>' +
+            '<div class="sec"><h3>상담 내용</h3><p class="note-full">' + esc(c.note) + '</p></div>' +
+            '<div class="sec"><h3>금액 계산</h3>' + moneyHTML + '</div>' +
+            '<div class="sec"><h3>상태·금액 수정</h3>' +
+              '<div class="form-grid">' +
+                '<label class="field"><span>영업 상태</span><select id="d-status">' +
+                  ['new','talk','won','lost'].map(function(k){ return '<option value="' + k + '"' + (c.status === k ? ' selected' : '') + '>' + ST[k] + '</option>'; }).join('') +
+                '</select></label>' +
+                '<label class="field"><span>결제 방식</span><select id="d-pay">' +
+                  ['card','bank','tax'].map(function(k){ return '<option value="' + k + '"' + (c.pay === k ? ' selected' : '') + '>' + PAY[k] + '</option>'; }).join('') +
+                '</select></label>' +
+                '<label class="field"><span>계약금액 (원)</span><input id="d-amount" type="number" min="0" step="10000" value="' + (c.amount || '') + '"></label>' +
+                '<label class="field" id="d-refund-field"' + (c.status === 'lost' ? '' : ' hidden') + '><span>환불액 (원)</span><input id="d-refund" type="number" min="0" step="10000" value="' + (c.refund || '') + '"></label>' +
+                '<label class="field"><span>계약일</span><input id="d-date" type="date" value="' + esc(c.date) + '"></label>' +
+                ownerField +
+              '</div>' +
+              '<label class="field"><span>상담 내용</span><textarea id="d-note">' + esc(c.note) + '</textarea></label>' +
+              '<p class="help">해지·환불로 바꾸면 환불액을 뺀 금액으로 실수익과 정산금액이 다시 계산됩니다.</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="drawer-foot">' +
+            '<button class="btn" data-act="close-modal">닫기</button>' +
+            '<button class="btn primary" data-act="save-detail" data-id="' + c.id + '">저장</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  function saveDetail(id){
+    var c = state.customers.filter(function(x){ return x.id === id; })[0];
+    if (!c) { closeModal(); return; }
+
+    var status = $('#d-status').value;
+    var pay = $('#d-pay').value;
+    var amount = numVal($('#d-amount').value);
+    var note = $('#d-note').value.trim();
+    var date = $('#d-date').value;
+    var ownerEl = $('#d-owner');
+    var refund = 0;
+
+    if (status === 'lost') {
+      refund = numVal($('#d-refund').value);
+      if (refund <= 0) refund = amount;
+      if (refund > amount) refund = amount;
+    }
+
+    var wasContracted = isContracted(c);
+    c.status = status; c.pay = pay; c.amount = amount; c.note = note || c.note;
+    c.date = date; c.refund = refund;
+    if (ownerEl) c.owner = ownerEl.value;
+
+    closeModal();
+    render();
+    toast(status === 'lost'
+      ? '해지·환불로 전환했습니다. 실수익과 정산금액이 차감되었습니다.'
+      : (wasContracted ? '수정한 내용을 저장했습니다.' : '저장했습니다.'));
+  }
+
+  /* ---------------- actions ---------------- */
+  function closeNav(){
+    $('#side').classList.remove('on');
+    $('#scrim').classList.remove('on');
+  }
+  function openNav(){
+    $('#side').classList.add('on');
+    $('#scrim').classList.add('on');
+  }
+  function closePopover(){
+    var p = $('#pop');
+    if (p) p.hidden = true;
+  }
+  function togglePopover(){
+    var p = $('#pop');
+    if (!p.hidden) { p.hidden = true; return; }
+    var sch = scheduleFor();
+    var news = rowsScoped().filter(function(c){ return c.status === 'new'; });
+    var schHTML = sch.map(function(s){
+      return '<div class="pop-item"><span class="t">' + esc(s.time) + '</span><div><b>' + esc(s.company) + '</b><p>' + esc(s.type) + ' · ' + esc(E(s.owner).name) + '</p></div></div>';
+    }).join('') || '<div class="pop-empty">오늘 예정된 상담이 없습니다.</div>';
+    var newsHTML = news.slice(0,3).map(function(c){
+      return '<div class="pop-item"><span class="t">신규</span><div><b>' + esc(c.company) + '</b><p>' + esc(c.contact) + ' · 담당 ' + esc(E(c.owner).name) + '</p></div></div>';
+    }).join('') || '<div class="pop-empty">새로 들어온 문의가 없습니다.</div>';
+
+    p.innerHTML =
+      '<h4>오늘 상담 <span>' + sch.length + '</span>' + (state.settings.notify ? '' : ' · 알림 꺼짐') + '</h4>' + schHTML +
+      '<h4 style="border-top:1px solid #F0F2F5;margin-top:4px;padding-top:12px">신규 문의 <span>' + news.length + '</span></h4>' + newsHTML +
+      '<div class="pop-foot"><button class="link" data-act="go-new">신규 문의만 보기</button></div>';
+    p.hidden = false;
+  }
+
+  function testInflow(){
+    if (state.customers.length > 60) { toast('데모 데이터가 너무 많습니다. 새로고침 후 다시 시도해 주세요.'); return; }
+    var base = INQ_POOL[state.inqIdx % INQ_POOL.length];
+    state.inqIdx++;
+    var company = base.company, contact = base.contact, n = 2;
+    while (findDup(company, contact, null) && n < 40) {
+      company = base.company + ' ' + n;
+      contact = '010-' + String(7000 + n) + '-' + String(1000 + (state.seq % 8000)).padStart(4, '0');
+      n++;
+    }
+    var owner = state.role === 'staff' ? STAFF_ID : state.employees[state.inqIdx % state.employees.length].id;
+    var c = {
+      id: 'n' + (++state.seq), company: company, contact: contact, manager: base.manager,
+      owner: owner, note: base.note, date: '', amount: 0, pay: base.pay, status: 'new', refund: 0
+    };
+    state.customers.unshift(c);
+    state.highlightId = c.id;
+    state.status = 'all'; state.q = ''; state.owner = 'all'; state.view = 'customers';
+    render();
+    toast(company + ' · 홈페이지 문의 1건이 유입되었습니다.');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function csvCell(v){
+    var s = String(v == null ? '' : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function downloadCSV(){
+    var rows = rowsVisible();
+    var head = ['업체명','담당자','연락처','담당 직원','영업 상태','결제 방식','계약일','계약금액','카드 수수료','부가세','환불액','실수익','수수료율(%)','정산금액','상담 내용'];
+    var lines = [head.join(',')];
+    rows.forEach(function(c){
+      var r = calcRow(c);
+      lines.push([
+        c.company, c.manager, c.contact, E(c.owner).name, ST[c.status], PAY[c.pay],
+        c.date || '', c.amount || 0, r.cardFee, r.vat, r.refund, r.net, rateTxt(r.rate), r.settle, c.note
+      ].map(csvCell).join(','));
+    });
+    var text = '\uFEFF' + lines.join('\r\n');
+    var blob = new Blob([text], { type:'text/csv;charset=utf-8;' });
+    var url = URL.createObjectURL(blob);
+    var d = new Date();
+    var name = '고객DB_' + d.getFullYear() + '-' + ('0'+(d.getMonth()+1)).slice(-2) + '-' + ('0'+d.getDate()).slice(-2) + '.csv';
+    var a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast('엑셀(CSV) 파일을 내려받았습니다 · ' + rows.length + '건');
+  }
+
+  function copyText(text){
+    function done(){ toast('클립보드에 복사했습니다.'); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('복사하지 못했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+    } else fallback();
+  }
+
+  /* ---------------- rate handlers ---------------- */
+  var rateTimer = null;
+  function onRateInput(input){
+    var id = input.getAttribute('data-emp');
+    var v = parseFloat(input.value);
+    if (!isFinite(v)) return;
+    var e = E(id);
+    e.rate = Math.min(50, Math.max(0, Math.round(v * 10) / 10));
+    var focusId = input.id;
+    var pos = input.value.length;
+    clearTimeout(rateTimer);
+    rateTimer = setTimeout(function(){
+      render();
+      var el = document.getElementById(focusId);
+      if (el) {
+        el.focus();
+        try { el.setSelectionRange(pos, pos); } catch (err) {}
+      }
+    }, 700);
+  }
+
+  var settingTimer = null;
+  function onSettingRate(input){
+    var isCard = input.id === 'cardFee';
+    var v = parseFloat(input.value);
+    if (!isFinite(v)) return;
+    if (isCard) state.settings.cardFee = Math.min(10, Math.max(0, Math.round(v * 10) / 10));
+    else state.settings.vat = Math.min(30, Math.max(0, Math.round(v)));
+    var focusId = input.id, pos = input.value.length;
+    clearTimeout(settingTimer);
+    settingTimer = setTimeout(function(){
+      render();
+      var el = document.getElementById(focusId);
+      if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+    }, 700);
+  }
+
+  /* ---------------- events ---------------- */
+  document.addEventListener('click', function(ev){
+    var el = ev.target.closest('[data-act]');
+    if (!el) {
+      if (!ev.target.closest('.bell-wrap')) closePopover();
+      return;
+    }
+    var act = el.getAttribute('data-act');
+
+    if (act === 'nav') {
+      var v = el.getAttribute('data-view');
+      if (state.role === 'staff' && v === 'settings') {
+        toast('직원 모드에서는 관리자 설정에 접근할 수 없습니다.');
+        return;
+      }
+      state.view = v;
+      state.q = ''; state.status = 'all'; state.owner = 'all';
+      closeNav(); closeModal(); closePopover();
+      render();
+      window.scrollTo(0, 0);
+    }
+    else if (act === 'open-nav') { openNav(); }
+    else if (act === 'close-nav') { closeNav(); }
+    else if (act === 'mode') {
+      var mode = el.getAttribute('data-mode');
+      if (mode === state.role) return;
+      state.role = mode;
+      state.owner = 'all'; state.status = 'all'; state.q = '';
+      if (mode === 'staff' && state.view === 'settings') state.view = 'dashboard';
+      closePopover(); closeModal();
+      render();
+      toast(mode === 'staff'
+        ? E(STAFF_ID).name + ' 님의 직원 모드로 전환했습니다. 담당 건만 표시됩니다.'
+        : '관리자 모드로 전환했습니다. 전체 고객과 설정을 볼 수 있습니다.');
+    }
+    else if (act === 'csv') { downloadCSV(); }
+    else if (act === 'new-cust') { openNew(); }
+    else if (act === 'test-inflow') { testInflow(); }
+    else if (act === 'detail') { openDetail(el.getAttribute('data-id')); }
+    else if (act === 'close-modal') { closeModal(); }
+    else if (act === 'save-detail') { saveDetail(el.getAttribute('data-id')); }
+    else if (act === 'submit-new') { submitNew(); }
+    else if (act === 'status') {
+      state.status = el.getAttribute('data-status');
+      render();
+    }
+    else if (act === 'reset-filter') {
+      state.q = ''; state.status = 'all'; state.owner = 'all';
+      render();
+    }
+    else if (act === 'toggle-bell') { togglePopover(); }
+    else if (act === 'go-new') {
+      state.status = 'new'; state.q = ''; state.owner = 'all'; state.view = 'customers';
+      closePopover(); render(); window.scrollTo(0, 0);
+    }
+    else if (act === 'copy') {
+      var key = el.getAttribute('data-key');
+      var val = (window.__crmCopy && window.__crmCopy[key]) || COPY[key] || '';
+      if (val) copyText(val);
+    }
+    else if (act === 'toggle') {
+      var k = el.getAttribute('data-key');
+      state.settings[k] = !state.settings[k];
+      render();
+      toast(k === 'notify'
+        ? (state.settings.notify ? '상담 일정 알림을 켰습니다.' : '상담 일정 알림을 껐습니다.')
+        : (state.settings.showBadge ? '사이드바 배지를 표시합니다.' : '사이드바 배지를 숨겼습니다.'));
+    }
+    else if (act === 'notify-time') {
+      // handled in change event
+    }
+  });
+
+  document.addEventListener('input', function(ev){
+    var t = ev.target;
+    if (t.id === 'q') {
+      state.q = t.value;
+      renderCustList();
+    }
+    else if (t.id === 'n-company' || t.id === 'n-contact') {
+      checkDup();
+    }
+    else if (t.getAttribute && t.getAttribute('data-act') === 'rate') {
+      onRateInput(t);
+    }
+    else if (t.getAttribute && t.getAttribute('data-act') === 'setting-rate') {
+      onSettingRate(t);
+    }
+  });
+
+  document.addEventListener('change', function(ev){
+    var t = ev.target;
+    if (t.id === 'f-owner') {
+      state.owner = t.value;
+      renderCustList();
+    }
+    else if (t.id === 'd-status') {
+      var field = $('#d-refund-field');
+      var amt = $('#d-amount');
+      if (field) {
+        if (t.value === 'lost') {
+          field.hidden = false;
+          var rf = $('#d-refund');
+          if (rf && !rf.value && amt) rf.value = amt.value;
+        } else {
+          field.hidden = true;
+        }
+      }
+    }
+    else if (t.id === 'notifyTime') {
+      state.settings.notifyTime = t.value;
+      render();
+      toast('상담 알림 시각을 ' + t.value + '로 설정했습니다.');
+    }
+  });
+
+  document.addEventListener('keydown', function(ev){
+    if (ev.key === 'Escape') {
+      var modal = $('#modalRoot');
+      if (modal && modal.innerHTML) { closeModal(); return; }
+      closePopover(); closeNav();
+    }
+  });
+
+  window.addEventListener('resize', function(){
+    if (window.innerWidth > 1000) closeNav();
+  });
+
+  /* ---------------- init ---------------- */
+  render();
+  window.__crm = {
+    state: state,
+    calcRow: calcRow,
+    totals: totals,
+    render: render,
+    findDup: findDup
+  };
+})();
+</script>
+</body>
+</html>
