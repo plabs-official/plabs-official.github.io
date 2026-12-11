@@ -1303,7 +1303,7 @@
     }
 
     var c = {
-      id:'n' + (++state.seq), company:company, contact:contact, manager:manager, owner:owner,
+      id:'n' + (++state.seq), company:company, contact:contact, manager:manager, owner:owner, source:'직접 등록',
       note: note || '상담 내용이 아직 정리되지 않았습니다.',
       date: date || '', amount: amount, pay: pay, status: status,
       refund: status === 'lost' ? amount : 0
@@ -1365,7 +1365,7 @@
               '<div><span>담당 직원</span><b>' + esc(e.name) + ' · ' + esc(e.role) + '</b></div>' +
               '<div><span>결제 방식</span><b>' + PAY[c.pay] + '</b></div>' +
               '<div><span>계약일</span><b>' + (c.date || '미정') + '</b></div>' +
-              '<div><span>등록 경로</span><b>' + (c.id.indexOf('n') === 0 ? '홈페이지 문의' : '직접 등록') + '</b></div>' +
+              '<div><span>등록 경로</span><b>' + esc(c.source || '직접 등록') + '</b></div>' +
             '</dl></div>' +
             '<div class="sec"><h3>상담 내용</h3><p class="note-full">' + esc(c.note) + '</p></div>' +
             '<div class="sec"><h3>금액 계산</h3>' + moneyHTML + '</div>' +
@@ -1470,7 +1470,7 @@
     var owner = state.role === 'staff' ? STAFF_ID : state.employees[state.inqIdx % state.employees.length].id;
     var c = {
       id: 'n' + (++state.seq), company: company, contact: contact, manager: base.manager,
-      owner: owner, note: base.note, date: '', amount: 0, pay: base.pay, status: 'new', refund: 0
+      owner: owner, note: base.note, date: '', amount: 0, pay: base.pay, status: 'new', refund: 0, source: '홈페이지'
     };
     state.customers.unshift(c);
     state.highlightId = c.id;
